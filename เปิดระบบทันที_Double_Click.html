@@ -1184,7 +1184,7 @@
           </div>
 
           <!-- Dynamic Classroom Statistics & Representative Students Box -->
-          <div id="p6ClassroomQuickInsightsBox" class="p-4 sm:p-5 bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/80 rounded-2xl border-2 border-blue-200 text-xs text-blue-950 space-y-4 text-left shadow-sm">
+          <div id="p6ClassroomQuickInsightsBox" class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-5 text-left">
             <!-- Dynamically populated by onP6BatchClassChange() -->
           </div>
         </div>
@@ -8604,174 +8604,180 @@
 
       box.innerHTML = `
         <!-- Header: Classroom Statistical Overview -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-blue-200">
-          <div>
-            <div class="font-black text-sm sm:text-base text-blue-950 flex items-center gap-2">
-              <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-600"></i>
-              <span>ข้อมูลสถิติผลการเรียนประจำชั้น ${room} (จำนวน ${stats.totalCount} คน)</span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold shrink-0 border border-indigo-100">
+              <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
             </div>
-            <p class="text-[11px] text-slate-600 mt-0.5">สรุปค่าสูงสุด ต่ำสุด ค่าเฉลี่ยของห้อง และกลุ่มตัวแทนนักเรียนในชั้น ${room} (คลิกที่การ์ดหรือรายชื่อเพื่อเปิดดูสมุดรายงาน ปพ.6 ทันที)</p>
-          </div>
-          <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-extrabold text-[11px] self-start sm:self-auto shadow-sm">
-            ภาคเรียนที่ 1 / 2569 • ชั้น ${room}
-          </span>
-        </div>
-
-        <!-- 4 Detailed Room Summary KPI Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3.5 rounded-xl bg-white border-2 border-indigo-200 shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-indigo-700 uppercase">📊 ค่าเฉลี่ยของห้อง (Mean GPA)</span>
-              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-[10px]">ค่ากลางห้อง</span>
-            </div>
-            <div class="text-2xl font-black text-indigo-900 mt-1">${stats.meanGpa} <span class="text-xs font-bold text-slate-500">/ 4.00</span></div>
-            <div class="text-[11px] text-slate-600 mt-1 space-y-0.5">
-              <div>• คะแนนเฉลี่ยรวมทุกวิชา: <strong class="text-slate-900">${stats.meanScore} / 100</strong></div>
-              <div>• ส่วนเบี่ยงเบนมาตรฐาน (S.D.): <strong class="text-slate-900">${stats.sdGpa}</strong></div>
+            <div>
+              <div class="font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2">
+                <span>สถิติผลการเรียนประจำชั้น ${room}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${stats.totalCount} คน</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">สรุปภาพรวมผลการเรียน ตัวแทนกลุ่มสถิติ และรายชื่อนักเรียนรายบุคคล (คลิกเพื่อดู ปพ.6 ได้ทันที)</p>
             </div>
           </div>
-
-          <div class="p-3.5 rounded-xl bg-white border-2 border-emerald-200 shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-emerald-700 uppercase">🏆 สูงสุดของห้อง (Max GPA)</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[10px]">อันดับ 1</span>
-            </div>
-            <div class="text-2xl font-black text-emerald-700 mt-1">${sMax ? sMax.gpa : '-'} <span class="text-xs font-bold text-emerald-600">(${sMax ? sMax.avgScore : '-'}%)</span></div>
-            <div class="text-[11px] text-slate-600 mt-1 space-y-0.5">
-              <div class="truncate">• นักเรียน: <strong class="text-slate-900">${sMax ? sMax.name : '-'}</strong></div>
-              <div>• เลขที่ ${sMax ? sMax.number : '-'} (รหัส ${sMax ? sMax.id : '-'}) | <span class="text-emerald-700 font-bold">สูงกว่าเฉลี่ย ${sMax ? sMax.diffFromMean : ''}</span></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-white border-2 border-rose-200 shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-rose-700 uppercase">📉 ต่ำสุดของห้อง (Min GPA)</span>
-              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-bold text-[10px]">อันดับ ${stats.totalCount}</span>
-            </div>
-            <div class="text-2xl font-black text-rose-600 mt-1">${sMin ? sMin.gpa : '-'} <span class="text-xs font-bold text-rose-500">(${sMin ? sMin.avgScore : '-'}%)</span></div>
-            <div class="text-[11px] text-slate-600 mt-1 space-y-0.5">
-              <div class="truncate">• นักเรียน: <strong class="text-slate-900">${sMin ? sMin.name : '-'}</strong></div>
-              <div>• เลขที่ ${sMin ? sMin.number : '-'} (รหัส ${sMin ? sMin.id : '-'}) | <span class="text-rose-600 font-bold">ต่ำกว่าเฉลี่ย ${sMin ? sMin.diffFromMean : ''}</span></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-white border-2 border-amber-200 shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-amber-800 uppercase">📋 สรุปการผ่านเกณฑ์ห้อง ${room}</span>
-              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold text-[10px]">${stats.totalCount} คน</span>
-            </div>
-            <div class="text-lg font-black text-slate-900 mt-1.5">ผ่านครบทุกวิชา ${stats.passAllCount} คน</div>
-            <div class="text-[11px] text-slate-600 mt-1 space-y-0.5">
-              <div>• สัดส่วนเพศ: <strong class="text-slate-900">ชาย ${stats.maleCount} / หญิง ${stats.femaleCount} คน</strong></div>
-              <div>• กลุ่มต้องซ่อมเสริม/ติดตาม: <strong class="text-rose-600">${stats.remedialCount} คน</strong></div>
-            </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium text-xs">
+              ภาคเรียนที่ 1 / 2569
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs border border-indigo-100">
+              ชั้น ${room}
+            </span>
           </div>
         </div>
 
-        <!-- 4 Representative Student Quick-Click Cards (Explaining Max, 2nd Max, Mean/Average, Min) -->
+        <!-- 4 Clean Room KPI Metric Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Mean GPA -->
+          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/90">
+            <div class="text-xs font-semibold text-slate-500">GPA เฉลี่ยห้อง (Mean)</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">
+              ${stats.meanGpa} <span class="text-xs font-normal text-slate-400">/ 4.00</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1 flex items-center justify-between">
+              <span>คะแนนเฉลี่ย ${stats.meanScore}</span>
+              <span class="text-slate-400">S.D. ${stats.sdGpa}</span>
+            </div>
+          </div>
+
+          <!-- Max GPA -->
+          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/90">
+            <div class="text-xs font-semibold text-emerald-700 flex items-center justify-between">
+              <span>🏆 สูงสุดของห้อง (Max)</span>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100/70 px-1.5 py-0.5 rounded">อันดับ 1</span>
+            </div>
+            <div class="text-2xl font-black text-emerald-600 mt-1">
+              ${sMax ? sMax.gpa : '-'} <span class="text-xs font-normal text-slate-400">/ 4.00</span>
+            </div>
+            <div class="text-xs text-slate-700 mt-1 truncate font-medium" title="${sMax ? sMax.name : ''}">
+              ${sMax ? sMax.name : '-'}
+            </div>
+          </div>
+
+          <!-- Min GPA -->
+          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/90">
+            <div class="text-xs font-semibold text-amber-700 flex items-center justify-between">
+              <span>📉 ต่ำสุดของห้อง (Min)</span>
+              <span class="text-[10px] font-bold text-amber-700 bg-amber-100/70 px-1.5 py-0.5 rounded">อันดับ ${stats.totalCount}</span>
+            </div>
+            <div class="text-2xl font-black text-slate-700 mt-1">
+              ${sMin ? sMin.gpa : '-'} <span class="text-xs font-normal text-slate-400">/ 4.00</span>
+            </div>
+            <div class="text-xs text-slate-700 mt-1 truncate font-medium" title="${sMin ? sMin.name : ''}">
+              ${sMin ? sMin.name : '-'}
+            </div>
+          </div>
+
+          <!-- Pass Rate -->
+          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/90">
+            <div class="text-xs font-semibold text-slate-500">การผ่านเกณฑ์ประเมิน</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">
+              ${stats.passAllCount} <span class="text-xs font-normal text-slate-400">/ ${stats.totalCount} คน</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1 flex items-center justify-between">
+              <span>ผ่าน ${stats.totalCount > 0 && stats.passAllCount !== '-' ? Math.round((stats.passAllCount / stats.totalCount) * 100) : 0}%</span>
+              <span class="${stats.remedialCount > 0 ? 'text-rose-600 font-semibold' : 'text-emerald-600 font-semibold'}">${stats.remedialCount > 0 ? 'ซ่อมเสริม ' + stats.remedialCount + ' คน' : 'ผ่านครบถ้วน'}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Representative Students Quick-Select -->
         <div class="space-y-2 pt-1">
-          <div class="font-extrabold text-xs sm:text-sm text-blue-950 flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
-            <span>คลิกเลือกนักเรียนตัวแทนกลุ่มสถิติของห้อง ${room} (สูงสุด / รองสูงสุด / ค่าเฉลี่ย / ต่ำสุด) เพื่อเปิดดู ปพ.6 ทันที:</span>
+          <div class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-indigo-500"></i>
+            <span>คลิกเลือกนักเรียนตัวแทนกลุ่มสถิติห้อง เพื่อเปิดดู ปพ.6 ทันที:</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             ${sMax ? `
-            <button type="button" onclick="quickFillStudent('${sMax.id}', '${sMax.citizenId}')" class="p-3.5 bg-white hover:bg-emerald-50/80 rounded-xl border-2 border-emerald-300 text-left transition shadow-sm flex flex-col justify-between gap-2 group">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  🏆 1. ผลการเรียนสูงสุดของห้อง (Max GPA • อันดับ 1/${stats.totalCount})
-                </span>
-                <span class="text-[11px] font-bold text-emerald-700 group-hover:underline">คลิกดู ปพ.6 →</span>
-              </div>
-              <div class="flex items-baseline justify-between gap-2 w-full">
-                <div>
-                  <div class="text-sm font-black text-slate-900">${sMax.name} <span class="text-xs font-bold text-indigo-700">(${sMax.classroom} เลขที่ ${sMax.number})</span></div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">รหัสประจำตัว: <strong>${sMax.id}</strong> • ระดับคุณภาพ: <strong class="text-emerald-700">${sMax.qualityLabel}</strong></div>
+            <button type="button" onclick="quickFillStudent('${sMax.id}', '${sMax.citizenId}')" class="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-emerald-300 transition text-left shadow-2xs">
+              <div class="min-w-0 pr-2">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">
+                    🏆 สูงสุดของห้อง
+                  </span>
+                  <span class="text-[10px] text-slate-400">เลขที่ ${sMax.number}</span>
                 </div>
-                <div class="text-right shrink-0">
-                  <div class="text-lg font-black text-emerald-600 leading-none">GPA ${sMax.gpa}</div>
-                  <div class="text-[10px] font-bold text-slate-500 mt-1">เฉลี่ย ${sMax.avgScore} คะแนน</div>
+                <div class="text-xs font-bold text-slate-800 truncate group-hover:text-emerald-700 transition" title="${sMax.name}">
+                  ${sMax.name}
                 </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">รหัส ${sMax.id}</div>
               </div>
-              <div class="w-full pt-1.5 border-t border-emerald-100 flex items-center justify-between text-[11px] text-emerald-900 font-semibold">
-                <span>คำอธิบาย: ได้เกรดเฉลี่ยและคะแนนรวมสูงสุดเป็นอันดับที่ 1 ของชั้น ${room}</span>
-                <span class="font-bold text-emerald-700">สูงกว่าค่าเฉลี่ยห้อง ${sMax.diffFromMean}</span>
+              <div class="text-right shrink-0 pl-2.5 border-l border-slate-100">
+                <div class="text-sm font-black text-emerald-600">GPA ${sMax.gpa}</div>
+                <div class="text-[10px] text-indigo-600 font-semibold group-hover:underline flex items-center justify-end gap-0.5 mt-0.5">
+                  ดู ปพ.6 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
               </div>
             </button>
             ` : ''}
 
             ${s2nd ? `
-            <button type="button" onclick="quickFillStudent('${s2nd.id}', '${s2nd.citizenId}')" class="p-3.5 bg-white hover:bg-blue-50/80 rounded-xl border-2 border-blue-300 text-left transition shadow-sm flex flex-col justify-between gap-2 group">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-300">
-                  🥈 2. ผลการเรียนรองสูงสุดของห้อง (2nd Max • อันดับ 2/${stats.totalCount})
-                </span>
-                <span class="text-[11px] font-bold text-blue-700 group-hover:underline">คลิกดู ปพ.6 →</span>
-              </div>
-              <div class="flex items-baseline justify-between gap-2 w-full">
-                <div>
-                  <div class="text-sm font-black text-slate-900">${s2nd.name} <span class="text-xs font-bold text-indigo-700">(${s2nd.classroom} เลขที่ ${s2nd.number})</span></div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">รหัสประจำตัว: <strong>${s2nd.id}</strong> • ระดับคุณภาพ: <strong class="text-blue-700">${s2nd.qualityLabel}</strong></div>
+            <button type="button" onclick="quickFillStudent('${s2nd.id}', '${s2nd.citizenId}')" class="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-blue-300 transition text-left shadow-2xs">
+              <div class="min-w-0 pr-2">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
+                    🥈 รองสูงสุด
+                  </span>
+                  <span class="text-[10px] text-slate-400">เลขที่ ${s2nd.number}</span>
                 </div>
-                <div class="text-right shrink-0">
-                  <div class="text-lg font-black text-blue-600 leading-none">GPA ${s2nd.gpa}</div>
-                  <div class="text-[10px] font-bold text-slate-500 mt-1">เฉลี่ย ${s2nd.avgScore} คะแนน</div>
+                <div class="text-xs font-bold text-slate-800 truncate group-hover:text-blue-700 transition" title="${s2nd.name}">
+                  ${s2nd.name}
                 </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">รหัส ${s2nd.id}</div>
               </div>
-              <div class="w-full pt-1.5 border-t border-blue-100 flex items-center justify-between text-[11px] text-blue-900 font-semibold">
-                <span>คำอธิบาย: ได้เกรดเฉลี่ยสูงสุดเป็นอันดับที่ 2 ของชั้น ${room}</span>
-                <span class="font-bold text-blue-700">สูงกว่าค่าเฉลี่ยห้อง ${s2nd.diffFromMean}</span>
+              <div class="text-right shrink-0 pl-2.5 border-l border-slate-100">
+                <div class="text-sm font-black text-blue-600">GPA ${s2nd.gpa}</div>
+                <div class="text-[10px] text-indigo-600 font-semibold group-hover:underline flex items-center justify-end gap-0.5 mt-0.5">
+                  ดู ปพ.6 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
               </div>
             </button>
             ` : ''}
 
             ${sAvg ? `
-            <button type="button" onclick="quickFillStudent('${sAvg.id}', '${sAvg.citizenId}')" class="p-3.5 bg-white hover:bg-indigo-50/80 rounded-xl border-2 border-indigo-300 text-left transition shadow-sm flex flex-col justify-between gap-2 group">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800 border border-indigo-300">
-                  📊 3. ระดับค่าเฉลี่ยของห้อง (Mean Representative • อันดับ ${sAvg.rank}/${stats.totalCount})
-                </span>
-                <span class="text-[11px] font-bold text-indigo-700 group-hover:underline">คลิกดู ปพ.6 →</span>
-              </div>
-              <div class="flex items-baseline justify-between gap-2 w-full">
-                <div>
-                  <div class="text-sm font-black text-slate-900">${sAvg.name} <span class="text-xs font-bold text-indigo-700">(${sAvg.classroom} เลขที่ ${sAvg.number})</span></div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">รหัสประจำตัว: <strong>${sAvg.id}</strong> • ระดับคุณภาพ: <strong class="text-indigo-700">${sAvg.qualityLabel}</strong></div>
+            <button type="button" onclick="quickFillStudent('${sAvg.id}', '${sAvg.citizenId}')" class="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-indigo-300 transition text-left shadow-2xs">
+              <div class="min-w-0 pr-2">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    📊 ตัวแทนค่าเฉลี่ย
+                  </span>
+                  <span class="text-[10px] text-slate-400">เลขที่ ${sAvg.number}</span>
                 </div>
-                <div class="text-right shrink-0">
-                  <div class="text-lg font-black text-indigo-600 leading-none">GPA ${sAvg.gpa}</div>
-                  <div class="text-[10px] font-bold text-slate-500 mt-1">เฉลี่ย ${sAvg.avgScore} คะแนน</div>
+                <div class="text-xs font-bold text-slate-800 truncate group-hover:text-indigo-700 transition" title="${sAvg.name}">
+                  ${sAvg.name}
                 </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">รหัส ${sAvg.id} (อันดับ ${sAvg.rank})</div>
               </div>
-              <div class="w-full pt-1.5 border-t border-indigo-100 flex items-center justify-between text-[11px] text-indigo-900 font-semibold">
-                <span>คำอธิบาย: มีเกรดเฉลี่ยใกล้เคียงค่าเฉลี่ยรวมของห้อง (${stats.meanGpa}) มากที่สุด</span>
-                <span class="font-bold text-indigo-700">ผลต่างจากค่าเฉลี่ยห้อง ${sAvg.diffFromMean}</span>
+              <div class="text-right shrink-0 pl-2.5 border-l border-slate-100">
+                <div class="text-sm font-black text-indigo-600">GPA ${sAvg.gpa}</div>
+                <div class="text-[10px] text-indigo-600 font-semibold group-hover:underline flex items-center justify-end gap-0.5 mt-0.5">
+                  ดู ปพ.6 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
               </div>
             </button>
             ` : ''}
 
             ${sMin ? `
-            <button type="button" onclick="quickFillStudent('${sMin.id}', '${sMin.citizenId}')" class="p-3.5 bg-white hover:bg-rose-50/80 rounded-xl border-2 border-rose-300 text-left transition shadow-sm flex flex-col justify-between gap-2 group">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-300">
-                  ⚠️ 4. ผลการเรียนต่ำสุดของห้อง (Min GPA • อันดับ ${sMin.rank}/${stats.totalCount})
-                </span>
-                <span class="text-[11px] font-bold text-rose-700 group-hover:underline">คลิกดู ปพ.6 →</span>
-              </div>
-              <div class="flex items-baseline justify-between gap-2 w-full">
-                <div>
-                  <div class="text-sm font-black text-slate-900">${sMin.name} <span class="text-xs font-bold text-indigo-700">(${sMin.classroom} เลขที่ ${sMin.number})</span></div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">รหัสประจำตัว: <strong>${sMin.id}</strong> • สถานะ: <strong class="text-rose-700">${sMin.failedCount > 0 ? 'มีวิชาต้องซ่อมเสริม (' + sMin.failedCount + ' วิชา)' : 'ควรส่งเสริมเพิ่มเติม'}</strong></div>
+            <button type="button" onclick="quickFillStudent('${sMin.id}', '${sMin.citizenId}')" class="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-amber-300 transition text-left shadow-2xs">
+              <div class="min-w-0 pr-2">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-100">
+                    ⚠️ ตัวแทนต่ำสุด
+                  </span>
+                  <span class="text-[10px] text-slate-400">เลขที่ ${sMin.number}</span>
                 </div>
-                <div class="text-right shrink-0">
-                  <div class="text-lg font-black text-rose-600 leading-none">GPA ${sMin.gpa}</div>
-                  <div class="text-[10px] font-bold text-slate-500 mt-1">เฉลี่ย ${sMin.avgScore} คะแนน</div>
+                <div class="text-xs font-bold text-slate-800 truncate group-hover:text-amber-800 transition" title="${sMin.name}">
+                  ${sMin.name}
                 </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">รหัส ${sMin.id} (อันดับ ${sMin.rank})</div>
               </div>
-              <div class="w-full pt-1.5 border-t border-rose-100 flex items-center justify-between text-[11px] text-rose-900 font-semibold">
-                <span>คำอธิบาย: ได้เกรดเฉลี่ยต่ำสุดในชั้น ${room} (สำหรับครูติดตามดูแล/สอนซ่อมเสริม)</span>
-                <span class="font-bold text-rose-700">ต่ำกว่าค่าเฉลี่ยห้อง ${sMin.diffFromMean}</span>
+              <div class="text-right shrink-0 pl-2.5 border-l border-slate-100">
+                <div class="text-sm font-black text-amber-700">GPA ${sMin.gpa}</div>
+                <div class="text-[10px] text-indigo-600 font-semibold group-hover:underline flex items-center justify-end gap-0.5 mt-0.5">
+                  ดู ปพ.6 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
               </div>
             </button>
             ` : ''}
@@ -8779,50 +8785,50 @@
         </div>
 
         <!-- Complete Student Table for the Selected Classroom -->
-        <div class="pt-2 space-y-2">
+        <div class="pt-3 space-y-2.5 border-t border-slate-100">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="font-extrabold text-xs text-slate-800 flex items-center gap-1.5">
-              <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
-              <span>ตารางข้อมูลนักเรียนรายบุคคลครบทั้งห้อง ${room} (${stats.totalCount} คน) พร้อมเปรียบเทียบค่าเฉลี่ยห้อง (${stats.meanGpa}):</span>
+            <div class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="users" class="w-4 h-4 text-slate-500"></i>
+              <span>รายชื่อนักเรียนทั้งหมดในห้อง ${room} (${stats.totalCount} คน):</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="toggleP6RoomListSort('number')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${p6RoomListSortMode === 'number' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+              <button type="button" onclick="toggleP6RoomListSort('number')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${p6RoomListSortMode === 'number' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
                 เรียงตามเลขที่
               </button>
-              <button type="button" onclick="toggleP6RoomListSort('rank')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${p6RoomListSortMode === 'rank' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
-                เรียงตามลำดับ GPA (สูงสุด → ต่ำสุด)
+              <button type="button" onclick="toggleP6RoomListSort('rank')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${p6RoomListSortMode === 'rank' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                เรียงตาม GPA (มาก → น้อย)
               </button>
             </div>
           </div>
 
-          <div class="max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-inner">
-            <table class="w-full text-left text-[11px]">
-              <thead class="bg-slate-100 text-slate-700 font-extrabold sticky top-0 border-b border-slate-200">
+          <div class="max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold sticky top-0 border-b border-slate-200">
                 <tr>
-                  <th class="py-2 px-2.5 text-center">เลขที่</th>
-                  <th class="py-2 px-2.5">รหัส</th>
-                  <th class="py-2 px-2.5">ชื่อ - สกุล</th>
-                  <th class="py-2 px-2.5 text-center">คะแนนเฉลี่ย (100)</th>
-                  <th class="py-2 px-2.5 text-center">เกรดเฉลี่ย (GPA)</th>
-                  <th class="py-2 px-2.5 text-center">ลำดับในห้อง</th>
-                  <th class="py-2 px-2.5">ข้อมูลเปรียบเทียบสถิติห้อง (เฉลี่ย ${stats.meanGpa})</th>
-                  <th class="py-2 px-2.5 text-center">เปิดดู ปพ.6</th>
+                  <th class="py-2.5 px-3 text-center w-12">เลขที่</th>
+                  <th class="py-2.5 px-3 w-20">รหัส</th>
+                  <th class="py-2.5 px-3">ชื่อ - นามสกุล</th>
+                  <th class="py-2.5 px-3 text-center">คะแนนเฉลี่ย</th>
+                  <th class="py-2.5 px-3 text-center">เกรดเฉลี่ย (GPA)</th>
+                  <th class="py-2.5 px-3 text-center">ลำดับที่</th>
+                  <th class="py-2.5 px-3">สถานะเทียบห้อง</th>
+                  <th class="py-2.5 px-3 text-center w-24">เปิดดู</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
                 ${listToRender.map(s => `
-                  <tr class="hover:bg-blue-50/70 cursor-pointer transition" onclick="quickFillStudent('${s.id}', '${s.citizenId}')">
-                    <td class="py-2 px-2.5 text-center font-bold text-slate-700">${s.number}</td>
-                    <td class="py-2 px-2.5 font-mono font-bold text-indigo-700">${s.id}</td>
-                    <td class="py-2 px-2.5 font-bold text-slate-900">${s.name}</td>
-                    <td class="py-2 px-2.5 text-center font-semibold text-slate-700">${s.avgScore}</td>
-                    <td class="py-2 px-2.5 text-center font-black ${s.gpaNum >= 3.5 ? 'text-emerald-700' : (s.gpaNum < 1.5 ? 'text-rose-600' : 'text-blue-700')}">${s.gpa}</td>
-                    <td class="py-2 px-2.5 text-center font-bold text-slate-800">อันดับ ${s.rank}/${stats.totalCount}</td>
-                    <td class="py-2 px-2.5">
-                      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${s.standingClass}">${s.standingBadge}</span>
+                  <tr class="hover:bg-indigo-50/40 cursor-pointer transition" onclick="quickFillStudent('${s.id}', '${s.citizenId}')">
+                    <td class="py-2 px-3 text-center font-medium text-slate-500">${s.number}</td>
+                    <td class="py-2 px-3 font-mono font-semibold text-slate-700">${s.id}</td>
+                    <td class="py-2 px-3 font-semibold text-slate-900">${s.name}</td>
+                    <td class="py-2 px-3 text-center text-slate-600">${s.avgScore}</td>
+                    <td class="py-2 px-3 text-center font-bold ${s.gpaNum >= 3.5 ? 'text-emerald-600' : (s.gpaNum < 2.0 ? 'text-amber-700' : 'text-slate-800')}">${s.gpa}</td>
+                    <td class="py-2 px-3 text-center text-slate-600 font-medium">อันดับ ${s.rank}/${stats.totalCount}</td>
+                    <td class="py-2 px-3">
+                      <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium border ${s.standingClass}">${s.standingBadge}</span>
                     </td>
-                    <td class="py-2 px-2.5 text-center">
-                      <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-[10px] hover:bg-blue-700 inline-block">ดู ปพ.6</span>
+                    <td class="py-2 px-3 text-center">
+                      <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px] hover:bg-indigo-600 hover:text-white transition inline-block">ดู ปพ.6</span>
                     </td>
                   </tr>
                 `).join('')}
