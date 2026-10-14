@@ -23,6 +23,10 @@
   <!-- SheetJS CDN (สำหรับอ่านและส่งออกไฟล์ Excel .xlsx และ .csv) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
+  <!-- Firebase App & Cloud Firestore (Compat SDK) for Realtime Multi-User Cloud Sync -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
   <script>
 
     // =========================================================================
@@ -704,6 +708,10 @@
 
           <!-- Quick Action Toolbar on Header -->
           <div id="headerQuickActionToolbar" class="flex items-center gap-2 w-full md:w-auto justify-end flex-wrap">
+            <button id="btnHeaderCloudSync" onclick="openModalCloudSync()" class="bg-emerald-500/90 hover:bg-emerald-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 border border-emerald-400/40 cursor-pointer" title="ระบบฐานข้อมูลคลาวด์เรียลไทม์ (Firebase Firestore) - คลิกเพื่อจัดการ">
+              <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              <span id="headerCloudSyncText">⚡ คลาวด์สด (Live Sync)</span>
+            </button>
             <button onclick="openBackupRestoreSection()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 border border-indigo-400/30 cursor-pointer">
               <i data-lucide="hard-drive-download" class="w-3.5 h-3.5 text-cyan-200"></i> 💾 สำรอง/กู้คืนข้อมูล
             </button>
@@ -1482,12 +1490,15 @@
             <h3 class="text-xl font-black text-slate-900 tracking-tight">ตั้งค่าข้อมูลสถานศึกษาและลายเซ็นดิจิทัล</h3>
             <p class="text-xs text-slate-500 mt-0.5">เชื่อมโยงฐานข้อมูลบน Google Sheets & Google Drive</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="openModalCloudSync()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="cloud-lightning" class="w-4 h-4 text-emerald-200"></i> ⚡ ฐานข้อมูลคลาวด์สด (Firebase)
+            </button>
             <button type="button" onclick="openModalManageAllCurriculumSubjects()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 px-3 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="book-marked" class="w-4 h-4"></i> 📚 จัดการหน่วยกิต & ชั่วโมงเรียนรายวิชา
             </button>
             <button onclick="openModalConnectGoogleSheets()" class="btn-ega-secondary text-xs">
-              <i data-lucide="database" class="w-4 h-4 text-blue-600"></i> ซิงค์ฐานข้อมูล
+              <i data-lucide="database" class="w-4 h-4 text-blue-600"></i> ซิงค์ Google Sheets
             </button>
           </div>
         </div>
@@ -4704,6 +4715,63 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- MODAL: CLOUD SYNC MANAGEMENT (ฐานข้อมูลกลางคลาวด์ Firebase) -->
+  <!-- ================================================================= -->
+  <div id="modalCloudSync" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 hidden">
+    <div class="card-3d bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 border border-slate-200 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold border border-emerald-100">
+            <i data-lucide="cloud-lightning" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base text-slate-800">ฐานข้อมูลคลาวด์เรียลไทม์ (Live Sync)</h3>
+            <p class="text-xs text-slate-500">Firebase Cloud Firestore • หลายเครื่องเชื่อมถึงกันสด</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modalCloudSync')" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-600">สถานะการเชื่อมต่อ:</span>
+          <span id="cloudModalStatusText" class="font-bold text-emerald-600">🟢 ออนไลน์พร้อมซิงค์เรียลไทม์</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-600">อัปเดตล่าสุดเมื่อ:</span>
+          <span id="cloudModalLastTime" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-600">แก้ไขล่าสุดโดย:</span>
+          <span id="cloudModalLastUser" class="font-bold text-indigo-700">-</span>
+        </div>
+      </div>
+
+      <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200/80 text-[11px] text-emerald-950 space-y-1">
+        <div class="font-bold flex items-center gap-1.5 text-emerald-800">
+          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+          <span>ระบบซิงค์อัตโนมัติทำงานอยู่ตลอดเวลา:</span>
+        </div>
+        <p class="text-slate-600 pl-5">
+          เมื่อคุณครูท่านใดก็ตามบันทึกเกรด ปพ.6, แผนการสอน, เยี่ยมบ้าน หรือจัดตารางสอน ข้อมูลจะส่งขึ้น Firebase Cloud อัตโนมัติ และทุกเครื่องที่เปิดอยู่จะอัปเดตตามทันที
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="pushAllDataToCloud(false)" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center justify-center gap-1.5 shadow transition text-xs">
+          <i data-lucide="upload-cloud" class="w-4 h-4"></i> ส่งข้อมูลเครื่องนี้ขึ้นคลาวด์
+        </button>
+        <button type="button" onclick="pullAllDataFromCloud(true)" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold border border-slate-300 flex items-center justify-center gap-1.5 transition text-xs">
+          <i data-lucide="download-cloud" class="w-4 h-4"></i> ดึงข้อมูลล่าสุดจากคลาวด์
+        </button>
+      </div>
     </div>
   </div>
 
@@ -9229,7 +9297,9 @@
 
     function saveExtendedState() {
       try {
+        if (state.ext) state.ext._lastLocalSave = Date.now();
         localStorage.setItem('fm_mis_extended_data', JSON.stringify(state.ext));
+        if (typeof triggerCloudSync === 'function') triggerCloudSync('ext');
       } catch (e) {
         console.warn('Failed to save extended state', e);
       }
@@ -16060,6 +16130,390 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
       });
     }
 
+    // =========================================================================
+    // FIREBASE CLOUD FIRESTORE REALTIME MULTI-USER SYNC ENGINE
+    // =========================================================================
+    const FIREBASE_SYNC_CONFIG = {
+      apiKey: "AIzaSyDFiKB6Vdtcnzu9eBykOt19LdcojCk9Zzo",
+      authDomain: "academic-mis.firebaseapp.com",
+      projectId: "academic-mis",
+      storageBucket: "academic-mis.firebasestorage.app",
+      messagingSenderId: "72317693818",
+      appId: "1:72317693818:web:8f729fba3190229be7b0c3"
+    };
+
+    let cloudDb = null;
+    let cloudSyncActive = true;
+    let lastCloudSyncTimestamp = 0;
+    let cloudLastUpdatedBy = 'ระบบ';
+    let cloudLastUpdateTimeStr = '-';
+    let cloudSyncDebounceTimers = {};
+
+    let FM_DEVICE_ID = null;
+    try {
+      FM_DEVICE_ID = sessionStorage.getItem('fm_device_sync_id');
+      if (!FM_DEVICE_ID) {
+        FM_DEVICE_ID = 'dev_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now();
+        sessionStorage.setItem('fm_device_sync_id', FM_DEVICE_ID);
+      }
+    } catch (e) {
+      FM_DEVICE_ID = 'dev_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now();
+    }
+
+    function initFirebaseCloudSync() {
+      try {
+        if (typeof firebase === 'undefined' || !firebase.initializeApp) {
+          console.warn('Firebase SDK not available, running in local storage mode');
+          updateCloudSyncUI('offline', 'ออฟไลน์ (Local)');
+          return;
+        }
+
+        if (!firebase.apps || !firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_SYNC_CONFIG);
+        }
+        cloudDb = firebase.firestore();
+        updateCloudSyncUI('connected', '⚡ คลาวด์สด (Live Sync)');
+
+        // 1. Initial Cloud Sync Check & Setup
+        checkAndHydrateFromCloud();
+
+        // 2. Attach Real-time Listeners
+        attachFirestoreRealtimeListeners();
+      } catch (err) {
+        console.error('Failed to init Firebase Cloud Sync:', err);
+        updateCloudSyncUI('error', 'คลาวด์ขัดข้อง');
+      }
+    }
+
+    async function checkAndHydrateFromCloud() {
+      if (!cloudDb) return;
+      try {
+        const metaDoc = await cloudDb.collection('academic_mis_live').doc('meta_data').get();
+        if (metaDoc.exists) {
+          const meta = metaDoc.data();
+          cloudLastUpdatedBy = meta.updatedBy || 'คุณครู';
+          cloudLastUpdateTimeStr = meta.updatedAt ? new Date(meta.updatedAt).toLocaleTimeString('th-TH') : '-';
+          lastCloudSyncTimestamp = meta.updatedAt || 0;
+          await pullAllDataFromCloud(false);
+        } else {
+          console.log('Seeding initial school database to Firestore cloud...');
+          await pushAllDataToCloud(true);
+        }
+      } catch (e) {
+        console.warn('checkAndHydrateFromCloud notice:', e);
+      }
+    }
+
+    function attachFirestoreRealtimeListeners() {
+      if (!cloudDb) return;
+      const col = cloudDb.collection('academic_mis_live');
+
+      // 1. Meta listener
+      col.doc('meta_data').onSnapshot(doc => {
+        if (!doc.exists) return;
+        const d = doc.data();
+        if (!d) return;
+        cloudLastUpdatedBy = d.updatedBy || 'คุณครู';
+        cloudLastUpdateTimeStr = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString('th-TH') : '-';
+        updateCloudSyncUI('connected', `⚡ คลาวด์สด (${cloudLastUpdateTimeStr})`);
+
+        if (d.deviceId && d.deviceId !== FM_DEVICE_ID && d.updatedAt > lastCloudSyncTimestamp) {
+          lastCloudSyncTimestamp = d.updatedAt;
+          showToast(`⚡ ได้รับข้อมูลอัปเดตสดจาก: ${d.updatedBy || 'คุณครู'}`, 'info');
+        }
+      }, err => console.warn('Meta snapshot notice:', err));
+
+      // 2. Ext listener (DMC, P.P.6, home visits, remedial, supervisions)
+      col.doc('ext_data').onSnapshot(doc => {
+        if (!doc.exists) return;
+        const d = doc.data();
+        if (d && d.deviceId !== FM_DEVICE_ID && d.updatedAt > (state.ext?._lastLocalSave || 0)) {
+          try {
+            const parsed = typeof d.payload === 'string' ? JSON.parse(d.payload) : d.payload;
+            if (parsed && typeof parsed === 'object') {
+              state.ext = parsed;
+              localStorage.setItem('fm_mis_extended_data', JSON.stringify(state.ext));
+              refreshCurrentViewAfterCloudSync('ext');
+            }
+          } catch (e) {
+            console.warn('Error applying cloud ext_data', e);
+          }
+        }
+      }, err => console.warn('Ext snapshot notice:', err));
+
+      // 3. Core listener (Timetable, teachers, subjects, classrooms, grades)
+      col.doc('core_data').onSnapshot(doc => {
+        if (!doc.exists) return;
+        const d = doc.data();
+        if (d && d.deviceId !== FM_DEVICE_ID && d.updatedAt > (state._lastCoreSave || 0)) {
+          try {
+            const parsed = typeof d.payload === 'string' ? JSON.parse(d.payload) : d.payload;
+            if (parsed && typeof parsed === 'object') {
+              applyCloudCoreData(parsed);
+              refreshCurrentViewAfterCloudSync('core');
+            }
+          } catch (e) {
+            console.warn('Error applying cloud core_data', e);
+          }
+        }
+      }, err => console.warn('Core snapshot notice:', err));
+
+      // 4. Users listener
+      col.doc('users_data').onSnapshot(doc => {
+        if (!doc.exists) return;
+        const d = doc.data();
+        if (d && d.deviceId !== FM_DEVICE_ID) {
+          try {
+            const parsed = typeof d.payload === 'string' ? JSON.parse(d.payload) : d.payload;
+            if (parsed && Array.isArray(parsed.users)) {
+              state.users = parsed.users;
+              localStorage.setItem('fm_system_users', JSON.stringify(state.users));
+            }
+            if (parsed && parsed.rolePermissions) {
+              state.rolePermissions = parsed.rolePermissions;
+              localStorage.setItem('fm_role_permissions', JSON.stringify(state.rolePermissions));
+            }
+          } catch (e) {
+            console.warn('Error applying cloud users_data', e);
+          }
+        }
+      }, err => console.warn('Users snapshot notice:', err));
+    }
+
+    function applyCloudCoreData(data) {
+      if (!data) return;
+      if (Array.isArray(data.teachers)) { state.teachers = data.teachers; DEFAULT_MOCK_DATA.teachers = data.teachers; }
+      if (Array.isArray(data.classrooms)) { state.classrooms = data.classrooms; DEFAULT_MOCK_DATA.classrooms = data.classrooms; }
+      if (Array.isArray(data.rooms)) { state.rooms = data.rooms; DEFAULT_MOCK_DATA.rooms = data.rooms; }
+      if (Array.isArray(data.periods)) {
+        state.periods = normalizePeriods(data.periods);
+        periodsData = state.periods;
+        try { localStorage.setItem('fm_timetable_periods', JSON.stringify(periodsData)); } catch(e){}
+      }
+      if (Array.isArray(data.subjectGroups)) {
+        state.subjectGroups = data.subjectGroups;
+        try { localStorage.setItem('fm_subject_groups', JSON.stringify(state.subjectGroups)); } catch(e){}
+      }
+      if (Array.isArray(data.days)) { state.days = data.days; daysData = data.days; }
+      if (Array.isArray(data.grades)) {
+        allGradesRaw = data.grades;
+        currentGradesData = [ ...data.grades ];
+        DEFAULT_MOCK_DATA.grades = allGradesRaw;
+      }
+      if (Array.isArray(data.lessonPlans)) { lessonPlansData = data.lessonPlans; DEFAULT_MOCK_DATA.lessonPlans = lessonPlansData; }
+      if (Array.isArray(data.supervisions)) { supervisionList = data.supervisions; DEFAULT_MOCK_DATA.supervisions = supervisionList; }
+      if (Array.isArray(data.timetables)) { timetablesList = data.timetables; DEFAULT_MOCK_DATA.timetables = timetablesList; }
+      if (Array.isArray(data.substitutes)) { substituteList = data.substitutes; DEFAULT_MOCK_DATA.substitutes = substituteList; }
+      if (data.schoolInfo) { state.schoolInfo = { ...state.schoolInfo, ...data.schoolInfo }; }
+
+      try {
+        localStorage.setItem('fm_core_data', JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function refreshCurrentViewAfterCloudSync(type) {
+      try {
+        if (typeof renderCharts === 'function' && DEFAULT_MOCK_DATA.summary) {
+          renderCharts(DEFAULT_MOCK_DATA.summary, allGradesRaw || DEFAULT_MOCK_DATA.grades);
+        }
+        if (typeof applyGradeFilters === 'function') {
+          applyGradeFilters();
+        }
+        if (typeof renderTimetableGrid === 'function') {
+          renderTimetableGrid();
+        }
+        if (typeof renderLessonPlansTable === 'function') {
+          renderLessonPlansTable();
+        }
+        if (typeof renderSupervisionTable === 'function') {
+          renderSupervisionTable();
+        }
+        if (typeof onP6BatchClassChange === 'function') {
+          onP6BatchClassChange(true);
+        }
+        if (typeof renderHomeVisitTable === 'function') {
+          renderHomeVisitTable();
+        }
+      } catch (err) {
+        console.warn('refreshCurrentViewAfterCloudSync notice:', err);
+      }
+    }
+
+    function triggerCloudSync(type = 'all') {
+      if (!cloudDb || !cloudSyncActive) return;
+
+      if (cloudSyncDebounceTimers[type]) {
+        clearTimeout(cloudSyncDebounceTimers[type]);
+      }
+
+      cloudSyncDebounceTimers[type] = setTimeout(async () => {
+        try {
+          let updaterName = 'คุณครู';
+          try {
+            const userSession = JSON.parse(localStorage.getItem('fm_user_session') || '{}');
+            if (userSession.name) updaterName = userSession.name;
+          } catch(e) {}
+          const now = Date.now();
+
+          if (type === 'ext' || type === 'all') {
+            await cloudDb.collection('academic_mis_live').doc('ext_data').set({
+              payload: JSON.stringify(state.ext || {}),
+              updatedAt: now,
+              updatedBy: updaterName,
+              deviceId: FM_DEVICE_ID
+            });
+          }
+
+          if (type === 'core' || type === 'all') {
+            const coreData = {
+              schoolInfo: state.schoolInfo,
+              teachers: state.teachers,
+              classrooms: state.classrooms,
+              rooms: state.rooms,
+              periods: state.periods,
+              subjectGroups: state.subjectGroups,
+              days: state.days,
+              grades: allGradesRaw,
+              lessonPlans: lessonPlansData,
+              supervisions: supervisionList,
+              timetables: timetablesList,
+              substitutes: substituteList
+            };
+            await cloudDb.collection('academic_mis_live').doc('core_data').set({
+              payload: JSON.stringify(coreData),
+              updatedAt: now,
+              updatedBy: updaterName,
+              deviceId: FM_DEVICE_ID
+            });
+          }
+
+          if (type === 'users' || type === 'all') {
+            await cloudDb.collection('academic_mis_live').doc('users_data').set({
+              payload: JSON.stringify({
+                users: state.users || state.systemUsers || [],
+                rolePermissions: state.rolePermissions || {}
+              }),
+              updatedAt: now,
+              updatedBy: updaterName,
+              deviceId: FM_DEVICE_ID
+            });
+          }
+
+          await cloudDb.collection('academic_mis_live').doc('meta_data').set({
+            schoolName: state.schoolInfo?.name || 'โรงเรียนดงสวรรค์วิทยา',
+            updatedAt: now,
+            updatedBy: updaterName,
+            deviceId: FM_DEVICE_ID,
+            status: 'active'
+          });
+
+          lastCloudSyncTimestamp = now;
+          cloudLastUpdatedBy = updaterName;
+          cloudLastUpdateTimeStr = new Date(now).toLocaleTimeString('th-TH');
+          updateCloudSyncUI('connected', `⚡ คลาวด์สด (${cloudLastUpdateTimeStr})`);
+        } catch (err) {
+          console.error('Cloud sync push error:', err);
+          updateCloudSyncUI('error', 'คลาวด์ขัดข้อง');
+        }
+      }, 700);
+    }
+
+    async function pushAllDataToCloud(silent = false) {
+      if (!cloudDb) {
+        if (!silent) alert('ไม่สามารถเชื่อมต่อ Firebase Cloud ได้ในขณะนี้');
+        return;
+      }
+      try {
+        if (!silent) showToast('กำลังส่งข้อมูลขึ้น Firebase Cloud...', 'info');
+        triggerCloudSync('all');
+        if (!silent) {
+          setTimeout(() => showToast('✅ ส่งข้อมูลขึ้นคลาวด์เรียบร้อยแล้ว!', 'info'), 1000);
+        }
+      } catch (e) {
+        if (!silent) alert('เกิดข้อผิดพลาดในการส่งข้อมูล: ' + e.message);
+      }
+    }
+
+    async function pullAllDataFromCloud(manual = true) {
+      if (!cloudDb) {
+        if (manual) alert('ไม่สามารถเชื่อมต่อ Firebase Cloud ได้ในขณะนี้');
+        return;
+      }
+      try {
+        if (manual) showToast('กำลังดึงข้อมูลล่าสุดจาก Firebase Cloud...', 'info');
+
+        const coreDoc = await cloudDb.collection('academic_mis_live').doc('core_data').get();
+        if (coreDoc.exists) {
+          const d = coreDoc.data();
+          const parsed = typeof d.payload === 'string' ? JSON.parse(d.payload) : d.payload;
+          applyCloudCoreData(parsed);
+        }
+
+        const extDoc = await cloudDb.collection('academic_mis_live').doc('ext_data').get();
+        if (extDoc.exists) {
+          const d = extDoc.data();
+          const parsed = typeof d.payload === 'string' ? JSON.parse(d.payload) : d.payload;
+          state.ext = parsed;
+          localStorage.setItem('fm_mis_extended_data', JSON.stringify(state.ext));
+        }
+
+        const usersDoc = await cloudDb.collection('academic_mis_live').doc('users_data').get();
+        if (usersDoc.exists) {
+          const d = usersDoc.data();
+          const parsed = typeof d.payload === 'string' ? JSON.parse(d.payload) : d.payload;
+          if (parsed && Array.isArray(parsed.users)) {
+            state.users = parsed.users;
+            localStorage.setItem('fm_system_users', JSON.stringify(state.users));
+          }
+          if (parsed && parsed.rolePermissions) {
+            state.rolePermissions = parsed.rolePermissions;
+            localStorage.setItem('fm_role_permissions', JSON.stringify(state.rolePermissions));
+          }
+        }
+
+        refreshCurrentViewAfterCloudSync('all');
+
+        if (manual) {
+          showToast('✅ ดึงข้อมูลล่าสุดจากคลาวด์เรียบร้อยแล้ว!', 'info');
+        }
+      } catch (e) {
+        console.error('pullAllDataFromCloud error:', e);
+        if (manual) alert('เกิดข้อผิดพลาดในการดึงข้อมูล: ' + e.message);
+      }
+    }
+
+    function updateCloudSyncUI(status, label) {
+      const btn = document.getElementById('btnHeaderCloudSync');
+      const text = document.getElementById('headerCloudSyncText');
+      if (!btn || !text) return;
+
+      if (status === 'connected') {
+        btn.className = 'bg-emerald-500/90 hover:bg-emerald-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 border border-emerald-400/40 cursor-pointer';
+        text.textContent = label || '⚡ คลาวด์สด (Live Sync)';
+      } else if (status === 'syncing') {
+        btn.className = 'bg-blue-500/90 hover:bg-blue-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 border border-blue-400/40 cursor-pointer';
+        text.textContent = '🔄 กำลังซิงค์...';
+      } else if (status === 'offline') {
+        btn.className = 'bg-slate-600 hover:bg-slate-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 border border-slate-500 cursor-pointer';
+        text.textContent = label || 'ออฟไลน์ (Local)';
+      } else {
+        btn.className = 'bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 border border-amber-500 cursor-pointer';
+        text.textContent = label || 'คลาวด์ขัดข้อง';
+      }
+    }
+
+    function openModalCloudSync() {
+      const modal = document.getElementById('modalCloudSync');
+      if (!modal) return;
+      const statusText = document.getElementById('cloudModalStatusText');
+      const timeText = document.getElementById('cloudModalLastTime');
+      const byText = document.getElementById('cloudModalLastUser');
+      if (statusText) statusText.textContent = cloudDb ? '🟢 ออนไลน์พร้อมซิงค์เรียลไทม์ (Cloud Connected)' : '⚪ ออฟไลน์ (LocalStorage)';
+      if (timeText) timeText.textContent = cloudLastUpdateTimeStr || '-';
+      if (byText) byText.textContent = cloudLastUpdatedBy || '-';
+      openModal('modalCloudSync');
+    }
+
     // Initialize App
     async function initApp() {
       // 1. Instant hydration with complete mock data
@@ -16068,6 +16522,11 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
         try { initExtendedTabRenderers(); } catch (e) { console.warn('initExtendedTabRenderers notice:', e); }
       }
       populateCommonDropdowns();
+
+      // Initialize Firebase Cloud Firestore Real-time Multi-User Sync
+      if (typeof initFirebaseCloudSync === 'function') {
+        try { initFirebaseCloudSync(); } catch (e) { console.warn('Cloud sync init notice:', e); }
+      }
 
       // Initialize Lucide Icons with safety retries
       if (window.lucide && typeof lucide.createIcons === 'function') {
@@ -17223,6 +17682,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
 
       try {
         localStorage.setItem('fm_system_users', JSON.stringify(state.users));
+        if (typeof triggerCloudSync === 'function') triggerCloudSync('users');
       } catch (err) {}
 
       closeModal('modalAddUser');
@@ -17240,6 +17700,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
         u.status = u.status === 'active' ? 'inactive' : 'active';
         try {
           localStorage.setItem('fm_system_users', JSON.stringify(state.users));
+          if (typeof triggerCloudSync === 'function') triggerCloudSync('users');
         } catch (e) {}
         renderUserManagementTable();
         showToast('อัปเดตสถานะบัญชีเรียบร้อยแล้ว');
@@ -17258,6 +17719,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
         state.users = state.users.filter(x => x.id !== userId);
         try {
           localStorage.setItem('fm_system_users', JSON.stringify(state.users));
+          if (typeof triggerCloudSync === 'function') triggerCloudSync('users');
         } catch (e) {}
         renderUserManagementTable();
         showToast('ลบบัญชีเรียบร้อยแล้ว');
@@ -17269,6 +17731,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
         state.users = JSON.parse(JSON.stringify(DEFAULT_SYSTEM_USERS));
         try {
           localStorage.setItem('fm_system_users', JSON.stringify(state.users));
+          if (typeof triggerCloudSync === 'function') triggerCloudSync('users');
         } catch (e) {}
         renderUserManagementTable();
         showToast('รีเซ็ตรายชื่อผู้ใช้เริ่มต้นเรียบร้อยแล้ว');
@@ -21011,6 +21474,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
     // -------------------------------------------------------------
     function saveCoreDataToStorage() {
       try {
+        state._lastCoreSave = Date.now();
         const coreData = {
           schoolInfo: state.schoolInfo,
           teachers: state.teachers,
@@ -21026,6 +21490,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
           substitutes: substituteList
         };
         localStorage.setItem('fm_core_data', JSON.stringify(coreData));
+        if (typeof triggerCloudSync === 'function') triggerCloudSync('core');
       } catch (e) {
         console.warn('Failed to save core data to localStorage', e);
       }
