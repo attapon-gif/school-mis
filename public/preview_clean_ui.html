@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตัวอย่างหน้าจอ ปพ.5 & เยี่ยมบ้าน สไตล์เรียบร้อย อ่านง่าย (Clean Minimalist)</title>
+  <!-- Google Fonts: Sarabun & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .clean-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .clean-table th {
+      background-color: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      padding: 10px 8px;
+    }
+    .clean-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .clean-input {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: #1e293b;
+      transition: all 0.15s ease-in-out;
+    }
+    .clean-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+    }
+    .btn-dashed-add {
+      border: 1px dashed #94a3b8;
+      background: #ffffff;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease-in-out;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-dashed-add:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+      background-color: #eff6ff;
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+
+  <!-- TOP APP BAR / CONTEXT HEADER -->
+  <header class="clean-card p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="space-y-1">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+          PROTOTYPE DEMO
+        </span>
+        <h1 class="text-base sm:text-lg font-bold text-slate-800">
+          ตัวอย่างหน้าจอระบบงานวิชาการ: สไตล์เรียบร้อย อ่านง่าย (Clean & Minimalist)
+        </h1>
+      </div>
+      <p class="text-xs text-slate-500">
+        ถอดแบบโครงสร้างตามตัวอย่างที่อาจารย์ส่งมา: พื้นขาวโปร่งสบายตา หัวตารางสีฟ้าเทาอ่อน เส้นสายคมชัด สบายตา 100%
+      </p>
+    </div>
+
+    <!-- TAB SWITCHER BUTTONS -->
+    <div class="flex items-center gap-2 flex-wrap">
+      <button onclick="switchPreviewTab('pp5')" id="btnTabPp5" class="px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm">
+        <i data-lucide="table" class="w-4 h-4"></i> ตัวอย่างที่ 1: หน้า ปพ.5 สมบูรณ์แบบ
+      </button>
+      <button onclick="switchPreviewTab('homevisit')" id="btnTabHomeVisit" class="px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <i data-lucide="home" class="w-4 h-4"></i> ตัวอย่างที่ 2: หน้าเยี่ยมบ้าน สพฐ.
+      </button>
+      <button onclick="switchPreviewTab('budget')" id="btnTabBudget" class="px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <i data-lucide="file-text" class="w-4 h-4"></i> ตัวอย่างที่ 3: ตารางแบบตัวอย่างเดิม
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- PREVIEW 1: หน้า ปพ.5 สมบูรณ์แบบ (Clean Minimalist Style) -->
+  <!-- ========================================================================= -->
+  <main id="previewPp5" class="space-y-6">
+
+    <!-- 1. Context & Subject Selector Card -->
+    <div class="clean-card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            แบบบันทึกผลการพัฒนาคุณภาพผู้เรียน (ปพ.5)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">โรงเรียนดงสวรรค์วิทยา • ภาคเรียนที่ 1 ปีการศึกษา 2569</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="clean-input text-xs font-semibold hover:bg-slate-50 flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-600"></i> พิมพ์เอกสาร ปพ.5
+          </button>
+          <button class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 rounded-md text-xs font-semibold shadow-xs flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> ส่งออก Excel
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Row: Clean Dropdowns & Settings -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ระดับชั้น / ห้องเรียน</label>
+          <select class="clean-input w-full font-semibold">
+            <option>ชั้นมัธยมศึกษาปีที่ 3/1 (17 คน)</option>
+            <option>ชั้นมัธยมศึกษาปีที่ 2/1 (26 คน)</option>
+            <option>ชั้นมัธยมศึกษาปีที่ 1/1 (25 คน)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">รายวิชา</label>
+          <select class="clean-input w-full font-semibold">
+            <option>ค23101 คณิตศาสตร์ 5 (1.5 หน่วยกิต)</option>
+            <option>ท23101 ภาษาไทย 5 (1.5 หน่วยกิต)</option>
+            <option>ว23101 วิทยาศาสตร์ 5 (2.0 หน่วยกิต)</option>
+            <option>อ23101 ภาษาอังกฤษ 5 (1.5 หน่วยกิต)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">หน่วยกิต & ชั่วโมงเรียน</label>
+          <div class="flex items-center gap-2">
+            <input type="text" readonly value="1.5 หน่วยกิต (60 ชม.)" class="clean-input w-full font-semibold bg-slate-50 text-slate-700">
+            <button class="clean-input text-xs hover:bg-slate-50 font-bold whitespace-nowrap text-blue-600" title="คลิกเพื่อแก้ไข">
+              แก้ไข
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ครูผู้สอน</label>
+          <input type="text" readonly value="นางสาวศิริพร ดงอนนท์" class="clean-input w-full bg-slate-50 text-slate-700">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ตารางคะแนน 70:30 (สไตล์ Clean Minimalist ตามรูปตัวอย่าง) -->
+    <div class="clean-card p-5 space-y-3">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-sm font-bold text-slate-800">ตารางบันทึกคะแนนและประเมินผลการเรียน (สัดส่วน 70 : 30)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">เกณฑ์เวลาเรียน สพฐ. $\ge$ 80% (อย่างน้อย 48 จาก 60 ชั่วโมง) หากต่ำกว่าจะติด มส.</p>
+        </div>
+        <button class="btn-dashed-add">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มนักเรียน / คะแนน
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-slate-200">
+        <table class="clean-table w-full text-center">
+          <thead>
+            <tr>
+              <th class="w-12">ที่</th>
+              <th class="w-24 text-left">รหัสนักเรียน</th>
+              <th class="text-left w-56">ชื่อ - สกุล</th>
+              <th class="w-24">เวลาเรียน (ชม.)</th>
+              <th class="w-20">ก่อนกลาง (30)</th>
+              <th class="w-20">กลางภาค (20)</th>
+              <th class="w-20">หลังกลาง (20)</th>
+              <th class="w-20">ปลายภาค (30)</th>
+              <th class="w-20 bg-blue-50/70 text-blue-900 font-bold">รวม (100)</th>
+              <th class="w-20 bg-slate-200 text-slate-900 font-bold">เกรด</th>
+              <th class="text-left w-28">ผลการประเมิน</th>
+              <th class="w-16">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            <tr class="hover:bg-slate-50/80">
+              <td class="text-slate-500 font-semibold">1</td>
+              <td class="text-left font-mono text-slate-600">5863</td>
+              <td class="text-left font-semibold text-slate-800">เด็กชายทัศนัย ทองภู</td>
+              <td><input type="number" value="59" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="6" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="6" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="4" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="8" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td class="font-bold text-slate-800 bg-blue-50/30">24</td>
+              <td><span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">0</span></td>
+              <td class="text-left text-xs text-rose-600 font-medium">ติด 0 (แก้ตัว)</td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="text-slate-500 font-semibold">2</td>
+              <td class="text-left font-mono text-slate-600">5866</td>
+              <td class="text-left font-semibold text-slate-800">เด็กชายบุญญฤทธิ์ แก้วกัณหา</td>
+              <td><input type="number" value="58" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="30" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="6" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="11" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="8" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td class="font-bold text-slate-800 bg-blue-50/30">55</td>
+              <td><span class="px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">1.5</span></td>
+              <td class="text-left text-xs text-slate-600 font-medium">ปกติ</td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="text-slate-500 font-semibold">3</td>
+              <td class="text-left font-mono text-slate-600">5868</td>
+              <td class="text-left font-semibold text-slate-800">นายปัณณวิชญ์ รัชนี</td>
+              <td><input type="number" value="60" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="30" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="10" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="13" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="10" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td class="font-bold text-slate-800 bg-blue-50/30">63</td>
+              <td><span class="px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">2.0</span></td>
+              <td class="text-left text-xs text-slate-600 font-medium">ปกติ</td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="text-slate-500 font-semibold">4</td>
+              <td class="text-left font-mono text-slate-600">5888</td>
+              <td class="text-left font-semibold text-slate-800">เด็กหญิงศิริลักษณ์ ปลื้มจิตร</td>
+              <td><input type="number" value="60" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="30" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="16" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="20" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td><input type="number" value="10" class="clean-input w-16 text-center text-xs py-1"></td>
+              <td class="font-bold text-slate-800 bg-blue-50/30">76</td>
+              <td><span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">3.5</span></td>
+              <td class="text-left text-xs text-emerald-700 font-medium">ดีมาก</td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+          </tbody>
+          <tfoot class="bg-slate-50 font-bold border-t border-slate-200">
+            <tr>
+              <td colspan="3" class="text-left font-bold text-slate-700">รวม / ค่าเฉลี่ยทั้งห้อง (17 คน)</td>
+              <td class="font-mono">59.2</td>
+              <td class="font-mono">24.5</td>
+              <td class="font-mono">9.8</td>
+              <td class="font-mono">14.1</td>
+              <td class="font-mono">9.5</td>
+              <td class="font-mono bg-blue-50/50 text-blue-900">57.9</td>
+              <td class="font-mono">1.88</td>
+              <td colspan="2" class="text-left text-xs text-slate-500">GPA ประจำวิชา</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="pt-1">
+        <button class="btn-dashed-add">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มรายการเดิม
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. สรุปการกระจายเกรด (Clean Minimalist Summary Card) -->
+    <div class="clean-card p-5 space-y-3">
+      <h3 class="text-sm font-bold text-slate-800">สรุปผลการประเมินและการกระจายระดับผลการเรียน</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2 text-center text-xs">
+        <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="text-slate-500 font-semibold">เกรด 4</div>
+          <div class="text-base font-bold text-slate-800 mt-1">2 คน</div>
+          <div class="text-[10px] text-slate-400">11.8%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="text-slate-500 font-semibold">เกรด 3.5</div>
+          <div class="text-base font-bold text-slate-800 mt-1">3 คน</div>
+          <div class="text-[10px] text-slate-400">17.6%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="text-slate-500 font-semibold">เกรด 3</div>
+          <div class="text-base font-bold text-slate-800 mt-1">0 คน</div>
+          <div class="text-[10px] text-slate-400">0.0%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="text-slate-500 font-semibold">เกรด 2.5</div>
+          <div class="text-base font-bold text-slate-800 mt-1">0 คน</div>
+          <div class="text-[10px] text-slate-400">0.0%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="text-slate-500 font-semibold">เกรด 2</div>
+          <div class="text-base font-bold text-slate-800 mt-1">4 คน</div>
+          <div class="text-[10px] text-slate-400">23.5%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="text-slate-500 font-semibold">เกรด 1.5</div>
+          <div class="text-base font-bold text-slate-800 mt-1">2 คน</div>
+          <div class="text-[10px] text-slate-400">11.8%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="text-slate-500 font-semibold">เกรด 1</div>
+          <div class="text-base font-bold text-slate-800 mt-1">4 คน</div>
+          <div class="text-[10px] text-slate-400">23.5%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-rose-200 bg-rose-50/50">
+          <div class="text-rose-700 font-bold">เกรด 0</div>
+          <div class="text-base font-bold text-rose-800 mt-1">2 คน</div>
+          <div class="text-[10px] text-rose-500">11.8%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-amber-200 bg-amber-50/50">
+          <div class="text-amber-700 font-bold">ติด ร</div>
+          <div class="text-base font-bold text-amber-800 mt-1">0 คน</div>
+          <div class="text-[10px] text-amber-500">0.0%</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-purple-200 bg-purple-50/50">
+          <div class="text-purple-700 font-bold">ติด มส</div>
+          <div class="text-base font-bold text-purple-800 mt-1">0 คน</div>
+          <div class="text-[10px] text-purple-500">0.0%</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- PREVIEW 2: หน้าเยี่ยมบ้าน สพฐ. (Clean Minimalist Style) -->
+  <!-- ========================================================================= -->
+  <main id="previewHomeVisit" class="hidden space-y-6">
+
+    <!-- Header Card -->
+    <div class="clean-card p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            แบบบันทึกการเยี่ยมบ้านนักเรียน (ตามแนวทาง สพฐ. 4 หน้า A4)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">บูรณาการระบบดูแลช่วยเหลือนักเรียน และคัดกรองนักเรียนยากจนรายบุคคล</p>
+        </div>
+        <button class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-md text-xs font-semibold shadow-xs flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> บันทึกการเยี่ยมบ้านใหม่
+        </button>
+      </div>
+    </div>
+
+    <!-- Section 1: ข้อมูลนักเรียนและครอบครัว (Card 1) -->
+    <div class="clean-card p-5 space-y-4">
+      <div>
+        <h3 class="text-sm font-bold text-slate-800">1. ข้อมูลนักเรียนและที่อยู่อาศัย</h3>
+        <p class="text-xs text-slate-500 mt-0.5">ระบุข้อมูลพื้นฐานและพิกัดที่ตั้งบ้านของนักเรียน</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ชื่อ - สกุล นักเรียน *</label>
+          <input type="text" value="ด.ช.ธนภัทร วงศ์ษา" class="clean-input w-full font-semibold">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">เลขประจำตัวนักเรียน</label>
+          <input type="text" value="5863" class="clean-input w-full font-mono">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ระดับชั้น / ห้องเรียน</label>
+          <select class="clean-input w-full font-semibold">
+            <option>ชั้นมัธยมศึกษาปีที่ 3/1</option>
+            <option>ชั้นมัธยมศึกษาปีที่ 2/1</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+        <div class="sm:col-span-2">
+          <label class="block font-semibold text-slate-700 mb-1">ที่อยู่ปัจจุบันที่ไปเยี่ยม</label>
+          <input type="text" value="บ้านเลขที่ 45 หมู่ที่ 3 บ้านดงสวรรค์ ตำบลดงสวรรค์ อำเภอนากลาง จังหวัดหนองบัวลำภู" class="clean-input w-full">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">วันที่ไปเยี่ยมบ้าน</label>
+          <input type="date" value="2026-06-15" class="clean-input w-full font-semibold">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: ตารางสมาชิกในครอบครัวและรายได้ (Clean Table สไตล์ตรงตามรูปตัวอย่าง) -->
+    <div class="clean-card p-5 space-y-3">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-sm font-bold text-slate-800">2. สมาชิกในครอบครัวและสถานะทางเศรษฐกิจ</h3>
+          <p class="text-xs text-slate-500 mt-0.5">ระบุรายชื่อสมาชิกที่อาศัยอยู่ร่วมกัน รายได้ และความสัมพันธ์</p>
+        </div>
+        <button class="btn-dashed-add">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มสมาชิกในครอบครัว
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-slate-200">
+        <table class="clean-table w-full text-center">
+          <thead>
+            <tr>
+              <th class="w-12">ที่</th>
+              <th class="text-left w-56">ชื่อ - สกุล สมาชิก</th>
+              <th class="w-32">ความสัมพันธ์</th>
+              <th class="w-24">อายุ (ปี)</th>
+              <th class="text-left w-44">อาชีพ</th>
+              <th class="w-36 text-right">รายได้เฉลี่ย (บาท/เดือน)</th>
+              <th class="w-16">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            <tr class="hover:bg-slate-50/80">
+              <td class="text-slate-500 font-semibold">1</td>
+              <td><input type="text" value="นายสมศักดิ์ วงศ์ษา" class="clean-input w-full text-xs"></td>
+              <td>
+                <select class="clean-input w-full text-xs">
+                  <option selected>บิดา</option>
+                  <option>มารดา</option>
+                  <option>ปู่/ย่า/ตา/ยาย</option>
+                </select>
+              </td>
+              <td><input type="number" value="48" class="clean-input w-16 text-center text-xs"></td>
+              <td><input type="text" value="เกษตรกรรม / ทำนา" class="clean-input w-full text-xs"></td>
+              <td><input type="number" value="6500" class="clean-input w-28 text-right font-mono text-xs"></td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="text-slate-500 font-semibold">2</td>
+              <td><input type="text" value="นางสมศรี วงศ์ษา" class="clean-input w-full text-xs"></td>
+              <td>
+                <select class="clean-input w-full text-xs">
+                  <option>บิดา</option>
+                  <option selected>มารดา</option>
+                  <option>ปู่/ย่า/ตา/ยาย</option>
+                </select>
+              </td>
+              <td><input type="number" value="45" class="clean-input w-16 text-center text-xs"></td>
+              <td><input type="text" value="รับจ้างทั่วไป" class="clean-input w-full text-xs"></td>
+              <td><input type="number" value="4000" class="clean-input w-28 text-right font-mono text-xs"></td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+          </tbody>
+          <tfoot class="bg-slate-50 font-bold border-t border-slate-200">
+            <tr>
+              <td colspan="5" class="text-left font-bold text-slate-700">รายได้รวมของครอบครัว (บาท/เดือน)</td>
+              <td class="text-right font-mono text-slate-900 font-bold">10,500.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="pt-1">
+        <button class="btn-dashed-add">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มรายการเดิม
+        </button>
+      </div>
+    </div>
+
+    <!-- Section 3: สรุปผลและปุ่มดำเนินการ -->
+    <div class="clean-card p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          สถานะ: เยี่ยมบ้านเรียบร้อยแล้ว
+        </span>
+        <span class="text-xs text-slate-500">บันทึกโดย: ครูประจำชั้น ม.3/1</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="clean-input text-xs font-bold hover:bg-slate-50 flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-600"></i> ดูเอกสาร สพฐ. 4 หน้า A4
+        </button>
+        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-xs font-semibold shadow-xs flex items-center gap-1.5">
+          <i data-lucide="save" class="w-3.5 h-3.5"></i> บันทึกข้อมูลเยี่ยมบ้าน
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- PREVIEW 3: ตารางแบบตัวอย่างเดิม (Budget Transfer 1:1 Match) -->
+  <!-- ========================================================================= -->
+  <main id="previewBudget" class="hidden space-y-6">
+
+    <!-- Top Breadcrumb Selection Bar like Claude Screenshot -->
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <select class="clean-input font-bold bg-white text-slate-800">
+        <option>วิทยาลัยชุมชนหนองบัวลำภู</option>
+      </select>
+      <select class="clean-input font-medium bg-white text-slate-700">
+        <option>แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์...</option>
+      </select>
+      <select class="clean-input font-medium bg-white text-slate-700">
+        <option>ผลผลิตที่ 1 : ผู้รับบริการการศึกษาในวิทยาลัยชุมชน...</option>
+      </select>
+    </div>
+
+    <!-- Card 1: รายการเดิม -->
+    <div class="clean-card p-6 space-y-3">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">รายการเดิม</h3>
+        <p class="text-xs text-slate-500 mt-0.5">รายการที่ขอโอนงบประมาณออก เลือกหรือพิมพ์รหัสงบประมาณจากรายการ ระบบจะเติมชื่อรหัสให้</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-slate-200">
+        <table class="clean-table w-full text-center">
+          <thead>
+            <tr>
+              <th class="w-12">ที่</th>
+              <th class="text-left w-64">หน่วยงาน/ชื่อโครงการ/รายการ</th>
+              <th class="w-40 text-left">ประเภทงบประมาณ</th>
+              <th class="w-40 text-left">รหัสงบประมาณ</th>
+              <th class="text-left">ชื่อรหัสงบประมาณ</th>
+              <th class="w-44 text-right">งปม.ที่ขอโอนเปลี่ยนแปลง (บาท)</th>
+              <th class="w-14">ลบ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            <tr>
+              <td class="text-slate-500 font-semibold">1</td>
+              <td><input type="text" value="เงินอุดหนุน ค่าใช้จ่ายดำเนินงาน" class="clean-input w-full text-xs"></td>
+              <td>
+                <select class="clean-input w-full text-xs">
+                  <option selected>เงินอุดหนุน</option>
+                  <option>งบดำเนินงาน</option>
+                  <option>งบลงทุน</option>
+                </select>
+              </td>
+              <td><input type="text" placeholder="เลือกหรือพิมพ์รหัส" class="clean-input w-full text-xs"></td>
+              <td><input type="text" class="clean-input w-full text-xs bg-slate-50"></td>
+              <td><input type="number" value="0.00" class="clean-input w-full text-right font-mono text-xs"></td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+          </tbody>
+          <tfoot class="bg-slate-50 font-bold border-t border-slate-200">
+            <tr>
+              <td colspan="5" class="text-left font-bold text-slate-800">รวมทั้งสิ้น</td>
+              <td class="text-right font-mono text-slate-900 font-bold">0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="pt-1">
+        <button class="btn-dashed-add">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มรายการเดิม
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 2: รายการใหม่ที่จะขอเปลี่ยนแปลง -->
+    <div class="clean-card p-6 space-y-3">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">รายการใหม่ที่จะขอเปลี่ยนแปลง</h3>
+        <p class="text-xs text-slate-500 mt-0.5">รายการที่รับโอนงบประมาณเข้า ยอดรวมต้องเท่ากับยอดรายการเดิม</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-slate-200">
+        <table class="clean-table w-full text-center">
+          <thead>
+            <tr>
+              <th class="w-12">ที่</th>
+              <th class="text-left w-64">โครงการ/รายการ</th>
+              <th class="w-40 text-left">ประเภทงบประมาณ</th>
+              <th class="w-40 text-left">รหัสงบประมาณ</th>
+              <th class="text-left">ชื่อรหัสงบประมาณ</th>
+              <th class="w-44 text-right">วงเงิน (บาท)</th>
+              <th class="w-14">ลบ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            <tr>
+              <td class="text-slate-500 font-semibold">1</td>
+              <td><input type="text" value="เงินอุดหนุน ค่าใช้จ่ายดำเนินงาน" class="clean-input w-full text-xs"></td>
+              <td>
+                <select class="clean-input w-full text-xs">
+                  <option selected>เงินอุดหนุน</option>
+                  <option>งบดำเนินงาน</option>
+                </select>
+              </td>
+              <td><input type="text" placeholder="เลือกหรือพิมพ์รหัส" class="clean-input w-full text-xs"></td>
+              <td><input type="text" class="clean-input w-full text-xs bg-slate-50"></td>
+              <td><input type="number" value="0.00" class="clean-input w-full text-right font-mono text-xs"></td>
+              <td><button class="text-slate-400 hover:text-slate-600 text-xs font-semibold">ลบ</button></td>
+            </tr>
+          </tbody>
+          <tfoot class="bg-slate-50 font-bold border-t border-slate-200">
+            <tr>
+              <td colspan="5" class="text-left font-bold text-slate-800">รวมทั้งสิ้น</td>
+              <td class="text-right font-mono text-slate-900 font-bold">0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="pt-1">
+        <button class="btn-dashed-add">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มรายการใหม่
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function switchPreviewTab(tab) {
+      const p1 = document.getElementById('previewPp5');
+      const p2 = document.getElementById('previewHomeVisit');
+      const p3 = document.getElementById('previewBudget');
+      const b1 = document.getElementById('btnTabPp5');
+      const b2 = document.getElementById('btnTabHomeVisit');
+      const b3 = document.getElementById('btnTabBudget');
+
+      [p1, p2, p3].forEach(el => el.classList.add('hidden'));
+      [b1, b2, b3].forEach(el => {
+        el.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+
+      if (tab === 'pp5') {
+        p1.classList.remove('hidden');
+        b1.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+      } else if (tab === 'homevisit') {
+        p2.classList.remove('hidden');
+        b2.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+      } else if (tab === 'budget') {
+        p3.classList.remove('hidden');
+        b3.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

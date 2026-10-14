@@ -1,0 +1,18 @@
+2026-10-12 14:17:00.299: [INFO] CurrentProfilePath: C:\Users\funma\OneDrive\Desktop\งานวิชาการและการสอน\ระบบงานวิชาการโรงเรียน\.temp_edge_gas\Default
+2026-10-12 14:17:00.299: [INFO] Profiles total count: 1
+2026-10-12 14:17:00.299: [INFO] Profile: name=Profile 1 path=C:\Users\funma\OneDrive\Desktop\งานวิชาการและการสอน\ระบบงานวิชาการโรงเรียน\.temp_edge_gas\Default lastActive=null
+2026-10-12 14:17:00.299: [INFO] LastUsedProfileDir: C:\Users\funma\OneDrive\Desktop\งานวิชาการและการสอน\ระบบงานวิชาการโรงเรียน\.temp_edge_gas\Default
+2026-10-12 14:17:00.299: [INFO] VisibilityChanged: 0
+2026-10-12 14:17:00.331: [INFO] OnDoneLoading sync enabled: 0
+2026-10-12 14:17:00.331: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-10-12 14:17:00.331: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-10-12 14:17:00.331: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-10-12 14:17:00.392: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-10-12 14:17:02.277: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-10-12 14:17:02.280: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-10-12 14:17:02.282: [INFO] Primary account changed.
+2026-10-12 14:17:02.282: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-10-12 14:17:02.292: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-10-12 14:17:02.309: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-10-12 14:17:08.380: [INFO] BookmarkNodeAdded, ABU: 0
+2026-10-12 14:17:08.855: [INFO] Sync initialization duration: 6485ms

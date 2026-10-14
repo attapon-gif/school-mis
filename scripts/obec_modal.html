@@ -1,0 +1,812 @@
+  <!-- MODAL: NEW HOME VISIT (แบบฟอร์มบันทึกการเยี่ยมบ้าน สพฐ. ฉบับทางการ 4 หน้า) -->
+  <div id="modalNewHomeVisit" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden my-auto animate-in fade-in duration-200">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center font-bold text-lg shadow-inner">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black tracking-tight leading-tight">บันทึกการเยี่ยมบ้านนักเรียน (แบบฟอร์ม สพฐ. ครบ 4 หน้า)</h3>
+            <p class="text-[11px] text-amber-100">บูรณาการคัดกรองนักเรียนยากจน (สพฐ./กสศ.) พร้อมพิมพ์รายงานทางการ 4 หน้า A4</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="fillDefaultObecHomeVisit()" class="px-3 py-1.5 rounded-xl bg-white text-amber-900 hover:bg-amber-100 font-bold text-xs flex items-center gap-1.5 shadow transition" title="ใส่ข้อมูลตัวอย่างมาตรฐาน สพฐ. เพื่อความสะดวกรวดเร็ว">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600"></i> ใส่ข้อมูลตัวอย่าง สพฐ.
+          </button>
+          <button type="button" onclick="closeModal('modalNewHomeVisit')" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stepper / Tabs navigation -->
+      <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex overflow-x-auto gap-2 shrink-0 text-xs font-bold">
+        <button type="button" onclick="switchHvTab(1)" id="hvTabBtn_1" class="hv-tab-btn active px-3.5 py-1.5 rounded-xl bg-white text-amber-900 border border-amber-300 shadow-2xs whitespace-nowrap flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] flex items-center justify-center">1</span>
+          หน้า 1: ทั่วไป/ยากจน/สมาชิกครัวเรือน
+        </button>
+        <button type="button" onclick="switchHvTab(2)" id="hvTabBtn_2" class="hv-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white/60 whitespace-nowrap flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-slate-300 text-slate-700 text-[10px] flex items-center justify-center">2</span>
+          หน้า 2: ความสัมพันธ์/เศรษฐกิจ/เสี่ยง 1
+        </button>
+        <button type="button" onclick="switchHvTab(3)" id="hvTabBtn_3" class="hv-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white/60 whitespace-nowrap flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-slate-300 text-slate-700 text-[10px] flex items-center justify-center">3</span>
+          หน้า 3: พฤติกรรมเสี่ยง 2/ผู้ให้ข้อมูล
+        </button>
+        <button type="button" onclick="switchHvTab(4)" id="hvTabBtn_4" class="hv-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white/60 whitespace-nowrap flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-slate-300 text-slate-700 text-[10px] flex items-center justify-center">4</span>
+          หน้า 4: ภาพถ่ายบ้าน 2 รูป/การรับรอง
+        </button>
+      </div>
+
+      <!-- Form Body (Scrollable) -->
+      <form id="formHomeVisit" onsubmit="handleSaveHomeVisit(event)" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs text-slate-700">
+        
+        <!-- =================================================================== -->
+        <!-- TAB 1 (สอดคล้องกับ หน้า 1/4 ของ สพฐ.) -->
+        <!-- =================================================================== -->
+        <div id="hvTabPane_1" class="hv-tab-pane space-y-4">
+          
+          <!-- คำชี้แจงหัวฟอร์ม -->
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-[11px] text-amber-900 leading-relaxed">
+            <strong>คำชี้แจงตามแบบ สพฐ.:</strong><br>
+            • แบบบันทึกการเยี่ยมบ้านฉบับนี้รวมการคัดกรองนักเรียนยากจนเข้าด้วยกัน เพื่อให้คุณครูสามารถลงพื้นที่ได้พร้อมกันในครั้งเดียว<br>
+            • การตอบแบบสอบถาม: หากเป็นตัวเลือกวงกลม (○) ให้เลือกเพียงข้อเดียว และหากเป็นสี่เหลี่ยม (□) ให้เลือกได้มากกว่า 1 ข้อ
+          </div>
+
+          <!-- ข้อมูลสถานศึกษา & นักเรียน -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between border-b pb-2">
+              <span class="font-bold text-slate-800 text-xs flex items-center gap-1.5">
+                <i data-lucide="school" class="w-4 h-4 text-blue-600"></i> ข้อมูลสถานศึกษา & นักเรียน
+              </span>
+              <span class="text-[10px] text-slate-500">แบบ สพฐ. หน้า 1/4</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">โรงเรียน</label>
+                <input type="text" id="hvSchoolName" value="โรงเรียนดงสวรรค์วิทยา" class="w-full px-3 py-1.5 border rounded-xl font-bold bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">สพป. / สพม.</label>
+                <input type="text" id="hvSpArea" value="สพม.ขอนแก่น" placeholder="ระบุเขตพื้นที่การศึกษา เช่น สพป./สพม." class="w-full px-3 py-1.5 border rounded-xl font-bold bg-white">
+              </div>
+            </div>
+
+            <!-- เลือกนักเรียนในระบบ -->
+            <div class="p-2.5 bg-white border border-amber-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="font-bold text-amber-950 flex items-center gap-1 text-xs">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-600"></i> เลือกนักเรียนในระบบ (ดึงข้อมูลอัตโนมัติ) *
+                </label>
+                <span id="hvStudentSelect_count" class="text-[10px] text-slate-400 font-bold">346 คน</span>
+              </div>
+              <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400"></i>
+                <input type="text" id="hvStudentSelect_search" oninput="filterStudentSelect('hvStudentSelect', this.value)" placeholder="🔍 ค้นหาชื่อ-สกุล, เลขประจำตัว หรือชั้น..." class="w-full pl-8 pr-8 py-1.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white font-normal">
+                <button type="button" onclick="document.getElementById('hvStudentSelect_search').value=''; filterStudentSelect('hvStudentSelect','');" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600">✕</button>
+              </div>
+              <select id="hvStudentSelect" onchange="onHomeVisitStudentChanged()" required class="w-full px-3 py-2 border rounded-xl font-bold bg-slate-50 text-xs text-slate-800"></select>
+            </div>
+
+            <!-- ข้อ 1. ชื่อนักเรียน & เลขบัตร ปชช. 13 หลัก -->
+            <div class="space-y-2 pt-1">
+              <div class="font-bold text-slate-800 text-xs">1. ข้อมูลนักเรียน</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">คำนำหน้า</label>
+                  <input type="text" id="hvTitle" placeholder="ด.ช. / ด.ญ. / นาย" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">ชื่อ</label>
+                  <input type="text" id="hvFirstName" placeholder="ชื่อจริง" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">นามสกุล</label>
+                  <input type="text" id="hvLastName" placeholder="นามสกุล" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">ชั้น</label>
+                  <input type="text" id="hvClass" placeholder="ม.1/1" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="sm:col-span-2">
+                  <label class="block text-slate-600 text-[11px] font-bold">เลขที่บัตรประชาชน (13 หลัก) *</label>
+                  <input type="text" id="hvCitizenId" maxlength="13" placeholder="1399900123451" class="w-full px-2.5 py-1.5 border rounded-xl font-mono font-bold tracking-widest text-blue-700 bg-white">
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">วันที่เยี่ยมบ้าน *</label>
+                  <input type="date" id="hvDate" value="2026-05-05" required class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">เลขประจำตัว</label>
+                  <input type="text" id="hvStudentId" placeholder="6588" class="w-full px-2.5 py-1.5 border rounded-xl font-mono font-bold bg-white">
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">เลขที่</label>
+                  <input type="number" id="hvNumber" value="1" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-slate-600 text-[11px] font-bold">รูปถ่ายนักเรียน (URL)</label>
+                  <input type="text" id="hvPhotoStudentUrl" placeholder="ลิงก์รูปนักเรียน..." class="w-full px-2.5 py-1.5 border rounded-xl text-[11px] bg-white">
+                </div>
+              </div>
+            </div>
+
+            <!-- ข้อ 2. ข้อมูลผู้ปกครองนักเรียน -->
+            <div class="space-y-2 pt-2 border-t">
+              <div class="flex items-center justify-between">
+                <div class="font-bold text-slate-800 text-xs">2. ข้อมูลผู้ปกครองนักเรียน</div>
+                <label class="flex items-center gap-1.5 text-slate-600 font-bold text-[11px]">
+                  <input type="checkbox" id="hvNoParent" onchange="toggleNoParent(this.checked)" class="rounded text-amber-600"> ไม่มีผู้ปกครอง
+                </label>
+              </div>
+
+              <div id="hvParentBox" class="space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div class="sm:col-span-2">
+                    <label class="block text-slate-600 text-[11px] font-bold">ชื่อ-สกุลผู้ปกครอง</label>
+                    <input type="text" id="hvParentName" placeholder="นาย/นาง/นางสาว..." class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                  </div>
+                  <div>
+                    <label class="block text-slate-600 text-[11px] font-bold">เบอร์โทรศัพท์</label>
+                    <input type="text" id="hvParentPhone" placeholder="08x-xxxxxxx" class="w-full px-2.5 py-1.5 border rounded-xl font-mono font-bold bg-white">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-slate-600 text-[11px] font-bold">ความสัมพันธ์กับนักเรียน</label>
+                    <input type="text" id="hvParentRelation" placeholder="บิดา / มารดา / ยาย / ลุง" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                  </div>
+                  <div>
+                    <label class="block text-slate-600 text-[11px] font-bold">อาชีพ</label>
+                    <input type="text" id="hvParentJob" placeholder="เกษตรกรรม / รับจ้าง" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                  </div>
+                  <div>
+                    <label class="block text-slate-600 text-[11px] font-bold">การศึกษาสูงสุด</label>
+                    <input type="text" id="hvParentEdu" placeholder="ประถมศึกษา / ม.3 / ม.6" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div class="sm:col-span-2">
+                    <label class="block text-slate-600 text-[11px] font-bold">เลขที่บัตรประชาชนผู้ปกครอง (13 หลัก)</label>
+                    <input type="text" id="hvParentCitizenId" maxlength="13" placeholder="3399900123451" class="w-full px-2.5 py-1.5 border rounded-xl font-mono font-bold tracking-widest text-slate-800 bg-white">
+                  </div>
+                  <div class="flex flex-col justify-end gap-1.5 pb-1">
+                    <label class="flex items-center gap-1.5 text-slate-700 font-bold text-[11px]">
+                      <input type="checkbox" id="hvNoParentCitizenId" class="rounded text-amber-600"> ไม่มีบัตรประจำตัวประชาชน
+                    </label>
+                    <label class="flex items-center gap-1.5 text-emerald-800 font-bold text-[11px]">
+                      <input type="checkbox" id="hvWelfareCard" checked class="rounded text-emerald-600"> เคยลงทะเบียนสวัสดิการแห่งรัฐ (บัตรคนจน)
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 3. ตารางสมาชิกในครัวเรือน (10 คน) สำหรับคัดกรองนักเรียนยากจน -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-2.5">
+            <div class="flex items-center justify-between border-b pb-2">
+              <div>
+                <span class="font-bold text-slate-800 text-xs">3. จำนวนสมาชิกในครัวเรือน (รวมตัวนักเรียน)</span>
+                <span class="text-[11px] text-amber-700 font-bold ml-1">(กรอกเฉพาะนักเรียนยากจนเท่านั้น)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-slate-600">จำนวนรวม:</span>
+                <input type="number" id="hvMemberCount" min="1" max="10" value="4" onchange="updateHouseholdTableRows()" class="w-14 px-2 py-0.5 border rounded-lg font-bold text-center bg-white">
+                <span class="text-[11px] text-slate-600 font-bold">คน</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table id="hvHouseholdTable" class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 text-center">
+                    <th class="p-1.5 border-r border-slate-200 w-8">คนที่</th>
+                    <th class="p-1.5 border-r border-slate-200 w-24">ความสัมพันธ์กับ นร.</th>
+                    <th class="p-1.5 border-r border-slate-200 w-12">อายุ</th>
+                    <th class="p-1.5 border-r border-slate-200 w-14">พิการ (✓/-)</th>
+                    <th class="p-1.5 border-r border-slate-200 w-20">ค่าจ้าง/เงินเดือน</th>
+                    <th class="p-1.5 border-r border-slate-200 w-20">เกษตร (หลังหัก)</th>
+                    <th class="p-1.5 border-r border-slate-200 w-20">ธุรกิจส่วนตัว</th>
+                    <th class="p-1.5 border-r border-slate-200 w-20">สวัสดิการรัฐ/บำนาญ</th>
+                    <th class="p-1.5 border-r border-slate-200 w-20">แหล่งอื่น (โอน/เช่า)</th>
+                    <th class="p-1.5 bg-amber-50 font-black text-amber-900 w-24">รวมเฉลี่ย/เดือน</th>
+                  </tr>
+                </thead>
+                <tbody id="hvHouseholdTbody" class="divide-y divide-slate-100">
+                  <!-- Populated by JS -->
+                </tbody>
+                <tfoot>
+                  <tr class="bg-amber-100/70 font-bold text-amber-950 border-t-2 border-amber-300">
+                    <td colspan="4" class="p-2 text-right">รวมรายได้ครัวเรือน (รายการที่ 1 - 10):</td>
+                    <td colspan="5" class="p-2 text-right">
+                      <span id="hvTotalIncomeLabel" class="text-sm font-black text-amber-900">0.00</span> บาท/เดือน
+                    </td>
+                    <td class="p-2"></td>
+                  </tr>
+                  <tr class="bg-amber-200/50 font-bold text-amber-950 border-t border-amber-200">
+                    <td colspan="4" class="p-2 text-right">รายได้ครัวเรือนเฉลี่ยต่อคน (หารด้วยจำนวนสมาชิก):</td>
+                    <td colspan="5" class="p-2 text-right">
+                      <span id="hvIncomePerPersonLabel" class="text-sm font-black text-blue-900">0.00</span> บาท/คน/เดือน
+                    </td>
+                    <td class="p-2 text-center text-[10px] text-slate-500 font-normal">(คำนวณอัตโนมัติ)</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- ข้อ 4. สถานะของครัวเรือน -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <div class="font-bold text-slate-800 text-xs border-b pb-1.5">
+              4. สถานะของครัวเรือน (กรอกเฉพาะบุคคลที่อาศัยในบ้านปัจจุบัน)
+            </div>
+
+            <!-- 4.1 ภาระพึ่งพิง -->
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-700 text-[11px]">4.1 ครัวเรือนมีภาระพึ่งพิง ดังนี้ (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvBurden_disabled" class="rounded text-amber-600"> มีคนพิการ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvBurden_elderly" class="rounded text-amber-600"> มีผู้สูงอายุเกิน 60 ปี</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvBurden_singleParent" class="rounded text-amber-600"> เป็นพ่อ/แม่เลี้ยงเดี่ยว</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvBurden_unemployed" class="rounded text-amber-600"> อายุ 15-65 ปีว่างงาน</label>
+              </div>
+            </div>
+
+            <!-- 4.2 ประเภทที่อยู่อาศัย -->
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-700 text-[11px]">4.2 ประเภทที่อยู่อาศัย ดังนี้ (เลือก 1 ข้อ):</label>
+              <div class="flex flex-wrap gap-4 bg-white p-2 rounded-xl border border-slate-200 font-bold">
+                <label class="flex items-center gap-1.5"><input type="radio" name="hvHousingType" value="own" checked class="text-amber-600"> บ้านของตนเอง</label>
+                <label class="flex items-center gap-1.5"><input type="radio" name="hvHousingType" value="rent" class="text-amber-600"> บ้านเช่า</label>
+                <label class="flex items-center gap-1.5"><input type="radio" name="hvHousingType" value="other" class="text-amber-600"> อาศัยอยู่กับผู้อื่น</label>
+              </div>
+            </div>
+
+            <!-- 4.3 สภาพที่อยู่อาศัย -->
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-700 text-[11px]">4.3 สภาพที่อยู่อาศัย ดังนี้ (เลือกได้หลายข้อ):</label>
+              <div class="space-y-1 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5">
+                  <input type="checkbox" id="hvCond_dilapidated" class="rounded text-amber-600"> สภาพบ้านชำรุดทรุดโทรม หรือ บ้านทำจากวัสดุพื้นบ้าน เช่น ไม้ไผ่ ใบจากหรือวัสดุเหลือใช้
+                </label>
+                <label class="flex items-center gap-1.5">
+                  <input type="checkbox" id="hvCond_noToilet" class="rounded text-amber-600"> ไม่มีห้องส้วมในที่อยู่อาศัยและบริเวณ
+                </label>
+              </div>
+            </div>
+
+            <!-- 4.4 ยานพาหนะของครอบครัว -->
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-700 text-[11px]">4.4 ยานพาหนะของครอบครัว:</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-2 rounded-xl border border-slate-200 text-[11px]">
+                <div class="flex items-center justify-between border-b sm:border-b-0 sm:border-r pr-2 pb-1 sm:pb-0">
+                  <span>• รถยนต์ส่วนบุคคล:</span>
+                  <div class="flex gap-2">
+                    <label><input type="radio" name="hvVeh_car" value="has"> มี</label>
+                    <label><input type="radio" name="hvVeh_car" value="none" checked> ไม่มี</label>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between border-b sm:border-b-0 sm:border-r px-2 pb-1 sm:pb-0">
+                  <span>• รถปิคอัพ/บรรทุกเล็ก/ตู้:</span>
+                  <div class="flex gap-2">
+                    <label><input type="radio" name="hvVeh_pickup" value="has"> มี</label>
+                    <label><input type="radio" name="hvVeh_pickup" value="none" checked> ไม่มี</label>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pl-2">
+                  <span>• รถไถ/เกี่ยวข้าว/อีแต๋น:</span>
+                  <div class="flex gap-2">
+                    <label><input type="radio" name="hvVeh_tractor" value="has"> มี</label>
+                    <label><input type="radio" name="hvVeh_tractor" value="none" checked> ไม่มี</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4.5 ที่ดินทำกิน -->
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-700 text-[11px]">4.5 เป็นเกษตรกร มีที่ดินทำกิน (รวมเช่า):</label>
+              <div class="flex flex-wrap gap-4 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvLand_less1Rai" class="rounded text-amber-600"> ไม่เกิน 1 ไร่</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvLand_noLand" checked class="rounded text-amber-600"> ไม่มีที่ดินเป็นของตนเอง</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2 (สอดคล้องกับ หน้า 2/4 ของ สพฐ.) -->
+        <!-- =================================================================== -->
+        <div id="hvTabPane_2" class="hv-tab-pane hidden space-y-4">
+          <div class="p-3 bg-blue-50 border border-blue-200 rounded-2xl text-[11px] text-blue-900 font-bold flex items-center justify-between">
+            <span>ตอนที่ 2: ความสัมพันธ์ในครอบครัว & พฤติกรรมความเสี่ยงเบื้องต้น</span>
+            <span>แบบ สพฐ. หน้า 2/4</span>
+          </div>
+
+          <!-- ข้อ 5. ความสัมพันธ์ในครอบครัว -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <div class="font-bold text-slate-800 text-xs border-b pb-1.5">5. ความสัมพันธ์ในครอบครัว</div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-1">5.1 สมาชิกในครอบครัวมีเวลาอยู่ร่วมกันกี่ชั่วโมงต่อวัน</label>
+                <div class="flex items-center gap-2">
+                  <input type="number" step="0.5" id="hvFamilyTogetherHours" value="3.5" class="w-24 px-3 py-1.5 border rounded-xl font-bold bg-white text-center">
+                  <span class="font-bold text-slate-600">ชั่วโมง / วัน</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-1">5.3 กรณีที่ผู้ปกครองไม่อยู่บ้านฝากเด็กนักเรียนอยู่บ้านกับใคร (ตอบ 1 ข้อ)</label>
+                <select id="hvCustodyWhenAway" class="w-full px-3 py-1.5 border rounded-xl font-bold bg-white text-xs">
+                  <option value="ญาติ" selected>ญาติ</option>
+                  <option value="เพื่อนบ้าน">เพื่อนบ้าน</option>
+                  <option value="นักเรียนอยู่บ้านด้วยตนเอง">นักเรียนอยู่บ้านด้วยตนเอง</option>
+                  <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 5.2 ตารางความสัมพันธ์ 5 คอลัมน์ -->
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 text-[11px]">5.2 ความสัมพันธ์ระหว่างนักเรียนกับสมาชิกในครอบครัว:</label>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table class="w-full text-center border-collapse text-[11px]">
+                  <thead>
+                    <tr class="bg-slate-100 font-bold border-b border-slate-200 text-slate-700">
+                      <th class="p-1.5 text-left pl-3 border-r">สมาชิก</th>
+                      <th class="p-1.5 border-r w-20">สนิทสนม</th>
+                      <th class="p-1.5 border-r w-20">เฉยๆ</th>
+                      <th class="p-1.5 border-r w-20">ห่างเหิน</th>
+                      <th class="p-1.5 border-r w-20">ขัดแย้ง</th>
+                      <th class="p-1.5 w-20">ไม่มี</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-normal">
+                    <tr class="hover:bg-slate-50"><td class="p-1.5 text-left pl-3 font-bold border-r">บิดา</td>
+                      <td class="border-r"><input type="radio" name="hvRel_father" value="สนิทสนม" checked></td>
+                      <td class="border-r"><input type="radio" name="hvRel_father" value="เฉยๆ"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_father" value="ห่างเหิน"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_father" value="ขัดแย้ง"></td>
+                      <td><input type="radio" name="hvRel_father" value="ไม่มี"></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50"><td class="p-1.5 text-left pl-3 font-bold border-r">มารดา</td>
+                      <td class="border-r"><input type="radio" name="hvRel_mother" value="สนิทสนม" checked></td>
+                      <td class="border-r"><input type="radio" name="hvRel_mother" value="เฉยๆ"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_mother" value="ห่างเหิน"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_mother" value="ขัดแย้ง"></td>
+                      <td><input type="radio" name="hvRel_mother" value="ไม่มี"></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50"><td class="p-1.5 text-left pl-3 font-bold border-r">พี่ชาย/น้องชาย</td>
+                      <td class="border-r"><input type="radio" name="hvRel_brother" value="สนิทสนม" checked></td>
+                      <td class="border-r"><input type="radio" name="hvRel_brother" value="เฉยๆ"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_brother" value="ห่างเหิน"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_brother" value="ขัดแย้ง"></td>
+                      <td><input type="radio" name="hvRel_brother" value="ไม่มี"></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50"><td class="p-1.5 text-left pl-3 font-bold border-r">พี่สาว/น้องสาว</td>
+                      <td class="border-r"><input type="radio" name="hvRel_sister" value="สนิทสนม" checked></td>
+                      <td class="border-r"><input type="radio" name="hvRel_sister" value="เฉยๆ"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_sister" value="ห่างเหิน"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_sister" value="ขัดแย้ง"></td>
+                      <td><input type="radio" name="hvRel_sister" value="ไม่มี"></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50"><td class="p-1.5 text-left pl-3 font-bold border-r">ปู่/ย่า/ตา/ยาย</td>
+                      <td class="border-r"><input type="radio" name="hvRel_grand" value="สนิทสนม" checked></td>
+                      <td class="border-r"><input type="radio" name="hvRel_grand" value="เฉยๆ"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_grand" value="ห่างเหิน"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_grand" value="ขัดแย้ง"></td>
+                      <td><input type="radio" name="hvRel_grand" value="ไม่มี"></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50"><td class="p-1.5 text-left pl-3 font-bold border-r">ญาติ</td>
+                      <td class="border-r"><input type="radio" name="hvRel_relative" value="สนิทสนม"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_relative" value="เฉยๆ" checked></td>
+                      <td class="border-r"><input type="radio" name="hvRel_relative" value="ห่างเหิน"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_relative" value="ขัดแย้ง"></td>
+                      <td><input type="radio" name="hvRel_relative" value="ไม่มี"></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50"><td class="p-1.5 text-left pl-3 font-bold border-r">อื่นๆ</td>
+                      <td class="border-r"><input type="radio" name="hvRel_other" value="สนิทสนม"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_other" value="เฉยๆ"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_other" value="ห่างเหิน"></td>
+                      <td class="border-r"><input type="radio" name="hvRel_other" value="ขัดแย้ง"></td>
+                      <td><input type="radio" name="hvRel_other" value="ไม่มี" checked></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 5.4 - 5.5 รายได้ & ค่าใช้จ่ายนักเรียน -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t">
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-0.5">5.4 รายได้ครัวเรือนเฉลี่ยต่อคน (คำนวณจากข้อ 3)</label>
+                <div class="flex items-center gap-2">
+                  <input type="text" id="hvIncomePerPersonText" value="2500" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+                  <span class="font-bold text-slate-600 whitespace-nowrap">บาท / คน</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-0.5">5.5 นักเรียนได้รับค่าใช้จ่ายจาก</label>
+                <input type="text" id="hvAllowanceFrom" value="บิดามารดา" placeholder="บิดามารดา / ญาติ" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-slate-600 text-[11px] font-bold">นักเรียนทำงานหารายได้ อาชีพ</label>
+                <input type="text" id="hvStudentJob" placeholder="ไม่มี หรือระบุอาชีพ" value="ไม่มี" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white">
+              </div>
+              <div>
+                <label class="block text-slate-600 text-[11px] font-bold">รายได้วันละ (บาท)</label>
+                <input type="number" id="hvStudentIncomeDaily" value="0" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white text-center">
+              </div>
+              <div>
+                <label class="block text-slate-600 text-[11px] font-bold">ได้เงินมา รร. วันละ (บาท)</label>
+                <input type="number" id="hvDailySchoolMoney" value="50" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white text-center">
+              </div>
+            </div>
+
+            <!-- 5.6 - 5.8 ความต้องการ & ข้อห่วงใย -->
+            <div class="space-y-2 pt-1 border-t">
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-1">5.6 สิ่งที่ผู้ปกครองต้องการให้โรงเรียนช่วยเหลือนักเรียน (เลือกได้หลายข้อ):</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-xl border border-slate-200">
+                  <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHelp_study" checked class="rounded text-amber-600"> ด้านการเรียน</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHelp_behavior" class="rounded text-amber-600"> ด้านพฤติกรรม</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHelp_economy" checked class="rounded text-amber-600"> ด้านเศรษฐกิจ (ขอทุน)</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHelp_other" class="rounded text-amber-600"> อื่นๆ</label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-1">5.7 ความช่วยเหลือที่ครอบครัวเคยได้รับจากหน่วยงานหรือต้องการได้รับการช่วยเหลือ:</label>
+                <div class="flex flex-wrap gap-4 bg-white p-2 rounded-xl border border-slate-200">
+                  <label class="flex items-center gap-1.5"><input type="checkbox" id="hvWelfare_elderly" class="rounded text-amber-600"> เบี้ยผู้สูงอายุ</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" id="hvWelfare_disability" class="rounded text-amber-600"> เบี้ยคนพิการ</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" id="hvWelfare_other" class="rounded text-amber-600"> อื่นๆ</label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-0.5">5.8 ข้อห่วงใยของผู้ปกครองที่มีต่อนักเรียน:</label>
+                <input type="text" id="hvParentConcern" value="อยากให้นักเรียนตั้งใจเรียน มีวินัย และจบการศึกษาตามเกณฑ์" class="w-full px-3 py-1.5 border rounded-xl font-bold bg-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 6. พฤติกรรมและความเสี่ยง (6.1 - 6.3) -->
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <div class="font-bold text-slate-800 text-xs border-b pb-1.5">6. พฤติกรรมและความเสี่ยง (ตอนต้น)</div>
+            
+            <!-- 6.1 สุขภาพ -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.1 สุขภาพ (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvRisk_weak" class="rounded text-rose-600"> ร่างกายไม่แข็งแรง</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvRisk_chronic" class="rounded text-rose-600"> มีโรคประจำตัว/ป่วยบ่อย</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvRisk_malnutrition" class="rounded text-rose-600"> มีภาวะทุพโภชนาการ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvRisk_severe" class="rounded text-rose-600"> ป่วยเป็นโรคร้ายแรง/เรื้อรัง</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvRisk_lowFitness" class="rounded text-rose-600"> สมรรถภาพทางร่างกายต่ำ</label>
+              </div>
+            </div>
+
+            <!-- 6.2 สวัสดิการหรือความปลอดภัย -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.2 สวัสดิการหรือความปลอดภัย (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_divorced" class="rounded text-rose-600"> พ่อแม่แยกทางกัน หรือแต่งงานใหม่</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_slum" class="rounded text-rose-600"> ที่พักในชุมชนแออัด/ใกล้แหล่งมั่วสุม</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_illness" class="rounded text-rose-600"> บุคคลในบ้านเจ็บป่วยโรคร้ายแรง/เรื้อรัง/ติดต่อ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_drug" class="rounded text-rose-600"> บุคคลในครอบครัวติดสารเสพติด</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_gambling" class="rounded text-rose-600"> บุคคลในครอบครัวเล่นการพนัน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_conflict" class="rounded text-rose-600"> มีความขัดแย้ง/ทะเลาะกันในครอบครัว</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_noCare" class="rounded text-rose-600"> ไม่มีผู้ดูแล</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_violence" class="rounded text-rose-600"> มีความขัดแย้งและใช้ความรุนแรงในบ้าน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_abused" class="rounded text-rose-600"> ถูกทารุณ/ทำร้ายจากคนในบ้าน/เพื่อนบ้าน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_sexual" class="rounded text-rose-600"> ถูกล่วงละเมิดทางเพศ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSafe_selfGamble" class="rounded text-rose-600"> นักเรียนเล่นการพนัน</label>
+              </div>
+            </div>
+
+            <!-- 6.3 ระยะทาง & การเดินทาง -->
+            <div class="space-y-2 pt-1 border-t">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">ระยะทางบ้านไป รร. (ไป/กลับ)</label>
+                  <div class="flex items-center gap-1">
+                    <input type="number" step="0.5" id="hvCommuteDist" value="3.5" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white text-center">
+                    <span class="font-bold text-slate-600 whitespace-nowrap">กม.</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">ชั่วโมงเดินทาง</label>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="hvCommuteHr" value="0" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white text-center">
+                    <span class="font-bold text-slate-600 whitespace-nowrap">ชม.</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">นาทีเดินทาง</label>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="hvCommuteMin" value="20" class="w-full px-2.5 py-1.5 border rounded-xl font-bold bg-white text-center">
+                    <span class="font-bold text-slate-600 whitespace-nowrap">นาที</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-1">การเดินทางของนักเรียนไปโรงเรียน (ตอบ 1 ข้อ):</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-xl border border-slate-200">
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="ผู้ปกครองมาส่ง"> ผู้ปกครองมาส่ง</label>
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="รถโดยสารประจำทาง"> รถโดยสารประจำทาง</label>
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="รถจักรยานยนต์" checked> รถจักรยานยนต์</label>
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="รถโรงเรียน"> รถโรงเรียน</label>
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="รถยนต์"> รถยนต์</label>
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="รถจักรยาน"> รถจักรยาน</label>
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="เดิน"> เดิน</label>
+                  <label class="flex items-center gap-1.5"><input type="radio" name="hvCommuteMethod" value="อื่นๆ"> อื่นๆ</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3 (สอดคล้องกับ หน้า 3/4 ของ สพฐ.) -->
+        <!-- =================================================================== -->
+        <div id="hvTabPane_3" class="hv-tab-pane hidden space-y-4">
+          <div class="p-3 bg-purple-50 border border-purple-200 rounded-2xl text-[11px] text-purple-900 font-bold flex items-center justify-between">
+            <span>ตอนที่ 3: พฤติกรรมความเสี่ยง (สารเสพติด/ความรุนแรง/เกม/สื่อ) & ผู้ให้ข้อมูล</span>
+            <span>แบบ สพฐ. หน้า 3/4</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <!-- 6.4 ภาระงาน -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.4 ภาระงานความรับผิดชอบของนักเรียนที่มีต่อครอบครัว (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvChore_house" checked class="rounded text-purple-600"> ช่วยงานบ้าน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvChore_care" class="rounded text-purple-600"> ช่วยดูแลคนเจ็บป่วย/พิการ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvChore_trade" class="rounded text-purple-600"> ช่วยค้าขายเล็กๆ น้อยๆ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvChore_outside" class="rounded text-purple-600"> ทำงานนอกบ้าน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvChore_farm" checked class="rounded text-purple-600"> ช่วยงานในนาไร่</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvChore_other" class="rounded text-purple-600"> อื่นๆ</label>
+              </div>
+            </div>
+
+            <!-- 6.5 กิจกรรมยามว่าง -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.5 กิจกรรมยามว่างหรืองานอดิเรก (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_tv" checked class="rounded text-purple-600"> ดูทีวี / ฟังเพลง</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_mall" class="rounded text-purple-600"> ไปเที่ยวห้าง / ดูหนัง</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_read" checked class="rounded text-purple-600"> อ่านหนังสือ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_friends" checked class="rounded text-purple-600"> ไปหาเพื่อน / เพื่อน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_motorcycle" class="rounded text-purple-600"> แว้น / สก๊อย</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_game" class="rounded text-purple-600"> เล่นเกม คอม / มือถือ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_park" class="rounded text-purple-600"> ไปสวนสาธารณะ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_snooker" class="rounded text-purple-600"> ไปร้านสนุกเกอร์</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvHobby_other" class="rounded text-purple-600"> อื่นๆ</label>
+              </div>
+            </div>
+
+            <!-- 6.6 สารเสพติด -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.6 พฤติกรรมการใช้สารเสพติด (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDrug_friends" class="rounded text-rose-600"> คบเพื่อนในกลุ่มที่ใช้สารเสพติด</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDrug_family" class="rounded text-rose-600"> สมาชิกในครอบครัวเกี่ยวกับสารเสพติด</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDrug_env" class="rounded text-rose-600"> อยู่ในสภาพแวดล้อมที่ใช้สารเสพติด</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDrug_current" class="rounded text-rose-600"> ปัจจุบันเกี่ยวข้องกับสารเสพติด</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDrug_smokeAlcohol" class="rounded text-rose-600"> ติดบุหรี่ สุรา หรือสารเสพติดอื่นๆ</label>
+              </div>
+            </div>
+
+            <!-- 6.7 ความรุนแรง -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.7 พฤติกรรมการใช้ความรุนแรง (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvVio_quarrel" class="rounded text-rose-600"> มีการทะเลาะวิวาท</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvVio_bully" class="rounded text-rose-600"> ก้าวร้าว เกเร</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvVio_frequent" class="rounded text-rose-600"> ทะเลาะวิวาทเป็นประจำ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvVio_harmOther" class="rounded text-rose-600"> ทำร้ายร่างกายผู้อื่น</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvVio_harmSelf" class="rounded text-rose-600"> ทำร้ายร่างกายตนเอง</label>
+              </div>
+            </div>
+
+            <!-- 6.8 ทางเพศ -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.8 พฤติกรรมทางเพศ (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSex_prostituteGroup" class="rounded text-rose-600"> อยู่ในกลุ่มขายบริการ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSex_longMedia" class="rounded text-rose-600"> ใช้เครื่องมือสื่อสารเรื่องเพศนาน/บ่อย</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSex_pregnant" class="rounded text-rose-600"> ตั้งครรภ์</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSex_sell" class="rounded text-rose-600"> ขายบริการทางเพศ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSex_obsessed" class="rounded text-rose-600"> หมกมุ่นสื่อสารด้านเพศ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvSex_promiscuous" class="rounded text-rose-600"> มีการมั่วสุมทางเพศ</label>
+              </div>
+            </div>
+
+            <!-- 6.9 ติดเกม -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.9 การติดเกม (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_over1Hr" class="rounded text-rose-600"> เล่นเกมเกินวันละ 1 ชั่วโมง</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_lackCreativity" class="rounded text-rose-600"> ขาดจินตนาการและความคิดสร้างสรรค์</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_isolate" class="rounded text-rose-600"> เก็บตัว แยกตัวจากกลุ่มเพื่อน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_spending" class="rounded text-rose-600"> ใช้จ่ายเงินผิดปกติ</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_group" class="rounded text-rose-600"> อยู่ในกลุ่มเพื่อนเล่นเกม</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_nearShop" class="rounded text-rose-600"> ร้านเกมอยู่ใกล้บ้านหรือโรงเรียน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_over2Hr" class="rounded text-rose-600"> ใช้เวลาเล่นเกมเกิน 2 ชั่วโมง</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_obsessed" class="rounded text-rose-600"> หมกมุ่น จริงจังในการเล่นเกม</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvGame_steal" class="rounded text-rose-600"> ใช้เงินสิ้นเปลือง โกหก ลักขโมยเงินเพื่อเล่นเกม</label>
+              </div>
+            </div>
+
+            <!-- 6.10 การเข้าถึงอินเทอร์เน็ต -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.10 การเข้าถึงสื่อคอมพิวเตอร์และอินเตอร์เน็ตที่บ้าน:</label>
+              <div class="flex flex-wrap gap-4 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="radio" name="hvNetAccess" value="can" checked class="text-purple-600"> สามารถเข้าถึง Internet ได้จากที่บ้าน</label>
+                <label class="flex items-center gap-1.5"><input type="radio" name="hvNetAccess" value="cannot" class="text-purple-600"> ไม่สามารถเข้าถึง Internet ได้จากที่บ้าน</label>
+              </div>
+            </div>
+
+            <!-- 6.11 การใช้สื่ออิเล็กทรอนิกส์ -->
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">6.11 การใช้เครื่องมือสื่อสารอิเล็กทรอนิกส์ (เลือกได้หลายข้อ):</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-2 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDev_inClass" class="rounded text-rose-600"> เคยใช้โทรศัพท์มือถือในระหว่างการเรียน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDev_chat1Hr" class="rounded text-rose-600"> เข้าใช้ LINE/FB/TikTok/X เกินวันละ 1 ชม.</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDev_inClass23" class="rounded text-rose-600"> ใช้มือถือในระหว่างเรียน 2 - 3 ครั้ง/วัน</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" id="hvDev_chat2Hr" class="rounded text-rose-600"> เข้าใช้ LINE/FB/TikTok/X เกินวันละ 2 ชม.</label>
+              </div>
+            </div>
+
+            <!-- ผู้ให้ข้อมูลนักเรียน (15 ตัวเลือก) & ลายมือชื่อ -->
+            <div class="space-y-2 pt-2 border-t">
+              <label class="block font-bold text-slate-800 text-xs">ผู้ให้ข้อมูลนักเรียน (เลือก 1 ข้อ):</label>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 bg-white p-2.5 rounded-xl border border-slate-200 text-[11px] font-bold">
+                <label><input type="radio" name="hvInformant" value="บิดา"> บิดา</label>
+                <label><input type="radio" name="hvInformant" value="มารดา" checked> มารดา</label>
+                <label><input type="radio" name="hvInformant" value="พี่ชาย"> พี่ชาย</label>
+                <label><input type="radio" name="hvInformant" value="พี่สาว"> พี่สาว</label>
+                <label><input type="radio" name="hvInformant" value="น้า"> น้า</label>
+                <label><input type="radio" name="hvInformant" value="อา"> อา</label>
+                <label><input type="radio" name="hvInformant" value="ป้า"> ป้า</label>
+                <label><input type="radio" name="hvInformant" value="ลุง"> ลุง</label>
+                <label><input type="radio" name="hvInformant" value="ปู่"> ปู่</label>
+                <label><input type="radio" name="hvInformant" value="ย่า"> ย่า</label>
+                <label><input type="radio" name="hvInformant" value="ตา"> ตา</label>
+                <label><input type="radio" name="hvInformant" value="ยาย"> ยาย</label>
+                <label><input type="radio" name="hvInformant" value="ทวด"> ทวด</label>
+                <label><input type="radio" name="hvInformant" value="พ่อเลี้ยง"> พ่อเลี้ยง</label>
+                <label><input type="radio" name="hvInformant" value="แม่เลี้ยง"> แม่เลี้ยง</label>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 text-[11px] mb-0.5">ลงชื่อผู้ปกครอง/ผู้แทนรับรองข้อมูล</label>
+                <input type="text" id="hvParentSignName" placeholder="ชื่อ-สกุลผู้ปกครองผู้ให้ข้อมูล" class="w-full px-3 py-1.5 border rounded-xl font-bold bg-white">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4 (สอดคล้องกับ หน้า 4/4 ของ สพฐ.) -->
+        <!-- =================================================================== -->
+        <div id="hvTabPane_4" class="hv-tab-pane hidden space-y-4">
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-[11px] text-emerald-900 font-bold flex items-center justify-between">
+            <span>ตอนที่ 4: ภาพถ่ายบ้านนักเรียน 2 รูป & คำรับรองของครู/ผู้อำนวยการ</span>
+            <span>แบบ สพฐ. หน้า 4/4</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <div class="font-bold text-slate-800 text-xs border-b pb-1.5">ภาพถ่ายบ้านนักเรียนที่ได้รับการเยี่ยมบ้าน</div>
+
+            <!-- กรุณาระบุภาพถ่ายที่แนบมาคือ -->
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-700 text-[11px]">กรุณาระบุ ภาพถ่ายที่แนบมาคือ (เลือกข้อที่ตรง):</label>
+              <div class="space-y-1 bg-white p-2.5 rounded-xl border border-slate-200">
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="hvPhotoCategory" value="บ้านที่อาศัยอยู่กับพ่อแม่" checked class="text-emerald-600"> บ้านที่อาศัยอยู่กับพ่อแม่ (เป็นเจ้าของ/เช่า)
+                </label>
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="hvPhotoCategory" value="บ้านของญาติ/ผู้ปกครองที่ไม่ใช่ญาติ" class="text-emerald-600"> บ้านของญาติ/ผู้ปกครองที่ไม่ใช่ญาติ
+                </label>
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="hvPhotoCategory" value="บ้านหรือที่พักประเภท วัด มูลนิธิ หอพัก โรงงาน อยู่กับนายจ้าง" class="text-emerald-600"> บ้านหรือที่พักประเภท วัด มูลนิธิ หอพัก โรงงาน อยู่กับนายจ้าง
+                </label>
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="hvPhotoCategory" value="ภาพนักเรียนและป้ายชื่อโรงเรียนเนื่องจากถ่ายภาพบ้านไม่ได้" class="text-emerald-600"> ภาพนักเรียนและป้ายชื่อโรงเรียนเนื่องจากถ่ายภาพบ้านไม่ได้ เพราะบ้านอยู่ต่างอำเภอ/ต่างจังหวัด หรือไม่ได้รับอนุญาตให้ถ่ายภาพ
+                </label>
+              </div>
+            </div>
+
+            <!-- กล่องรูปถ่าย 2 รูป -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <!-- รูปที่ 1 -->
+              <div class="p-3 bg-white border border-slate-200 rounded-2xl space-y-2">
+                <div class="font-bold text-slate-800 text-xs flex items-center justify-between">
+                  <span>รูปที่ 1: สภาพบ้านนักเรียน</span>
+                  <span class="text-[10px] text-amber-700 font-bold">(มีหลังคาและฝาบ้านด้วย)</span>
+                </div>
+                <div class="relative w-full h-40 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center">
+                  <img id="hvHousePreview" src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=600&q=80" alt="รูปที่ 1 สภาพบ้าน" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-1">
+                  <input type="file" id="hvPhotoHouseFile" accept="image/*" onchange="previewHvImg(this, 'hvHousePreview', 'hvPhotoHouseUrl')" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                  <input type="url" id="hvPhotoHouseUrl" placeholder="หรือวางลิงก์รูปภาพ https://..." value="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=600&q=80" oninput="document.getElementById('hvHousePreview').src = this.value" class="w-full px-2 py-1 border rounded-lg text-[10px] font-mono bg-slate-50">
+                </div>
+              </div>
+
+              <!-- รูปที่ 2 -->
+              <div class="p-3 bg-white border border-slate-200 rounded-2xl space-y-2">
+                <div class="font-bold text-slate-800 text-xs flex items-center justify-between">
+                  <span>รูปที่ 2: ภาพถ่ายภายในบ้านนักเรียน</span>
+                  <span class="text-[10px] text-emerald-700 font-bold">(หรือร่วมกับครอบครัว)</span>
+                </div>
+                <div class="relative w-full h-40 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center">
+                  <img id="hvFamilyPreview" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80" alt="รูปที่ 2 ภายในบ้าน" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-1">
+                  <input type="file" id="hvPhotoFamilyFile" accept="image/*" onchange="previewHvImg(this, 'hvFamilyPreview', 'hvPhotoFamilyUrl')" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                  <input type="url" id="hvPhotoFamilyUrl" placeholder="หรือวางลิงก์รูปภาพ https://..." value="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80" oninput="document.getElementById('hvFamilyPreview').src = this.value" class="w-full px-2 py-1 border rounded-lg text-[10px] font-mono bg-slate-50">
+                </div>
+              </div>
+            </div>
+
+            <!-- ส่วนรับรองของครูหรือผู้อำนวยการโรงเรียน -->
+            <div class="p-3 bg-white border border-slate-200 rounded-2xl space-y-2 pt-2 border-t">
+              <div class="font-bold text-slate-800 text-xs">ขอรับรองว่าข้อมูล และภาพถ่ายบ้านของนักเรียนเป็นความจริง</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">ชื่อผู้รับรอง (ครูหรือผู้อำนวยการโรงเรียน) *</label>
+                  <input type="text" id="hvTeacherCertName" value="นายอรรถพล ฉาไธสง" required class="w-full px-3 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+                <div>
+                  <label class="block text-slate-600 text-[11px] font-bold">ตำแหน่ง *</label>
+                  <input type="text" id="hvTeacherCertPosition" value="ครูประจำชั้น / ครูผู้เยี่ยมบ้าน" required class="w-full px-3 py-1.5 border rounded-xl font-bold bg-white">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer Navigation & Submit -->
+        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex gap-2">
+            <button type="button" id="hvPrevBtn" onclick="prevHvTab()" class="px-3.5 py-2 border rounded-xl text-slate-600 font-bold hover:bg-slate-100 hidden">
+              ← ย้อนกลับ
+            </button>
+            <button type="button" id="hvNextBtn" onclick="nextHvTab()" class="px-4 py-2 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-700">
+              ถัดไป →
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal('modalNewHomeVisit')" class="px-4 py-2 border rounded-xl text-slate-600 font-bold hover:bg-slate-100">
+              ยกเลิก
+            </button>
+            <button type="submit" class="btn-ega-primary px-5 py-2 rounded-xl font-bold flex items-center gap-1.5 shadow">
+              <i data-lucide="save" class="w-4 h-4"></i> บันทึกรายงาน สพฐ. 4 หน้า
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>

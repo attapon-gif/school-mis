@@ -1,27 +1,16 @@
 @echo off
-title Deploy to Firebase - academic-mis
+chcp 65001 >nul
+title Deploy to Google Firebase - academic-mis
 cd /d "%~dp0"
+cls
 echo ========================================================
-echo   Deploying Academic MIS to Google Firebase
-echo   Project: academic-mis
+echo   🚀 ระบบเตรียม Deploy เว็บไซต์ขึ้น Google Firebase
+echo   โครงการ: academic-mis
+echo   บัญชีเป้าหมาย: meenunkaka@gmail.com
 echo ========================================================
 echo.
-echo [Step 1] Logging in to Firebase...
-echo A browser window will open. Select: meenunkaka@gmail.com and click Allow.
-echo.
-"C:\Program Files\nodejs\node.exe" "C:\Users\funma\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js" login --reauth
 
-echo.
-echo ========================================================
-echo [Step 2] Deploying site to Firebase Hosting...
-echo ========================================================
-echo.
-"C:\Program Files\nodejs\node.exe" "C:\Users\funma\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js" deploy --only hosting
+node "%~dp0scripts\firebase_login_deploy.js"
 
-echo.
-echo ========================================================
-echo   Complete! Your Web App is live at:
-echo   https://academic-mis.web.app
-echo ========================================================
 echo.
 pause

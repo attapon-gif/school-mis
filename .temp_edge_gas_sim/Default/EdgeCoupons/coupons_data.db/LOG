@@ -1,0 +1,5 @@
+2026/10/12-21:23:29.346 5100 Creating DB C:\Users\funma\OneDrive\Desktop\งานวิชาการและการสอน\ระบบงานวิชาการโรงเรียน\.temp_edge_gas_sim\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/10/12-21:23:29.372 5100 Reusing MANIFEST C:\Users\funma\OneDrive\Desktop\งานวิชาการและการสอน\ระบบงานวิชาการโรงเรียน\.temp_edge_gas_sim\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/10/12-21:23:29.890 6480 Level-0 table #5: started
+2026/10/12-21:23:29.894 6480 Level-0 table #5: 683273 bytes OK
+2026/10/12-21:23:29.897 6480 Delete type=0 #3
