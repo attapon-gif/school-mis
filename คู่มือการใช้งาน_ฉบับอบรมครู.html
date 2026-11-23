@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือการใช้งานระบบบริหารงานวิชาการสถานศึกษา (School Academic MIS) - ฉบับอบรมครู</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+    .sarabun { font-family: 'Sarabun', sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; padding: 0 !important; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+      }
+    });
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased p-3 sm:p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+    <div class="no-print flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-6 border-b border-slate-200 mb-8">
+      <div class="flex items-center gap-2 text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+        <span>🏫 ระบบบริหารงานวิชาการสถานศึกษา (School Academic MIS)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://academic-mis.web.app" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition">
+          🌐 เปิดระบบออนไลน์
+        </a>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          🖨️ พิมพ์คู่มือ / บันทึกเป็น PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="manual-content">
+<h1 class="text-2xl sm:text-3xl font-black text-slate-900 border-b-2 border-blue-600 pb-3 mb-4 mt-2">คู่มือการใช้งานระบบบริหารงานวิชาการสถานศึกษา (School Academic MIS)</h1>
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">เอกสารประกอบการจัดอบรมเชิงปฏิบัติการสำหรับคณะครูและบุคลากรทางการศึกษา</h2>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><strong class="font-bold text-slate-900">โรงเรียนดงสวรรค์วิทยา | สำนักงานเขตพื้นที่การศึกษา</strong>  </p>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><strong class="font-bold text-slate-900">เวอร์ชันระบบ: FM Academic Cloud MIS (2569)</strong>  </p>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><strong class="font-bold text-slate-900">พัฒนาและออกแบบโดย: นายอรรถพล ฉาไธสง (funmai studio / วชช.หนองบัวลำภู)</strong></p>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">สารบัญเนื้อหา (Table of Contents)</h2>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">[บทนำและภาพรวมของระบบ (System Overview)](#บทนำและภาพรวมของระบบ)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">[ช่องทางการเข้าใช้งานระบบ (How to Access)](#ช่องทางการเข้าใช้งานระบบ)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">[การเข้าสู่ระบบและบทบาทผู้ใช้งาน (User Roles & Login)](#การเข้าสู่ระบบและบทบาทผู้ใช้งาน)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">[คู่มือการใช้งานสำหรับครูผู้สอนทีละขั้นตอน (Step-by-Step Guide)](#คู่มือการใช้งานสำหรับครูผู้สอน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 1: ระบบบันทึกคะแนน ปพ.5 & การตัดเกรด](#บทที่-1-ระบบบันทึกคะแนน-ปพ5--การตัดเกรด)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 2: ระบบพอร์ทัลผลการเรียน ปพ.6 & แก้ 0 ร มส](#บทที่-2-ระบบพอร์ทัลผลการเรียน-ปพ6--แก้-0-ร-มส)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 3: ระบบส่งแผนการสอน & ลายเซ็นดิจิทัล ผอ.](#บทที่-3-ระบบส่งแผนการสอน--ลายเซ็นดิจิทัล-ผอ)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 4: ระบบการลาออนไลน์ & จัดสอนแทนอัตโนมัติ](#บทที่-4-ระบบการลาออนไลน์--จัดสอนแทนอัตโนมัติ)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 5: ระบบการนิเทศภายในสถานศึกษา](#บทที่-5-ระบบการนิเทศภายในสถานศึกษา)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 6: ระบบตารางสอน Interactive & จัดสอนแทน](#บทที่-6-ระบบตารางสอน-interactive--จัดสอนแทน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 7: ระบบดูแลช่วยเหลือนักเรียน & กิจการนักเรียน (13 ระบบครู)](#บทที่-7-ระบบดูแลช่วยเหลือนักเรียน--กิจการนักเรียน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">[บทที่ 8: ปฏิทินปฏิบัติงานวิชาการ & ศูนย์รวมการพิมพ์เอกสาร](#บทที่-8-ปฏิทินปฏิบัติงานวิชาการ--ศูนย์รวมการพิมพ์เอกสาร)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">[คู่มือสำหรับผู้บริหารและฝ่ายวิชาการ (Director & Academic Workflow)](#คู่มือสำหรับผู้บริหารและฝ่ายวิชาการ)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">[คำถามที่พบบ่อยและแนวทางแก้ไข (FAQ & Troubleshooting)](#คำถามที่พบบ่อยและแนวทางแก้ไข)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">[กำหนดการจัดอบรมเชิงปฏิบัติการตัวอย่าง (Workshop Schedule)](#กำหนดการจัดอบรมเชิงปฏิบัติการตัวอย่าง)</li>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">บทนำและภาพรวมของระบบ</h2>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><strong class="font-bold text-slate-900">ระบบบริหารงานวิชาการสถานศึกษา (School Academic MIS)</strong> ได้รับการพัฒนาขึ้นเพื่อยกระดับการบริหารจัดการงานวิชาการและงานกิจการนักเรียนของสถานศึกษาสู่ยุคดิจิทัลเต็มรูปแบบ โดยมุ่งเน้น:</p>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ลดภาระงานเอกสารของครู</strong>: กรอกข้อมูลเพียงครั้งเดียว ระบบนำไปประมวลผลต่อยังเอกสารทางการ ปพ.5, ปพ.6, แผนการสอน, ใบลา และตารางสอนแทนโดยอัตโนมัติ</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ความรวดเร็วและถูกต้องตามระเบียบ สพฐ.</strong>: มีสูตรตัดเกรด, การคำนวณ GPA, การประเมินคุณลักษณะและอ่านคิดวิเคราะห์ตามเกณฑ์มาตรฐาน</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ระบบอนุมัติและลายเซ็นดิจิทัล (Digital Approval & Stamp)</strong>: ผู้บริหารสามารถตรวจแผนการสอนและอนุมัติใบลาออนไลน์พร้อมประทับตราลายเซ็นดิจิทัลได้จากทุกที่</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">เชื่อมโยงครบทุกส่วน (All-in-One Integration)</strong>: เช่น การยื่นใบลาของครูจะสแกนตารางสอนและแนะนำครูที่ว่างในคาบนั้น (Smart Free Teachers) มาจัดสอนแทนทันที</li>
+<div class="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="mermaid">flowchart TD
+    subgraph SchoolMIS["ระบบบริหารงานวิชาการสถานศึกษา (School Academic MIS)"]
+        direction TB
+        A["1. ผลการเรียน & ปพ.5 / ปพ.6"] --> E["ศูนย์ข้อมูลกลางสถานศึกษา (Central Database)"]
+        B["2. แผนการสอน & ลายเซ็นดิจิทัล"] --> E
+        C["3. ระบบนิเทศภายในสถานศึกษา"] --> E
+        D["4. ตารางสอน & จัดสอนแทน"] --> E
+        F["5. ระบบการลาออนไลน์"] --> D
+        G["6. ระบบดูแลช่วยเหลือนักเรียน 13 ระบบ"] --> E
+        E --> H["พิมพ์เอกสารราชการทางการ ปพ. / ใบลา / เล่มแผน / ตารางสอน"]
+        E --> I["ซิงค์คลาวด์ Firebase & Google Drive สำรองข้อมูล"]
+    end</div></div>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">ช่องทางการเข้าใช้งานระบบ</h2>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">ระบบออกแบบมาให้ใช้งานได้ <strong class="font-bold text-slate-900">2 รูปแบบ</strong> ตามความสะดวกของสถานศึกษา:</p>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">รูปแบบที่ 1: ใช้งานออนไลน์ผ่านระบบคลาวด์ (Cloud Online - แนะนำสำหรับสมาร์ทโฟน แท็บเล็ต และโน้ตบุ๊ก)</h3>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เข้าใช้งานผ่านเว็บเบราว์เซอร์ (Google Chrome, Safari, Microsoft Edge)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ลิงก์ระบบ: 🌐 <strong class="font-bold text-slate-900">[https://academic-mis.web.app](https://academic-mis.web.app)</strong></li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ใช้งานได้ทุกที่ ทุกเวลา ตลอด 24 ชั่วโมง ข้อมูลซิงค์ถึงกันทันที</li>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">รูปแบบที่ 2: ใช้งานออฟไลน์ในเครื่องโรงเรียน (Offline Standalone - ไม่ต้องต่ออินเทอร์เน็ต)</h3>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เปิดโฟลเดอร์ <strong class="font-bold text-slate-900"><code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">งานโรงเรียน 19 ต.ค. 69</code></strong> บนหน้า Desktop หรือใน Flash Drive (H:)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ดับเบิลคลิกที่ไฟล์:</strong></li>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">  👉 <strong class="font-bold text-slate-900"><code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">เปิดระบบทันที_Double_Click.html</code></strong></p>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ระบบจะเปิดขึ้นบน Google Chrome หรือ Microsoft Edge ใช้งานได้ครบถ้วน 100% แม้ไม่มีสัญญาณอินเทอร์เน็ต</li>
+<div class="my-4 p-4 rounded-xl bg-blue-50 border-l-4 border-blue-600 text-blue-950 text-sm shadow-2xs">💡 <strong>ข้อแนะนำ:</strong> </div>
+<div class="my-3 p-3 bg-slate-50 border-l-4 border-slate-300 text-slate-700 text-sm italic">สำหรับการจัดอบรมในห้องคอมพิวเตอร์โรงเรียน วิทยากรสามารถให้ครูทุกคนเปิดผ่านลิงก์ `https://academic-mis.web.app` บนเครื่องคอมพิวเตอร์หรือแท็บเล็ตส่วนตัวได้ทันที</div>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">การเข้าสู่ระบบและบทบาทผู้ใช้งาน</h2>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">ระบบมีระบบรักษาความปลอดภัยและการแบ่งสิทธิ์การเข้าถึงข้อมูลตามบทบาทหน้าที่ (Role-Based Access Control):</p>
+<div class="overflow-x-auto my-4 rounded-xl border border-slate-200"><table class="w-full text-left text-xs sm:text-sm border-collapse"><thead class="bg-slate-100 font-bold text-slate-700"><tr><th class="p-2.5 border-b border-slate-200">บทบาท (Role)</th><th class="p-2.5 border-b border-slate-200">บัญชีผู้ใช้ (Username)</th><th class="p-2.5 border-b border-slate-200">สิทธิ์การเข้าถึงและการทำงาน</th></tr></thead><tbody class="divide-y divide-slate-100 bg-white"><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>1. ครูผู้สอน (Teacher)</strong></td><td class="p-2.5 border-b border-slate-100">`teacher` / หรือเข้าสู่ระบบด้วยชื่อครู</td><td class="p-2.5 border-b border-slate-100">เข้าถึง <strong>13 ระบบของครู</strong> (ปพ.5, ยื่นใบลา, ส่งแผนการสอน, เช็คชื่อ, เยี่ยมบ้าน, BMI ฯลฯ)</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>2. ผู้อำนวยการสถานศึกษา (Director)</strong></td><td class="p-2.5 border-b border-slate-100">`director`</td><td class="p-2.5 border-b border-slate-100">ตรวจและอนุมัติแผนการสอน, อนุมัติใบลาพร้อมประทับลายเซ็นดิจิทัล, ดูรายงานสถิติภาพรวม</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>3. ฝ่ายบริหารงานวิชาการ (Academic)</strong></td><td class="p-2.5 border-b border-slate-100">`academic`</td><td class="p-2.5 border-b border-slate-100">จัดตารางสอน, บริหารรายวิชา, ทะเบียนวัดผล, พิมพ์ ปพ.6 ทั้งโรงเรียน, ปฏิทินวิชาการ</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>4. ผู้ดูแลระบบ (Admin)</strong></td><td class="p-2.5 border-b border-slate-100">`admin` หรือ `adminmee`</td><td class="p-2.5 border-b border-slate-100">สิทธิ์สูงสุด จัดการบัญชีผู้ใช้, นำเข้าข้อมูล Excel, ซิงค์คลาวด์, สำรองและกู้คืนฐานข้อมูล</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>5. นักเรียน (Student)</strong></td><td class="p-2.5 border-b border-slate-100">เลขประจำตัวนักเรียน + เลข ปชช. 13 หลัก</td><td class="p-2.5 border-b border-slate-100">เข้าดูผลการเรียน ปพ.6 เฉพาะตนเอง และยื่นคำร้องขอสอบแก้ตัว (แก้ 0, ร, มส)</td></tr></tbody></table></div>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">แถบเมนูด้านซ้าย (Left Vertical Sidebar Navigation)</h3>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">เมื่อเข้าสู่ระบบด้วยบทบาท <strong class="font-bold text-slate-900">ครูผู้สอน</strong> แถบเมนูซ้ายจะแสดงเฉพาะ <strong class="font-bold text-slate-900">13 ระบบวิชาการและกิจการนักเรียน</strong> ที่ครูต้องใช้งาน ไม่แสดงเมนูตั้งค่าระบบของแอดมิน เพื่อความกระชับและใช้งานง่าย</p>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">คู่มือการใช้งานสำหรับครูผู้สอน</h2>
+<div class="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="mermaid">flowchart LR
+    Step1["1. กรอก ปพ.5\nตัดเกรดอัตโนมัติ"] --> Step2["2. ส่งแผนการสอน\nบันทึกหลังสอน"]
+    Step2 --> Step3["3. รับการนิเทศ\nActive Learning"]
+    Step3 --> Step4["4. เช็คชื่อรายวัน\nเยี่ยมบ้าน / BMI"]
+    Step4 --> Step5["5. ยื่นใบลา\nจัดครูสอนแทน"]</div></div>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 1: ระบบบันทึกคะแนน ปพ.5 & การตัดเกรด</h3>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">เมนูนี้ใช้สำหรับการบันทึกคะแนนเก็บระหว่างภาค, คะแนนสอบกลางภาค, คะแนนสอบปลายภาค และการประเมินคุณลักษณะของนักเรียนในรายวิชาที่สอน</p>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">ขั้นตอนการปฏิบัติ:</h4>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกที่เมนู <strong class="font-bold text-slate-900">"ปพ.5 บันทึกผลการเรียน"</strong> ในแถบซ้าย</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">เลือกตัวกรองด้านบน</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เลือกระดับชั้นเรียน (เช่น <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">ม.3/1</code> หรือ <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">ป.2/1</code>)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เลือกรายวิชาที่รับผิดชอบ (เช่น <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">ว23101 วิทยาศาสตร์ 5</code>)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เลือกภาคเรียน (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">ภาคเรียนที่ 1</code> หรือ <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">ภาคเรียนที่ 2</code>) และปีการศึกษา (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">2569</code>)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การกรอกคะแนนในตาราง</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">กรอกคะแนนเก็บหน่วยการเรียนรู้ (เต็ม 50 หรือตามโครงสร้างรายวิชา)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">กรอกคะแนนสอบกลางภาค (เต็ม 20)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">กรอกคะแนนสอบปลายภาค (เต็ม 30)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เลือกระดับผลการประเมินคุณลักษณะอันพึงประสงค์ (ดีเยี่ยม / ดี / ผ่าน / ไม่ผ่าน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เลือกระดับผลการประเมินการอ่าน คิดวิเคราะห์ และเขียน</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การประมวลผลอัตโนมัติ</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ระบบจะรวมคะแนนเต็ม 100 และตัดเกรดอัตโนมัติตามเกณฑ์ สพฐ.:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">80 - 100</code> = <strong class="font-bold text-slate-900">4.0</strong> | <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">75 - 79</code> = <strong class="font-bold text-slate-900">3.5</strong> | <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">70 - 74</code> = <strong class="font-bold text-slate-900">3.0</strong> | <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">65 - 69</code> = <strong class="font-bold text-slate-900">2.5</strong></li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">60 - 64</code> = <strong class="font-bold text-slate-900">2.0</strong> | <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">55 - 59</code> = <strong class="font-bold text-slate-900">1.5</strong> | <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">50 - 54</code> = <strong class="font-bold text-slate-900">1.0</strong> | <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">0 - 49</code> = <strong class="font-bold text-slate-900">0</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การบันทึกข้อมูล</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">คลิกปุ่ม <strong class="font-bold text-slate-900">"บันทึกคะแนนทั้งหมด"</strong> (สีน้ำเงิน) ระบบจะบันทึกข้อมูลลงฐานข้อมูลทันที</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การพิมพ์เอกสาร ปพ.5</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">คลิกปุ่ม <strong class="font-bold text-slate-900">"พิมพ์ ปพ.5 (A4)"</strong> เพื่อพิมพ์ใบสรุปผลการเรียนประจำรายวิชาเพื่อส่งฝ่ายวิชาการ</li>
+<div class="my-4 p-4 rounded-xl bg-blue-50 border-l-4 border-blue-600 text-blue-950 text-sm shadow-2xs">💡 <strong>ข้อแนะนำ:</strong> </div>
+<div class="my-3 p-3 bg-slate-50 border-l-4 border-slate-300 text-slate-700 text-sm italic">หากมีไฟล์คะแนนในรูปแบบ Microsoft Excel (.xlsx) สามารถกดปุ่ม **"นำเข้าจาก Excel"** เพื่อนำคะแนนเข้าสู่ระบบได้ในคลิกเดียวโดยไม่ต้องพิมพ์ทีละคน</div>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 2: ระบบพอร์ทัลผลการเรียน ปพ.6 & แก้ 0 ร มส</h3>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">เมนูนี้ใช้สำหรับครูประจำชั้นในการตรวจสอบผลการเรียนของนักเรียนทั้งห้อง พิมพ์สมุดรายงานประจำตัวนักเรียน (ปพ.6) และติดตามการแก้ผลการเรียน</p>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">1. การพิมพ์สมุด ปพ.6 ฉบับทางการ:</h4>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกที่เมนู <strong class="font-bold text-slate-900">"พอร์ทัล ปพ.6 & นักเรียน"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">เลือกห้องเรียนที่ท่านเป็นครูประจำชั้น (เช่น <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">ม.3/1</code>)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">ระบบจะแสดงรายชื่อนักเรียนพร้อมเกรดเฉลี่ย (GPA) ทุกคน</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การสั่งพิมพ์</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">พิมพ์รายบุคคล</strong>: คลิกปุ่ม <strong class="font-bold text-slate-900">"พิมพ์ ปพ.6"</strong> ท้ายชื่อนักเรียนคนนั้น</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">พิมพ์ยกชั้นเรียน (Batch Print)</strong>: คลิกปุ่ม <strong class="font-bold text-slate-900">"พิมพ์ ปพ.6 ทั้งห้อง"</strong> ด้านบน ระบบจะจัดหน้า A4 สองหน้าหรือแบบพับครึ่งอย่างสวยงาม พร้อมนำส่งผู้ปกครองได้ทันที</li>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">2. การติดตามและอนุมัติการแก้ตัว (0, ร, มส):</h4>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกที่เมนู <strong class="font-bold text-slate-900">"คำร้องแก้ 0 ร มส"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">ดูรายการนักเรียนที่มีผลการเรียนไม่สมบูรณ์</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">เมื่อนักเรียนมาส่งงานหรือสอบแก้ตัวเรียบร้อยแล้ว ให้ครูผู้สอนคลิก <strong class="font-bold text-slate-900">"บันทึกผลการแก้ตัว"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">กรอกคะแนนใหม่ และปรับระดับเกรด (เช่น ปรับจาก <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">0</code> เป็น <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">1.0</code> หรือจาก <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">ร</code> เป็นเกรดจริง)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิก <strong class="font-bold text-slate-900">"บันทึกและส่งฝ่ายวิชาการ"</strong> ระบบจะอัปเดตสถานะใน ปพ.6 ให้ทันที</li>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 3: ระบบส่งแผนการสอน & ลายเซ็นดิจิทัล ผอ.</h3>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">ระบบส่งแผนการจัดการเรียนรู้ออนไลน์ที่ช่วยให้ครูไม่ต้องปริ้นต์กระดาษหนาเป็นเล่ม และผู้บริหารสามารถตรวจประเมินพร้อมลงนามดิจิทัลได้จากทุกที่</p>
+<div class="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="mermaid">sequenceDiagram
+    autonumber
+    actor T as ครูผู้สอน
+    participant S as ระบบ Academic MIS
+    actor D as ผู้อำนวยการ (Director)
+    
+    T->>S: 1. เลือกวิชา/หน่วยการเรียนรู้ + แนบไฟล์แผน
+    T->>S: 2. บันทึกหลังสอน (ผล/ปัญหา/แนวทางแก้)
+    D->>S: 3. เปิดตรวจแผน + ใส่ข้อเสนอแนะ
+    D->>S: 4. กดอนุมัติ (ระบบประทับตราลายเซ็นดิจิทัล ผอ. อัตโนมัติ)
+    T->>S: 5. พิมพ์เล่มแผนสมบูรณ์พร้อมลายเซ็นดิจิทัล</div></div>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">ขั้นตอนสำหรับครูผู้สอน:</h4>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกที่เมนู <strong class="font-bold text-slate-900">"ส่งแผนการสอนออนไลน์"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกปุ่ม <strong class="font-bold text-slate-900">"ยื่นส่งแผนการสอนใหม่"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">ระบุข้อมูล:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ภาคเรียน และ ปีการศึกษา</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">รายวิชา และ ระดับชั้น</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ชื่อหน่วยการเรียนรู้ / แผนการจัดการเรียนรู้</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">จำนวนชั่วโมงที่สอน</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">แนบไฟล์แผนการสอน (ไฟล์ PDF, Word หรือใส่ลิงก์ Google Drive)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิก <strong class="font-bold text-slate-900">"ส่งแผนการจัดการเรียนรู้"</strong></li>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">การบันทึกหลังแผนการจัดการเรียนรู้ (หลังสอนเสร็จ):</h4>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">ในตารางแผนการสอนของท่าน คลิกที่ปุ่ม <strong class="font-bold text-slate-900">"บันทึกหลังสอน"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">กรอกข้อมูล 3 หัวข้อหลักตามระเบียบ สพฐ.:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ผลการจัดการเรียนรู้</strong>: นักเรียนผ่านเกณฑ์กี่คน คิดเป็นร้อยละเท่าใด</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ปัญหา / อุปสรรค</strong>: สิ่งที่พบระหว่างการจัดกิจกรรม</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">แนวทางแก้ไขและข้อเสนอแนะ</strong>: วิธีแก้ปัญหาหรือกิจกรรมซ่อมเสริม</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิก <strong class="font-bold text-slate-900">"บันทึกข้อมูลหลังสอน"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">เมื่อผู้อำนวยการตรวจและอนุมัติแล้ว ท่านสามารถคลิก <strong class="font-bold text-slate-900">"พิมพ์เล่มแผนฉบับสมบูรณ์"</strong> ซึ่งจะมีตราประทับลายเซ็นดิจิทัลของ ผอ. ประทับอยู่บนหน้าเอกสารโดยอัตโนมัติ</li>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 4: ระบบการลาออนไลน์ & จัดสอนแทนอัตโนมัติ</h3>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">ฟังก์ชันใหม่ล่าสุดที่เชื่อมโยง <strong class="font-bold text-slate-900">การลาของครู</strong> เข้ากับ <strong class="font-bold text-slate-900">ตารางสอนจริง</strong> และ <strong class="font-bold text-slate-900">การจัดครูสอนแทน</strong> ได้อย่างแม่นยำ</p>
+<div class="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="mermaid">flowchart TD
+    A["ครูยื่นใบลาออนไลน์\n(เลือกประเภทวันลา / วันที่)"] --> B["ระบบ Auto-Scan ตารางสอน\nตรวจพบคาบที่ตรงกับวันลา"]
+    B --> C["ระบบ Smart Free Teachers\nแนะนำครูที่ว่างในคาบนั้น ✨"]
+    C --> D["ครูระบุงาน/ใบงานที่ฝากสอน\nและกดส่งคำขอ"]
+    D --> E["ผู้อำนวยการพิจารณาอนุมัติ\n+ ประทับลายเซ็นดิจิทัล"]
+    E --> F["ระบบส่งข้อมูลเข้า 'ตารางสอนแทน'\nและพิมพ์ใบสอนแทนได้ทันที"]</div></div>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">ขั้นตอนการยื่นใบลาของครูผู้สอน:</h4>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกที่เมนู <strong class="font-bold text-slate-900">"ยื่นใบลาออนไลน์ & บันทึกสอนแทน"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกปุ่ม <strong class="font-bold text-slate-900">"ยื่นใบลาออนไลน์"</strong> (ปุ่มสีน้ำเงินด้านขวาบน)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">กรอกรายละเอียดการลา</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ประเภทการลา</strong>: เลือกลาป่วย, ลากิจส่วนตัว, ลาพักผ่อน, ไปราชการ/อบรม, ลาคลอดบุตร หรือลาอุปสมบท</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ตั้งแต่วันที่ - ถึงวันที่</strong>: เลือกระบุวันที่ลา</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ช่วงเวลาลา</strong>: เลือกลาเต็มวัน (1.0 วัน), ครึ่งวันเช้า (0.5 วัน) หรือครึ่งวันบ่าย (0.5 วัน) *(ระบบจะคำนวณวันทำการให้โดยอัตโนมัติโดยตัดวันหยุดเสาร์-อาทิตย์ออก)*</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">เหตุผลความจำเป็น</strong>: เช่น *มีอาการไข้หวัดพบแพทย์พักรักษาตัว* หรือ *ไปติดต่อธุรกรรมราชการที่สำนักงานที่ดิน*</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">**สถานที่ติดต่อและเบอร์โทรศัพท์ระหว่างลา*</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ระบบสแกนตารางสอนและจับคู่ครูสอนแทน (Auto-Detected)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ระบบจะตรวจเช็กตารางสอนของท่านในช่วงวันลาดังกล่าวทันที</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">หากมีคาบสอน ระบบจะแสดงรายการคาบขึ้นมา เช่น <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">วันจันทร์ คาบที่ 1 (ป.2/1 วิชา ว12101)</code></li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ในช่อง <strong class="font-bold text-slate-900">"ครูผู้สอนแทน"</strong>: ระบบจะแนะนำครูที่มีแท็ก <strong class="font-bold text-slate-900"><code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">✨ [ชื่อครู] - ว่างในคาบนี้</code></strong> ให้เลือก เพื่อป้องกันไม่ให้มอบหมายครูที่มีตารางสอนชนกัน</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ในช่อง <strong class="font-bold text-slate-900">"งานที่ฝากสอน"</strong>: ให้ครูกรอกงานหรือใบงาน เช่น *ให้นักเรียนทำแบบฝึกหัดท้ายบทที่ 4 หน้า 85-87*</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกปุ่ม <strong class="font-bold text-slate-900">"บันทึกและส่งคำขอลา"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การพิมพ์ใบลา</strong>: คลิกปุ่ม <strong class="font-bold text-slate-900">"พิมพ์ใบลา"</strong> ระบบจะสร้างเอกสารแบบฟอร์มการลาตามระเบียบกระทรวงศึกษาธิการ (สพฐ.) ที่มีตารางมอบหมายสอนแทนและช่องลงนามครบถ้วนในหน้ากระดาษ A4</li>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">การตรวจสอบตารางสอนแทนของฉัน:</h4>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">คลิกแท็บย่อย <strong class="font-bold text-slate-900">"ตารางสอนแทนของฉัน"</strong> เพื่อดูว่ามีเพื่อนครูท่านใดที่ลาและมอบหมายให้เราไปช่วยสอนแทนในวันและคาบใดบ้าง พร้อมสามารถกด <strong class="font-bold text-slate-900">"พิมพ์ใบมอบหมายสอนแทน"</strong> เพื่อใช้เป็นหลักฐานได้ทันที</li>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 5: ระบบการนิเทศภายในสถานศึกษา</h3>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">ใช้สำหรับการนัดหมายการนิเทศการจัดการเรียนรู้ และบันทึกผลการประเมินการสอน Active Learning</p>
+<h4 class="text-base font-bold text-slate-800 mt-4 mb-2 text-blue-900">ขั้นตอนการใช้งาน:</h4>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกที่เมนู <strong class="font-bold text-slate-900">"การนิเทศภายใน"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ดูปฏิทินนัดหมายการนิเทศ</strong>: ตรวจสอบวันที่ คาบเรียน และผู้นิเทศที่ได้รับการนัดหมาย</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การประเมิน 5 ด้าน (100 คะแนนเต็ม)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ด้านที่ 1: การเตรียมการสอนและแผนการจัดการเรียนรู้ (20 คะแนน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ด้านที่ 2: กิจกรรมการจัดการเรียนรู้เชิงรุก (Active Learning) (20 คะแนน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ด้านที่ 3: การใช้สื่อ แหล่งเรียนรู้ และเทคโนโลยีดิจิทัล (20 คะแนน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ด้านที่ 4: การบริหารจัดการชั้นเรียนและบรรยากาศการเรียนรู้ (20 คะแนน)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ด้านที่ 5: การวัดและประเมินผลตามสภาพจริง (20 คะแนน)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">คลังภาพบรรยากาศการนิเทศ</strong>: แนบรูปภาพกิจกรรมการเรียนการสอนจริง 2-4 ภาพ</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิก <strong class="font-bold text-slate-900">"พิมพ์รายงานผลการนิเทศ"</strong> เพื่อออกรายงานสรุปคะแนน ข้อเสนอแนะ และภาพถ่ายประกอบแบบมืออาชีพ</li>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 6: ระบบตารางสอน Interactive & จัดสอนแทน</h3>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">คลิกที่เมนู <strong class="font-bold text-slate-900">"ตารางสอน & จัดสอนแทน"</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed">เลือกดูตารางสอนได้ทั้ง <strong class="font-bold text-slate-900">รายชั้นเรียน</strong> (เช่น ม.1/1, ม.2/1, ม.3/1) หรือ <strong class="font-bold text-slate-900">รายครูผู้สอน</strong></li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ระบบตรวจสอบการชนกันอัตโนมัติ (Conflict Detection)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">หากมีการจัดตารางผิดพลาด เช่น ครูคนเดียวกันสอนพร้อมกัน 2 ห้องในคาบเดียวกัน ระบบจะขึ้นแถบเตือนสีแดงทันที</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การสั่งพิมพ์ตารางสอน</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">คลิกปุ่ม <strong class="font-bold text-slate-900">"พิมพ์ตารางสอน (แนวนอน A4)"</strong> ระบบจะจัดรูปแบบให้ลงตัวในกระดาษ A4 แนวนอน พร้อมนำไปติดประจำห้องเรียนหรือใส่แฟ้มครูได้ทันที</li>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 7: ระบบดูแลช่วยเหลือนักเรียน & กิจการนักเรียน</h3>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">ในแถบเมนูสำหรับครู มีระบบสนับสนุนงานดูแลนักเรียนครบวงจร:</p>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">เช็คชื่อเข้าเรียนรายวัน (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-attendance-daily</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เลือกห้องเรียนและวันที่ เช็คสถานะ: มา / ขาด / ลา / มาสาย สรุปยอดร้อยละการมาเรียนอัตโนมัติ</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">บันทึกการเยี่ยมบ้านนักเรียน (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-homevisit</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">บันทึกสภาพความเป็นอยู่, ความต้องการช่วยเหลือ, พิกัด GPS และแนบภาพถ่ายการเยี่ยมบ้าน</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">บันทึกพฤติกรรมและความประพฤติ (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-behavior</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">บันทึกคะแนนความประพฤติ การทำความดี หรือพฤติกรรมที่ต้องปรับปรุงแก้ไข</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">บันทึกการเจริญเติบโต BMI (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-bmi</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">กรอกน้ำหนัก ส่วนสูง ระบบคำนวณค่า BMI และแปลผลภาวะโภชนาการ (สมส่วน / ท้วม / อ้วน / ผอม) ตามเกณฑ์กรมอนามัยอัตโนมัติ</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">สมุดออมทรัพย์นักเรียน (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-savings</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">บันทึกยอดเงินฝาก-ถอน และสรุปยอดเงินออมสะสมประจำห้องเรียน</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">กิจกรรมพัฒนาผู้เรียน (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-clubs</code> & <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-scouts</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">เช็คชื่อและประเมินผลกิจกรรมชุมนุม และกิจกรรมลูกเสือ-เนตรนารี (ผ่าน / ไม่ผ่าน)</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">แผนการศึกษาเฉพาะบุคคล IEP (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-iep</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">สำหรับบันทึกการดูแลและติดตามนักเรียนที่มีความต้องการจำเป็นพิเศษ</li>
+<hr class="my-6 border-slate-200">
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">บทที่ 8: ปฏิทินปฏิบัติงานวิชาการ & ศูนย์รวมการพิมพ์เอกสาร</h3>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ปฏิทินปฏิบัติงานวิชาการ (<code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">tab-academic-calendar</code>)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ครูสามารถเข้าดูกำหนดการวิชาการ วันเปิด-ปิดภาคเรียน วันสอบกลางภาค ปลายภาค วันส่งผลการเรียน และวันประชุมผู้ปกครอง</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">มีแถบตัวกรองเลือกดูแยกตาม <strong class="font-bold text-slate-900">ภาคเรียนที่ 1 หรือ ภาคเรียนที่ 2</strong> และ <strong class="font-bold text-slate-900">ปีการศึกษา 2568, 2569, 2570</strong> ได้อย่างอิสระ</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">กดปุ่ม <strong class="font-bold text-slate-900">"พิมพ์ปฏิทินปฏิบัติงาน"</strong> เพื่อนำไปติดบอร์ดประชาสัมพันธ์</li>
+<li class="ml-5 list-decimal my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">ศูนย์รวมการพิมพ์เอกสาร (Print Center)</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">รวมแบบฟอร์มเอกสารวิชาการทางการไว้ในที่เดียว สามารถคลิกสั่งพิมพ์เป็น PDF ได้ทันที</li>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">คู่มือสำหรับผู้บริหารและฝ่ายวิชาการ</h2>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">1. ผู้อำนวยการสถานศึกษา (Director Role):</h3>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การตรวจและอนุมัติแผนการสอน</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ไปที่เมนู "แผนการจัดการเรียนรู้" > เลือกแผนที่สถานะ "รอตรวจ" > พิมพ์ข้อเสนอแนะ > ติ๊กเลือกประทับตราลายเซ็นดิจิทัล > กด "อนุมัติ"</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การพิจารณาและอนุมัติใบลา</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ไปที่เมนู "ระบบการลา & บันทึกจัดสอนแทน"</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">รายการที่ครูยื่นมาจะขึ้นสถานะ <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded border border-slate-200">รอ ผอ. อนุมัติ</code> (สีส้ม)</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">คลิกปุ่ม <strong class="font-bold text-slate-900">"พิจารณาอนุมัติ"</strong> ตรวจดูเหตุผลและครูที่รับหน้าที่สอนแทน</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ติ๊ก "อนุญาต" และเลือก "ประทับตราลายเซ็นดิจิทัล ผอ. อัตโนมัติ" > คลิก <strong class="font-bold text-slate-900">"ยืนยันผลการพิจารณา"</strong></li>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">2. ฝ่ายบริหารงานวิชาการ (Academic Role):</h3>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การตั้งค่าปีการศึกษาและภาคเรียน</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">ไปที่เมนู "ตั้งค่าสถานศึกษา" สามารถสลับภาคเรียนที่ 1 หรือ 2 และปีการศึกษาได้ทันที</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed"><strong class="font-bold text-slate-900">การพิมพ์ ปพ.6 และสถิติทั้งโรงเรียน</strong>:</li>
+<li class="ml-5 list-disc my-1 text-slate-700 text-sm leading-relaxed">สามารถดู Dashboard สรุปยอดนักเรียนทั้งหมด ยอดนักเรียนติด 0, ร, มส และส่งออกรายงานภาพรวมของโรงเรียนได้ทันที</li>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">คำถามที่พบบ่อยและแนวทางแก้ไข (FAQ)</h2>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">Q1: เข้าใช้งานผ่านมือถือหรือแท็บเล็ต เมนูด้านซ้ายหายไปไหน?</h3>
+<div class="my-3 p-3 bg-slate-50 border-l-4 border-slate-300 text-slate-700 text-sm italic">**คำตอบ:** ในหน้าจอมือถือหรือแท็บเล็ต เมนูซ้ายจะถูกซ่อนไว้เพื่อประหยัดพื้นที่หน้าจอ ให้แตะที่ **ปุ่มไอคอน 3 ขีด (Hamburger Menu)** ที่มุมซ้ายบน หรือแตะปุ่ม **"เมนู"** ในแถบเมนูด้านล่างสุด เมนูจะสไลด์ออกมาให้เลือกใช้งานได้ทันที</div>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">Q2: ใช้งานเครื่องออฟไลน์ที่ไม่มีเน็ต ข้อมูลจะหายหรือไม่เมื่อปิดคอมพิวเตอร์?</h3>
+<div class="my-3 p-3 bg-slate-50 border-l-4 border-slate-300 text-slate-700 text-sm italic">**คำตอบ:** ไม่หายครับ ระบบมีฟังก์ชัน **Local Auto-Save** บันทึกข้อมูลทั้งหมดลงในพื้นที่ปลอดภัยของคอมพิวเตอร์เครื่องนั้นทันที และมีปุ่ม **"ดาวน์โหลดไฟล์สำรองข้อมูล (JSON)"** ที่เมนูตั้งค่าสำหรับเซฟสำรองเก็บไว้ในแฟลชไดรฟ์ได้ทุกเมื่อ</div>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">Q3: ครูยื่นใบลาแล้ว แต่ระบบแจ้งว่าไม่พบคอร์สตารางสอน ต้องทำอย่างไร?</h3>
+<div class="my-3 p-3 bg-slate-50 border-l-4 border-slate-300 text-slate-700 text-sm italic">**คำตอบ:** แสดงว่าวันดังกล่าวตรงกับวันที่ครูไม่มีคาบสอน หรือตรงกับวันหยุดเสาร์-อาทิตย์ ซึ่งถือเป็นเรื่องถูกต้อง ครูสามารถยื่นใบลาตามปกติได้โดยไม่ต้องจัดสอนแทน</div>
+<h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-6 mb-2 text-indigo-950">Q4: สามารถเปลี่ยนรูปลายเซ็นดิจิทัลของผู้อำนวยการได้อย่างไร?</h3>
+<div class="my-3 p-3 bg-slate-50 border-l-4 border-slate-300 text-slate-700 text-sm italic">**คำตอบ:** เข้าสู่ระบบด้วยบัญชีแอดมินหรือผู้อำนวยการ ไปที่เมนู **"ตั้งค่าสถานศึกษา & ลายเซ็นดิจิทัล"** จากนั้นอัปโหลดไฟล์รูปลายเซ็น (ไฟล์ภาพ PNG โปร่งใสหรือ JPEG) แล้วกดบันทึก ระบบจะนำรูปลายเซ็นใหม่ไปประทับในทุกเอกสารโดยอัตโนมัติ</div>
+<hr class="my-6 border-slate-200">
+<h2 class="text-xl sm:text-2xl font-black text-blue-900 mt-8 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">กำหนดการจัดอบรมเชิงปฏิบัติการตัวอย่าง (Workshop Schedule)</h2>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><strong class="font-bold text-slate-900">หลักสูตร: การใช้งานระบบบริหารงานวิชาการสถานศึกษาดิจิทัล (School Academic MIS)</strong>  </p>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><em class="italic">(ระยะเวลา 1 วัน / หรือปรับเป็นครึ่งวันได้ตามความเหมาะสม)</em></p>
+<div class="overflow-x-auto my-4 rounded-xl border border-slate-200"><table class="w-full text-left text-xs sm:text-sm border-collapse"><thead class="bg-slate-100 font-bold text-slate-700"><tr><th class="p-2.5 border-b border-slate-200">ช่วงเวลา</th><th class="p-2.5 border-b border-slate-200">กิจกรรม / หัวข้อการอบรม</th><th class="p-2.5 border-b border-slate-200">ผู้รับผิดชอบ</th></tr></thead><tbody class="divide-y divide-slate-100 bg-white"><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>08.30 - 09.00 น.</strong></td><td class="p-2.5 border-b border-slate-100">ลงทะเบียนผู้เข้ารับการอบรม และเชื่อมต่ออุปกรณ์ (โน้ตบุ๊ก / แท็บเล็ต)</td><td class="p-2.5 border-b border-slate-100">ฝ่ายวิชาการ</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>09.00 - 09.30 น.</strong></td><td class="p-2.5 border-b border-slate-100">พิธีเปิด และบรรยายภาพรวมนโยบายการลดภาระงานครูสู่ระบบดิจิทัล</td><td class="p-2.5 border-b border-slate-100">ผู้อำนวยการสถานศึกษา</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>09.30 - 10.30 น.</strong></td><td class="p-2.5 border-b border-slate-100"><strong>ช่วงที่ 1</strong>: การเข้าใช้งานระบบ, การกรอกคะแนน ปพ.5, การตัดเกรด และการพิมพ์ ปพ.6</td><td class="p-2.5 border-b border-slate-100">วิทยากร</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>10.30 - 10.45 น.</strong></td><td class="p-2.5 border-b border-slate-100">*พักรับประทานอาหารว่าง*</td><td class="p-2.5 border-b border-slate-100">-</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>10.45 - 12.00 น.</strong></td><td class="p-2.5 border-b border-slate-100"><strong>ช่วงที่ 2</strong>: ระบบส่งแผนการสอนออนไลน์, การบันทึกหลังสอน และการประทับลายเซ็น ผอ.</td><td class="p-2.5 border-b border-slate-100">วิทยากร</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>12.00 - 13.00 น.</strong></td><td class="p-2.5 border-b border-slate-100">*พักรับประทานอาหารกลางวัน*</td><td class="p-2.5 border-b border-slate-100">-</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>13.00 - 14.15 น.</strong></td><td class="p-2.5 border-b border-slate-100"><strong>ช่วงที่ 3</strong>: ระบบการลาออนไลน์, การสแกนตารางสอน, Smart Free Teachers และการจัดสอนแทน</td><td class="p-2.5 border-b border-slate-100">วิทยากร</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>14.15 - 15.15 น.</strong></td><td class="p-2.5 border-b border-slate-100"><strong>ช่วงที่ 4</strong>: ระบบดูแลช่วยเหลือนักเรียน (เช็คชื่อ, เยี่ยมบ้าน, BMI, ออมทรัพย์) และการนิเทศ</td><td class="p-2.5 border-b border-slate-100">วิทยากร</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>15.15 - 15.30 น.</strong></td><td class="p-2.5 border-b border-slate-100">*พักรับประทานอาหารว่าง*</td><td class="p-2.5 border-b border-slate-100">-</td></tr><tr class="hover:bg-slate-50 transition"><td class="p-2.5 border-b border-slate-100"><strong>15.30 - 16.30 น.</strong></td><td class="p-2.5 border-b border-slate-100"><strong>Workshop ฝึกปฏิบัติจริง</strong>: ทดลองยื่นใบลา จัดสอนแทน บันทึกคะแนน ถาม-ตอบ และปิดการอบรม</td><td class="p-2.5 border-b border-slate-100">วิทยากร / ผู้บริหาร</td></tr></tbody></table></div>
+<hr class="my-6 border-slate-200">
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><strong class="font-bold text-slate-900">เอกสารนี้จัดทำขึ้นสำหรับการพัฒนาคุณภาพการศึกษา โรงเรียนดงสวรรค์วิทยา</strong>  </p>
+<p class="my-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"><em class="italic">ติดต่อสอบถามทางเทคนิคเพิ่มเติม: นายอรรถพล ฉาไธสง (funmai studio)</em></p>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200 text-center text-xs text-slate-500">
+      © 2569 โรงเรียนดงสวรรค์วิทยา | พัฒนาระบบและออกแบบคู่มือโดย นายอรรถพล ฉาไธสง (funmai studio / วชช.หนองบัวลำภู)
+    </div>
+  </div>
+</body>
+</html>

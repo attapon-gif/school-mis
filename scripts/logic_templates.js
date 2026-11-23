@@ -169,7 +169,7 @@ function getLogicJs() {
       initExtendedState();
       const ev = state.ext.academicCalendar.find(x => x.id === eventId);
       if (!ev) return;
-      const msg = \`📢 [แจ้งเตือนกิจกรรมวิชาการ]\n📌 ชื่องาน: \${ev.title}\n📅 วันที่: \${ev.date} เวลา: \${ev.time || 'ตามกำหนดการ'}\n📍 สถานที่: \${ev.location || 'โรงเรียนฝันใหม่'}\n👤 ผู้รับผิดชอบ: \${ev.owner || '-'}\n🔔 ระดับ: \${ev.priority}\`;
+      const msg = \`📢 [แจ้งเตือนกิจกรรมวิชาการ]\n📌 ชื่องาน: \${ev.title}\n📅 วันที่: \${ev.date} เวลา: \${ev.time || 'ตามกำหนดการ'}\n📍 สถานที่: \${ev.location || 'โรงเรียนดงสวรรค์วิทยา'}\n👤 ผู้รับผิดชอบ: \${ev.owner || '-'}\n🔔 ระดับ: \${ev.priority}\`;
       simulateLinePush(msg);
       ev.notified = true;
       saveExtendedState();
@@ -206,7 +206,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:20px;">
             <h2 style="font-size:18pt; margin:0; font-weight:bold;">ปฏิทินปฏิบัติงานวิชาการ ประจำภาคเรียนที่ 1 ปีการศึกษา 2569</h2>
-            <h3 style="font-size:14pt; margin:5px 0 0; font-weight:normal;">โรงเรียนฝันใหม่ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</h3>
+            <h3 style="font-size:14pt; margin:5px 0 0; font-weight:normal;">โรงเรียนดงสวรรค์วิทยา สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</h3>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:11pt;">
             <thead>
@@ -226,7 +226,7 @@ function getLogicJs() {
             <div style="width:250px;">
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -356,7 +356,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">แบบบันทึกเวลาเรียนและกิจวัตรประจำวัน (เข้าแถว/อาหาร/นม/แปรงฟัน)</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">ชั้น \${cls} ประจำวันที่ \${date} | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">ชั้น \${cls} ประจำวันที่ \${date} | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -382,7 +382,7 @@ function getLogicJs() {
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -489,7 +489,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">แบบรายงานสรุปผลการประเมินการเจริญเติบโตและภาวะโภชนาการ (BMI)</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">ภาคเรียนที่ 1 ปีการศึกษา 2569 | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">ภาคเรียนที่ 1 ปีการศึกษา 2569 | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -514,7 +514,7 @@ function getLogicJs() {
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -617,7 +617,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">รายงานสรุปบัญชีเงินฝากออมทรัพย์นักเรียน</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">ชั้นมัธยมศึกษาปีที่ 1/1 | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">ชั้นมัธยมศึกษาปีที่ 1/1 | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -647,7 +647,7 @@ function getLogicJs() {
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -755,7 +755,7 @@ function getLogicJs() {
       const list = state.ext.dmcStudents || [];
       let cards = list.map((s, i) => \`
         <div style="width:48%; border:2px dashed #2563eb; border-radius:12px; padding:15px; margin-bottom:15px; box-sizing:border-box; background:#f8fafc; text-align:center;">
-          <div style="font-size:10pt; color:#64748b; font-weight:bold;">โรงเรียนฝันใหม่ • สพฐ.</div>
+          <div style="font-size:10pt; color:#64748b; font-weight:bold;">โรงเรียนดงสวรรค์วิทยา • สพฐ.</div>
           <div style="font-size:16pt; font-weight:black; color:#1e3a8a; margin:8px 0 4px;">\${s.title}\${s.firstName} \${s.lastName}</div>
           <div style="font-size:11pt; color:#334155;">ชั้น \${s.classroom} | เลขที่ \${s.number || (i+1)}</div>
           <div style="margin-top:10px; display:inline-block; background:#1e40af; color:#fff; padding:4px 12px; border-radius:6px; font-weight:bold; font-size:12pt; font-family:monospace;">
@@ -782,7 +782,7 @@ function getLogicJs() {
       const html = \`
         <div style="font-family:'Sarabun', sans-serif; display:flex; justify-content:center; align-items:center; min-height:80vh;">
           <div style="width:380px; border:3px solid #1e40af; border-radius:16px; padding:25px; text-align:center; background:#ffffff;">
-            <div style="font-size:12pt; color:#64748b; font-weight:bold;">โรงเรียนฝันใหม่ • สพป.หนองบัวลำภู เขต 1</div>
+            <div style="font-size:12pt; color:#64748b; font-weight:bold;">โรงเรียนดงสวรรค์วิทยา • สพป.หนองบัวลำภู เขต 1</div>
             <div style="font-size:20pt; font-weight:black; color:#1e3a8a; margin:15px 0 8px;">\${s.title}\${s.firstName} \${s.lastName}</div>
             <div style="font-size:14pt; color:#334155;">ชั้น \${s.classroom} | เลขที่ \${s.number}</div>
             <div style="margin-top:15px; display:inline-block; background:#1e40af; color:#fff; padding:6px 20px; border-radius:8px; font-weight:bold; font-size:16pt; font-family:monospace;">
@@ -814,7 +814,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">ทะเบียนข้อมูลนักเรียนรายบุคคล (DMC Student Database)</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">ปีการศึกษา 2569 | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">ปีการศึกษา 2569 | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10pt;">
             <thead>
@@ -944,7 +944,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000; line-height:1.6;">
           <div style="text-align:center; margin-bottom:20px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">แบบรายงานการเยี่ยมบ้านนักเรียน (ระบบดูแลช่วยเหลือนักเรียน สพฐ.)</h2>
-            <h3 style="font-size:12pt; margin:4px 0 0; font-weight:normal;">โรงเรียนฝันใหม่ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</h3>
+            <h3 style="font-size:12pt; margin:4px 0 0; font-weight:normal;">โรงเรียนดงสวรรค์วิทยา สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</h3>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:11pt; margin-bottom:15px;">
             <tr>
@@ -1073,7 +1073,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000; line-height:1.6;">
           <div style="text-align:center; margin-bottom:15px; border-bottom:2px solid #1e40af; padding-bottom:10px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold; color:#1e40af;">แบบสรุปรายงานการวิจัยในชั้นเรียนหน้าเดียว (One-Page CAR)</h2>
-            <p style="font-size:11pt; margin:4px 0 0;">โรงเรียนฝันใหม่ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:4px 0 0;">โรงเรียนดงสวรรค์วิทยา สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</p>
           </div>
           <div style="font-size:11pt;">
             <p style="margin:6px 0;"><strong>ชื่องานวิจัย:</strong> \${r.title}</p>
@@ -1094,7 +1094,7 @@ function getLogicJs() {
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -1277,7 +1277,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">สรุปบัญชีรายชื่อกิจกรรมชุมนุมและจำนวนสมาชิก</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">ภาคเรียนที่ 1 ปีการศึกษา 2569 | โรงเรียนฝันใหม่</p>
+            <p style="font-size:11pt; margin:5px 0 0;">ภาคเรียนที่ 1 ปีการศึกษา 2569 | โรงเรียนดงสวรรค์วิทยา</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -1384,7 +1384,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">สรุปการจัดกิจกรรมลูกเสือ - เนตรนารี ประจำภาคเรียน</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">กองลูกเสือสามัญรุ่นใหญ่ | โรงเรียนฝันใหม่</p>
+            <p style="font-size:11pt; margin:5px 0 0;">กองลูกเสือสามัญรุ่นใหญ่ | โรงเรียนดงสวรรค์วิทยา</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -1488,7 +1488,7 @@ function getLogicJs() {
     }
 
     function sendExamLineAlert() {
-      const msg = '📅 [แจ้งตารางสอบกลางภาคเรียนที่ 1/2569]\\nโรงเรียนฝันใหม่เริ่มสอบวันที่ 5 พ.ย. 2569\\nนักเรียนสามารถตรวจสอบตารางสอบและห้องสอบได้ในระบบ School MIS';
+      const msg = '📅 [แจ้งตารางสอบกลางภาคเรียนที่ 1/2569]\\nโรงเรียนดงสวรรค์วิทยาเริ่มสอบวันที่ 5 พ.ย. 2569\\nนักเรียนสามารถตรวจสอบตารางสอบและห้องสอบได้ในระบบ School MIS';
       simulateLinePush(msg);
     }
 
@@ -1511,7 +1511,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">\${type === 'student' ? 'ตารางสอบวัดผลกลางภาคเรียน (สำหรับนักเรียน)' : 'ตารางหน้าที่กำกับการสอบวัดผล (สำหรับครูคุมสอบ)'}</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">ภาคเรียนที่ 1 ปีการศึกษา 2569 | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">ภาคเรียนที่ 1 ปีการศึกษา 2569 | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -1657,7 +1657,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">รายงานสรุปคะแนนความประพฤตินักเรียน (เต็ม 100 คะแนน)</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">งานแนะแนวและฝ่ายกิจการนักเรียน | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">งานแนะแนวและฝ่ายกิจการนักเรียน | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -1819,7 +1819,7 @@ function getLogicJs() {
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">แบบรายงานผลการพัฒนาคุณภาพผู้เรียน (ปพ.5)</h2>
             <h3 style="font-size:12pt; margin:4px 0 0; font-weight:normal;">รายวิชา ท21101 ภาษาไทย 1 | ชั้นมัธยมศึกษาปีที่ 1/1 ภาคเรียนที่ 1/2569</h3>
-            <p style="font-size:10pt; margin:2px 0 0; color:#555;">โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:10pt; margin:2px 0 0; color:#555;">โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10pt;">
             <thead>
@@ -1850,7 +1850,7 @@ function getLogicJs() {
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -1991,7 +1991,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">บัญชีรายชื่อนักเรียนที่ขอแก้ผลการเรียน (0, ร, มส)</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">กลุ่มบริหารงานวิชาการ | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">กลุ่มบริหารงานวิชาการ | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>
@@ -2088,7 +2088,7 @@ function getLogicJs() {
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">แผนการจัดการศึกษาเฉพาะบุคคล (Individualized Education Program: IEP)</h2>
             <h3 style="font-size:12pt; margin:4px 0 0; font-weight:normal;">สำหรับนักเรียนพิการเรียนรวมตามเกณฑ์ สพฐ. 9 ประเภทความบกพร่อง</h3>
-            <p style="font-size:10pt; color:#555; margin:2px 0 0;">โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:10pt; color:#555; margin:2px 0 0;">โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:11pt; margin-bottom:15px;">
             <tr>
@@ -2121,7 +2121,7 @@ function getLogicJs() {
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -2148,7 +2148,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">รายงานสรุปข้อมูลนักเรียนเรียนรวมและการจัดการศึกษาพิเศษ (สพฐ.)</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">จำแนกตาม 9 ประเภทความบกพร่อง | โรงเรียนฝันใหม่</p>
+            <p style="font-size:11pt; margin:5px 0 0;">จำแนกตาม 9 ประเภทความบกพร่อง | โรงเรียนดงสวรรค์วิทยา</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10pt;">
             <thead>
@@ -2253,8 +2253,8 @@ function getLogicJs() {
         studentId: stuId,
         name,
         classroom: cls,
-        fromSchool: (type === 'transfer_in') ? school : 'โรงเรียนฝันใหม่',
-        toSchool: (type === 'transfer_in') ? 'โรงเรียนฝันใหม่' : school,
+        fromSchool: (type === 'transfer_in') ? school : 'โรงเรียนดงสวรรค์วิทยา',
+        toSchool: (type === 'transfer_in') ? 'โรงเรียนดงสวรรค์วิทยา' : school,
         reason,
         docNumber: docNo,
         lineAlertSent: sendLine
@@ -2300,7 +2300,7 @@ function getLogicJs() {
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000;">
           <div style="text-align:center; margin-bottom:15px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold;">ทะเบียนประวัตินักเรียนย้ายเข้า - ย้ายออก</h2>
-            <p style="font-size:11pt; margin:5px 0 0;">งานทะเบียนนักเรียน | โรงเรียนฝันใหม่ สพป.หนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:5px 0 0;">งานทะเบียนนักเรียน | โรงเรียนดงสวรรค์วิทยา สพป.หนองบัวลำภู เขต 1</p>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
             <thead>

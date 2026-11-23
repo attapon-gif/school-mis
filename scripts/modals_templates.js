@@ -332,7 +332,7 @@ function getModalsHtml() {
       <form id="formLineConfig" onsubmit="handleSaveLineConfig(event)" class="space-y-3 text-xs">
         <div>
           <label class="block font-bold text-slate-700 mb-1">ชื่อกลุ่มเป้าหมาย (Channel Name)</label>
-          <input type="text" id="lineChannelName" value="กลุ่มวิชาการโรงเรียนฝันใหม่ (สพฐ.)" class="w-full px-3 py-2 border rounded-xl font-bold">
+          <input type="text" id="lineChannelName" value="กลุ่มวิชาการโรงเรียนดงสวรรค์วิทยา (สพฐ.)" class="w-full px-3 py-2 border rounded-xl font-bold">
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">LINE Notify Token / Webhook Token</label>

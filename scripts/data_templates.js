@@ -15,7 +15,7 @@ function getDataJs() {
       lineConfig: {
         token: 'LINE_NOTIFY_DEMO_TOKEN_FM_STUDIO',
         webhookUrl: 'https://notify-api.line.me/api/notify',
-        channelName: 'กลุ่มวิชาการโรงเรียนฝันใหม่ (สพฐ.)',
+        channelName: 'กลุ่มวิชาการโรงเรียนดงสวรรค์วิทยา (สพฐ.)',
         status: 'connected',
         lastSent: '2026-10-10 08:30'
       },
@@ -383,7 +383,7 @@ function getDataJs() {
           name: 'ด.ช.กิตติพงษ์ ศรีสุข',
           classroom: 'ม.2/1',
           fromSchool: 'โรงเรียนบ้านหนองบัวใหญ่ สพป.นภ.1',
-          toSchool: 'โรงเรียนฝันใหม่',
+          toSchool: 'โรงเรียนดงสวรรค์วิทยา',
           reason: 'ผู้ปกครองย้ายถิ่นฐานประกอบอาชีพ',
           docNumber: 'ศธ 04052/1125',
           lineAlertSent: true
@@ -395,7 +395,7 @@ function getDataJs() {
           studentId: 'S67020',
           name: 'ด.ญ.สุพรรษา เจริญผล',
           classroom: 'ม.1/2',
-          fromSchool: 'โรงเรียนฝันใหม่',
+          fromSchool: 'โรงเรียนดงสวรรค์วิทยา',
           toSchool: 'โรงเรียนอนุบาลขอนแก่น สพป.ขก.1',
           reason: 'ย้ายตามผู้ปกครองรับราชการ',
           docNumber: 'ศธ 04052/1089',

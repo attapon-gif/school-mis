@@ -405,7 +405,7 @@ const oldJsSection = `    // ---------------------------------------------------
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000; line-height:1.6;">
           <div style="text-align:center; margin-bottom:15px; border-bottom:2px solid #1e40af; padding-bottom:10px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold; color:#1e40af;">แบบสรุปรายงานการวิจัยในชั้นเรียนหน้าเดียว (One-Page CAR)</h2>
-            <p style="font-size:11pt; margin:4px 0 0;">โรงเรียนฝันใหม่ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:4px 0 0;">โรงเรียนดงสวรรค์วิทยา สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</p>
           </div>
           <div style="font-size:11pt;">
             <p style="margin:6px 0;"><strong>ชื่องานวิจัย:</strong> \${r.title}</p>
@@ -426,7 +426,7 @@ const oldJsSection = `    // ---------------------------------------------------
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>
@@ -728,7 +728,7 @@ const newJsSection = `    // ---------------------------------------------------
         <div style="font-family:'Sarabun', sans-serif; padding:15px; color:#000; line-height:1.6;">
           <div style="text-align:center; margin-bottom:15px; border-bottom:2px solid #1e40af; padding-bottom:10px;">
             <h2 style="font-size:16pt; margin:0; font-weight:bold; color:#1e40af;">แบบสรุปรายงานการวิจัยในชั้นเรียนหน้าเดียว (One-Page CAR)</h2>
-            <p style="font-size:11pt; margin:4px 0 0;">โรงเรียนฝันใหม่ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</p>
+            <p style="font-size:11pt; margin:4px 0 0;">โรงเรียนดงสวรรค์วิทยา สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองบัวลำภู เขต 1</p>
           </div>
           <div style="font-size:11pt;">
             <p style="margin:6px 0;"><strong>ชื่องานวิจัย:</strong> \${r.title}</p>
@@ -754,7 +754,7 @@ const newJsSection = `    // ---------------------------------------------------
             <div>
               <p>(ลงชื่อ)......................................................</p>
               <p style="font-weight:bold;">(นายอรรถพล ฉาไธสง)</p>
-              <p>ผู้อำนวยการโรงเรียนฝันใหม่</p>
+              <p>ผู้อำนวยการโรงเรียนดงสวรรค์วิทยา</p>
             </div>
           </div>
         </div>

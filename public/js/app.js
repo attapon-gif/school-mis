@@ -39,7 +39,7 @@ async function loadSystemInfo() {
     state.days = data.days || [];
 
     // Update Header
-    document.getElementById('headerSchoolName').textContent = state.schoolInfo.name || 'โรงเรียนฝันใหม่';
+    document.getElementById('headerSchoolName').textContent = state.schoolInfo.name || 'โรงเรียนดงสวรรค์วิทยา';
     document.getElementById('headerTermYear').textContent = `ภาคเรียนที่ ${state.schoolInfo.term}/${state.schoolInfo.academicYear}`;
 
     // Update Settings Fields

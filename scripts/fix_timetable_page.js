@@ -141,7 +141,7 @@ const newTimetableFunc = `function printTimetableA4Landscape() {
       const printHtml = \`
         <div class="no-break" style="font-family: 'Sarabun', 'TH Sarabun New', sans-serif; padding: 2px 4px; color: #000; width: 100%; box-sizing: border-box; page-break-inside: avoid !important; break-inside: avoid !important;">
           <div style="text-align: center; line-height: 1.15; margin-bottom: 4px;">
-            <div style="font-size: 13pt; font-weight: bold; color: #0f172a;">\${school.name || 'โรงเรียนฝันใหม่'}</div>
+            <div style="font-size: 13pt; font-weight: bold; color: #0f172a;">\${school.name || 'โรงเรียนดงสวรรค์วิทยา'}</div>
             <div style="font-size: 9.5pt; font-weight: bold; color: #1e3a8a; margin-top: 1px;">
               ตารางเรียน / ตารางสอน ภาคเรียนที่ \${school.term || '1'} ปีการศึกษา \${school.academicYear || '2569'}
             </div>

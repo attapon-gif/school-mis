@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการใช้งานระบบบริหารงานวิชาการสถานศึกษา (School Academic MIS)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom typography scaling */
+        .font-size-normal { font-size: 17px; line-height: 1.75; }
+        .font-size-large { font-size: 20px; line-height: 1.8; }
+        .font-size-xlarge { font-size: 23px; line-height: 1.9; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; font-size: 14pt !important; }
+            .page-break { page-break-before: always; }
+            .shadow-lg, .shadow-md, .shadow-sm { box-shadow: none !important; }
+            .border { border-color: #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body id="manualBody" class="bg-slate-50 text-slate-800 font-size-large antialiased min-h-screen">
+
+    <!-- Top Sticky Accessibility & Navigation Header -->
+    <header class="sticky top-0 z-50 bg-indigo-900 text-white shadow-md border-b border-indigo-700 no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-indigo-950 flex items-center justify-center font-bold text-xl shadow">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg md:text-xl text-amber-300 leading-tight">คู่มือการใช้งานระบบบริหารงานวิชาการ</h1>
+                    <p class="text-xs text-indigo-200">School Academic MIS (เวอร์ชัน FM) • ตัวอักษรขนาดใหญ่อ่านง่าย</p>
+                </div>
+            </div>
+
+            <!-- Accessibility Font Controls & Print Button -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-indigo-200 mr-1 hidden sm:inline"><i class="fa-solid fa-text-height"></i> ขนาดตัวอักษร:</span>
+                <div class="inline-flex rounded-lg shadow-sm bg-indigo-950 p-1 border border-indigo-700">
+                    <button onclick="setFontSize('normal')" id="btnFontNormal" class="px-2.5 py-1 text-xs rounded font-medium hover:bg-indigo-800 transition">ปกติ</button>
+                    <button onclick="setFontSize('large')" id="btnFontLarge" class="px-2.5 py-1 text-xs rounded font-medium bg-amber-400 text-indigo-950 font-bold transition">ใหญ่</button>
+                    <button onclick="setFontSize('xlarge')" id="btnFontXLarge" class="px-2.5 py-1 text-xs rounded font-medium hover:bg-indigo-800 transition">ใหญ่พิเศษ</button>
+                </div>
+
+                <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-semibold rounded-lg shadow flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-print"></i> พิมพ์คู่มือ
+                </button>
+                
+                <a href="index.html" class="px-3 py-1.5 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 text-xs md:text-sm font-semibold rounded-lg shadow flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-arrow-left"></i> กลับเข้าระบบ
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+        <!-- Sidebar Table of Contents (Sticky on Desktop) -->
+        <aside class="lg:col-span-1 no-print">
+            <div class="sticky top-20 bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="font-bold text-lg text-slate-800 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-list-ul text-indigo-600"></i> สารบัญหัวข้อ
+                </h2>
+                <nav class="space-y-1.5 text-sm md:text-base">
+                    <a href="#section-roles" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        1. การสลับ 4 บทบาท
+                    </a>
+                    <a href="#section-semester" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        2. เลือกปี & ภาคเรียน (1/2569, 2/2569)
+                    </a>
+                    <a href="#section-cloud" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        3. ระบบ "เชื่อมต่อคลาวด์" (Cloud Sync)
+                    </a>
+                    <a href="#section-grades" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        4. ผลการเรียน & แก้ 0 ร มส
+                    </a>
+                    <a href="#section-plans" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        5. แผนการสอน & ลายเซ็นดิจิทัล
+                    </a>
+                    <a href="#section-supervision" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        6. นิเทศภายใน 100 คะแนน
+                    </a>
+                    <a href="#section-timetable" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        7. ตารางสอน & ค้นหาครูสอนแทน
+                    </a>
+                    <a href="#section-homevisit" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        8. เยี่ยมบ้าน & ดูแลช่วยเหลือ
+                    </a>
+                    <a href="#section-backup" class="block px-3 py-2 rounded-lg text-indigo-700 font-bold bg-indigo-50 hover:bg-indigo-100 transition flex items-center justify-between">
+                        <span>9. สำรองขึ้น Google Drive</span>
+                        <span class="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded-full font-normal">ใหม่</span>
+                    </a>
+                    <a href="#section-settings" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        10. ตั้งค่าระบบ & จัดการสิทธิ์
+                    </a>
+                    <a href="#section-print" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        11. การสั่งพิมพ์เอกสาร (A4)
+                    </a>
+                    <a href="#section-faq" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                        12. คำถามที่พบบ่อย (FAQ)
+                    </a>
+                </nav>
+
+                <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                    <p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-lightbulb"></i> ทิปแนะนำ:</p>
+                    <p class="mt-1">สามารถกดปุ่ม <strong>"พิมพ์คู่มือ"</strong> ด้านบนเพื่อสั่งพิมพ์เก็บไว้อ่านเป็นเล่มเอกสารได้ทันทีครับ</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="lg:col-span-3 space-y-10">
+
+            <!-- Banner Card -->
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-950 text-white p-6 md:p-8 rounded-3xl shadow-md border border-indigo-700">
+                <span class="inline-block px-3 py-1 bg-amber-400 text-indigo-950 font-bold text-xs rounded-full uppercase tracking-wider mb-3">
+                    คู่มือปฏิบัติงานทางการ
+                </span>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-amber-300">
+                    คู่มือการใช้งานระบบบริหารงานวิชาการสถานศึกษา
+                </h1>
+                <p class="text-indigo-100 mt-2">
+                    คู่มือฉบับอ่านง่าย ตัวอักษรคมชัด อธิบายขั้นตอนการทำงานอย่างละเอียด ครอบคลุมภาระงานคุณครูและผู้บริหารครบทุกมิติ
+                </p>
+                <div class="mt-4 pt-4 border-t border-indigo-700/60 flex flex-wrap gap-4 text-xs text-indigo-200">
+                    <span><i class="fa-solid fa-school"></i> ระบบบริหารงานวิชาการ เวอร์ชัน FM</span>
+                    <span><i class="fa-solid fa-calendar-check"></i> ภาคเรียนที่ 2 ปีการศึกษา 2569</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> รองรับเกณฑ์ สพฐ. & วPA</span>
+                </div>
+            </div>
+
+            <!-- Section 1: การสลับ 4 บทบาท -->
+            <section id="section-roles" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-2xl">
+                        1
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">การเข้าใช้งานและการสลับบทบาท (4 สิทธิ์)</h2>
+                        <p class="text-sm text-slate-500">ระบบจำแนกสิทธิ์เพื่อให้หน้าต่างการทำงานตรงกับภาระหน้าที่ของคุณครูแต่ละท่าน</p>
+                    </div>
+                </div>
+
+                <p class="mb-4 text-slate-700">
+                    ระบบรองรับการสลับบทบาทได้อย่างง่ายดายผ่านเมนูที่ <strong>มุมขวาบนของหน้าจอ</strong> โดยไม่ต้องออกจากระบบ (Log out) ใหม่:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                        <div class="font-bold text-indigo-900 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-user-shield text-indigo-600"></i> 1. ผู้ดูแลระบบ (Admin)
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            เข้าถึงได้ทุกส่วนของระบบ สามารถจัดตารางสอน แก้ไขรายชื่อคุณครู นำเข้าคะแนน Excel และตั้งค่าระบบทั้งหมด
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                        <div class="font-bold text-emerald-900 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-chalkboard-user text-emerald-600"></i> 2. ครูผู้สอน (Teacher)
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            สำหรับบันทึกคะแนนนักเรียน, ส่งแผนการสอน, บันทึกหลังสอน วPA, บันทึกเยี่ยมบ้าน และขอจัดสอนแทน
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+                        <div class="font-bold text-amber-900 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-graduation-cap text-amber-600"></i> 3. นักเรียน / ผู้ปกครอง (Student)
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            สำหรับดูเกรดเฉลี่ยรายภาคเรียน, ตรวจสอบงานค้าง/ผลการแก้ตัว 0 ร มส, ดูตารางเรียน และพิมพ์ใบ ปพ.6
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                        <div class="font-bold text-purple-900 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-clipboard-check text-purple-600"></i> 4. ผู้นิเทศ / ผู้บริหาร (Supervisor)
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            สำหรับตรวจประเมินการสอนตามรูบริก 5 ด้าน 100 คะแนน, อนุมัติแผนการสอน และประทับลายเซ็นดิจิทัล
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-xl mt-1"></i>
+                    <div>
+                        <strong class="block mb-1">วิธีสลับบทบาท:</strong>
+                        มองหาเมนูดรอปดาวน์ที่มุมขวาบน จะมีรายชื่อบทบาทให้คลิกเลือก เมื่อคลิกแล้วหน้าต่างและเมนูจะเปลี่ยนเป็นบทบาทนั้นทันที
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: การเลือกปีการศึกษา และ ภาคเรียน -->
+            <section id="section-semester" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-2xl">
+                        2
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">การเลือก "ปีการศึกษา" และ "ภาคเรียน"</h2>
+                        <p class="text-sm text-slate-500">ระบบแยกข้อมูลระหว่างภาคเรียนที่ 1 และ ภาคเรียนที่ 2 ชัดเจน</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-700 mb-4">
+                    ที่แถบด้านบนสุด (Header) ข้างชื่อระบบ จะมีปุ่มสำหรับสลับปีและภาคเรียนโดยตรง ดังนี้:
+                </p>
+
+                <div class="p-4 bg-slate-900 text-white rounded-2xl flex flex-wrap items-center justify-center gap-4 my-4 shadow-inner">
+                    <div class="px-3 py-1.5 bg-slate-800 rounded-lg border border-slate-700 text-amber-300 font-bold text-sm">
+                        📅 ปี 2569 ▼
+                    </div>
+                    <div class="px-3 py-1.5 bg-slate-800 rounded-lg text-slate-300 text-sm">
+                        ภาค 1
+                    </div>
+                    <div class="px-3 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-lg text-sm flex items-center gap-2 ring-2 ring-amber-300 shadow">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-600 animate-ping"></span> ภาค 2 (ปัจจุบัน)
+                    </div>
+                </div>
+
+                <div class="space-y-3 mt-4 text-slate-700">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-1"></i>
+                        <div><strong>คลิกปุ่ม "ภาค 1"</strong> เพื่อดูข้อมูลย้อนหลังของภาคเรียนที่ 1 (เช่น ตารางสอนเดิม ผลการเรียนเทอมก่อน)</div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-1"></i>
+                        <div><strong>คลิกปุ่ม "ภาค 2"</strong> เพื่อทำงานในภาคเรียนปัจจุบัน (ภาคเรียนที่ 2/2569) ข้อมูลที่กรอกจะถูกบันทึกแยกไว้ในภาค 2 ทันที</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 text-xl mt-1"></i>
+                    <div>
+                        <strong>ข้อสังเกตสำคัญ:</strong> 
+                        เมื่อคุณครูสลับภาคเรียน ตารางสอน ผลการเรียน และแผนการสอนจะเปลี่ยนชุดข้อมูลให้ตรงกับภาคเรียนนั้นโดยอัตโนมัติ จึงไม่ต้องกังวลว่าข้อมูลของแต่ละภาคเรียนจะปะปนกันครับ
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: ระบบคลาวด์สด -->
+            <section id="section-cloud" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-2xl">
+                        3
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">ระบบ "เชื่อมต่อคลาวด์" (Cloud Sync)</h2>
+                        <p class="text-sm text-slate-500">ซิงค์ข้อมูลผ่าน Google Firebase ปลอดภัย ข้อมูลตรงกันทุกอุปกรณ์</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-700 mb-4">
+                    ปุ่ม <strong><span class="text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full font-bold">🟢 เชื่อมต่อคลาวด์ (10:32:49)</span></strong> ที่แสดงอยู่ด้านบน คือสถานะการเชื่อมต่อสดกับฐานข้อมูล Google Cloud:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-rotate text-emerald-600"></i> ซิงค์อัตโนมัติ ไม่ต้องกดรีเฟรช
+                        </h3>
+                        <p class="text-sm text-slate-600">
+                            เมื่อครู ก. พิมพ์คะแนน หรือครู ข. จัดตารางสอน คุณครูท่านอื่นที่เปิดดูอยู่จะเห็นข้อมูลเปลี่ยนตามทันทีแบบเรียลไทม์
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-clock text-indigo-600"></i> เวลาในวงเล็บ (10:32:49)
+                        </h3>
+                        <p class="text-sm text-slate-600">
+                            บอกเวลาที่คุณครูเชื่อมต่อและอัปเดตข้อมูลสำเร็จล่าสุด ช่วยเพิ่มความมั่นใจว่าข้อมูลเป็นปัจจุบัน 100%
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                    <h3 class="font-bold mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-hand-pointer"></i> คุณครูสามารถคลิกที่ปุ่มเชื่อมต่อคลาวด์ได้:
+                    </h3>
+                    <p class="text-sm">
+                        เมื่อคลิกที่ปุ่ม จะมีหน้าต่างขึ้นมาให้ดูรายละเอียด สามารถกดปุ่ม <strong>"ดึงข้อมูลล่าสุดจาก Cloud"</strong> หรือ <strong>"ส่งข้อมูลขึ้น Cloud ทันที"</strong> ได้ตามต้องการ
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 4: โมดูล 1 ผลการเรียน -->
+            <section id="section-grades" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-2xl">
+                        4
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">โมดูล 1 — ผลการเรียน & ระบบแก้ตัว (0, ร, มส)</h2>
+                        <p class="text-sm text-slate-500">การบันทึกคะแนน ตัดเกรดอัตโนมัติ นำเข้า Excel และพิมพ์ ปพ.6</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6 text-slate-700">
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-indigo-600"></i> 1. การกรอกคะแนนและตัดเกรด:
+                        </h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-base pl-2 text-slate-600">
+                            <li>เลือกรายวิชาและห้องเรียนที่ต้องการบันทึกคะแนน</li>
+                            <li>พิมพ์คะแนนเก็บระหว่างภาค (เต็ม 70 หรือ 80) และคะแนนสอบปลายภาค (เต็ม 30 หรือ 20)</li>
+                            <li>ระบบจะบวกคะแนนรวมและแปลงเป็นระดับผลการเรียน (เกรด 0 ถึง 4) ให้อัตโนมัติทันที</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel text-emerald-600"></i> 2. การนำเข้าคะแนนจากไฟล์ Excel (.xlsx):
+                        </h3>
+                        <p class="text-slate-600 mb-2">
+                            หากครูผู้สอนทำคะแนนไว้ในโปรแกรม Excel อยู่แล้ว สามารถคลิกปุ่ม <strong>"นำเข้าจาก Excel"</strong> แล้วเลือกไฟล์จากคอมพิวเตอร์ ระบบจะดึงรายชื่อและคะแนนเข้าตารางใน 2 วินาที โดยไม่ต้องพิมพ์ซ้ำ
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate text-amber-600"></i> 3. ระบบติดตามและแก้ตัวนักเรียนติด 0, ร, มส:
+                        </h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-base pl-2 text-slate-600">
+                            <li>เปิดแท็บ <strong>"ทะเบียนแก้ตัว"</strong> ระบบจะรวบรวมเฉพาะนักเรียนที่ติด 0, ร, มส มาไว้ในตารางเดียว</li>
+                            <li>ครูผู้สอนบันทึกภาระงานที่มอบหมาย และวันที่นัดส่งงาน</li>
+                            <li>เมื่อนักเรียนส่งงานครบ ให้เปลี่ยนสถานะเป็น <strong>"ผ่านการแก้ตัว"</strong> ระบบจะปรับผลการเรียนเป็นเกรด 1 ให้อัตโนมัติ</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice text-indigo-600"></i> 4. การพิมพ์เอกสาร ปพ.6 (รายงานผลการเรียน):
+                        </h3>
+                        <p class="text-slate-600">
+                            คลิกปุ่ม <strong>"พิมพ์ ปพ.6"</strong> ท้ายชื่อนักเรียน ระบบจะเปิดหน้าต่างเอกสาร ปพ.6 ทางการ พร้อมคำนวณเกรดเฉลี่ย (GPA) และมีช่องลงนามของครูประจำชั้นและผู้บริหาร สามารถกดสั่งพิมพ์ลงกระดาษ A4 ได้ทันที
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: โมดูล 2 แผนการสอน -->
+            <section id="section-plans" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-2xl">
+                        5
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">โมดูล 2 — แผนการจัดการเรียนรู้ & ลายเซ็นดิจิทัล</h2>
+                        <p class="text-sm text-slate-500">ส่งแผนออนไลน์ ตรวจอนุมัติรวดเร็ว พร้อมบันทึกหลังสอน วPA</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-slate-700">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <strong class="text-indigo-950 block mb-1">ขั้นตอนการส่งแผนการสอน:</strong>
+                        <ol class="list-decimal list-inside space-y-1.5 text-sm md:text-base text-slate-600">
+                            <li>คลิกปุ่ม <strong>"+ เพิ่มแผนการสอนใหม่"</strong></li>
+                            <li>กรอกข้อมูลรหัสวิชา ชื่อวิชา หน่วยการเรียนรู้ และจำนวนชั่วโมง</li>
+                            <li>แนบไฟล์แผนการสอน (ไฟล์ PDF หรือ Word) แล้วกด <strong>"บันทึกและส่งตรวจ"</strong></li>
+                        </ol>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <strong class="text-amber-950 block mb-1">
+                            <i class="fa-solid fa-signature"></i> ลายเซ็นดิจิทัลของผู้บริหาร:
+                        </strong>
+                        <p class="text-sm md:text-base text-slate-700">
+                            เมื่อผู้บริหาร (นางรัษฎาภรณ์ ศิริมาตย์) หรือหัวหน้าฝ่ายวิชาการเข้าตรวจและกด <strong>"อนุมัติ"</strong> ระบบจะประทับ <strong>ลายเซ็นดิจิทัลทางการและตราประจำโรงเรียน</strong> ลงในหน้าแรกของเอกสารรับรองแผนการสอนทันที สะดวก รวดเร็ว ไม่ต้องพิมพ์กระดาษมาเซ็นทีละเล่ม
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <strong class="text-indigo-950 block mb-1">
+                            <i class="fa-solid fa-feather-pointed"></i> การบันทึกหลังสอน (วPA):
+                        </strong>
+                        <p class="text-sm md:text-base text-slate-700">
+                            หลังสอนเสร็จ คุณครูคลิกปุ่ม <strong>"บันทึกหลังสอน"</strong> เพื่อสรุปผลการสอน 3 ด้าน: <strong>K (ความรู้), P (ทักษะ), A (เจตคติ)</strong> พร้อมระบุปัญหาและวิธีแก้ปัญหา สามารถสั่งพิมพ์เป็นรายงานแนบแฟ้มผลงาน วPA ได้ตลอดเวลา
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: โมดูล 3 นิเทศภายใน -->
+            <section id="section-supervision" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-2xl">
+                        6
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">โมดูล 3 — งานนิเทศภายในสถานศึกษา (100 คะแนน)</h2>
+                        <p class="text-sm text-slate-500">ปฏิทินนัดหมาย ประเมินรูบริก 5 ด้าน แนบภาพถ่ายห้องเรียน และพิมพ์รายงาน</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-slate-700">
+                    <p>
+                        ระบบนิเทศภายในออกแบบตามเกณฑ์การประเมินวิทยฐานะของ ก.ค.ศ. โดยแบ่งเกณฑ์การประเมิน 5 ด้าน ดังนี้:
+                    </p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm md:text-base border border-slate-200 rounded-xl overflow-hidden">
+                            <thead class="bg-purple-900 text-white">
+                                <tr>
+                                    <th class="p-3">ด้านที่ประเมิน</th>
+                                    <th class="p-3 text-center">คะแนนเต็ม</th>
+                                    <th class="p-3">ประเด็นสำคัญ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-slate-50">
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">1. การเตรียมการสอน</td>
+                                    <td class="p-3 text-center font-bold text-purple-700">20</td>
+                                    <td class="p-3 text-slate-600 text-xs md:text-sm">แผนการสอนสอดคล้องตัวชี้วัด การกำหนดจุดประสงค์ K P A</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">2. การจัดกิจกรรมการเรียนรู้</td>
+                                    <td class="p-3 text-center font-bold text-purple-700">25</td>
+                                    <td class="p-3 text-slate-600 text-xs md:text-sm">การเน้นผู้เรียนเป็นสำคัญ (Active Learning) กระบวนการกลุ่ม</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">3. การใช้สื่อและนวัตกรรม</td>
+                                    <td class="p-3 text-center font-bold text-purple-700">20</td>
+                                    <td class="p-3 text-slate-600 text-xs md:text-sm">สื่อดิจิทัล สื่อทำมือ แหล่งเรียนรู้ที่เหมาะสมกับวัย</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">4. การวัดและประเมินผล</td>
+                                    <td class="p-3 text-center font-bold text-purple-700">20</td>
+                                    <td class="p-3 text-slate-600 text-xs md:text-sm">เครื่องมือวัดตรงจุดประสงค์ การสะท้อนผลและฟีดแบ็ก</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">5. บรรยากาศการเรียนรู้</td>
+                                    <td class="p-3 text-center font-bold text-purple-700">15</td>
+                                    <td class="p-3 text-slate-600 text-xs md:text-sm">การเสริมแรงเชิงบวก ความสุขในการเรียน ความกระตือรือร้น</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-purple-950 mt-4">
+                        <strong class="block mb-1"><i class="fa-solid fa-camera"></i> การแนบภาพถ่ายและพิมพ์รายงาน:</strong>
+                        ผู้นิเทศสามารถถ่ายภาพบรรยากาศในห้องเรียนอัปโหลดเข้าสู่ระบบได้ทันที และกดปุ่ม <strong>"พิมพ์รายงานการนิเทศ"</strong> เพื่อรับเอกสารรายงานสรุปผลคะแนนพร้อมภาพถ่ายในฉบับเดียว
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: โมดูล 4 ตารางสอน -->
+            <section id="section-timetable" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-2xl">
+                        7
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">โมดูล 4 — ตารางสอน & ระบบค้นหาครูสอนแทน</h2>
+                        <p class="text-sm text-slate-500">ตารางสีประจำวัน ตรวจจับคาบชนอัตโนมัติ และระบบ Smart Free Teachers</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-slate-700">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-palette text-amber-500"></i> ตารางแยกสีตามวันราชการไทย:
+                        </h3>
+                        <div class="flex flex-wrap gap-2 text-xs md:text-sm">
+                            <span class="px-3 py-1 bg-amber-100 border border-amber-300 text-amber-900 font-semibold rounded-lg">วันจันทร์ (สีเหลือง)</span>
+                            <span class="px-3 py-1 bg-pink-100 border border-pink-300 text-pink-900 font-semibold rounded-lg">วันอังคาร (สีชมพู)</span>
+                            <span class="px-3 py-1 bg-emerald-100 border border-emerald-300 text-emerald-900 font-semibold rounded-lg">วันพุธ (สีเขียว)</span>
+                            <span class="px-3 py-1 bg-orange-100 border border-orange-300 text-orange-900 font-semibold rounded-lg">วันพฤหัสบดี (สีส้ม)</span>
+                            <span class="px-3 py-1 bg-sky-100 border border-sky-300 text-sky-900 font-semibold rounded-lg">วันศุกร์ (สีฟ้า)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950">
+                        <strong class="block mb-1"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i> ระบบป้องกันคาบชนกัน (Conflict Detection):</strong>
+                        หากฝ่ายวิชาการเผลอจัดครูท่านเดียวกันไปสอน 2 ห้องพร้อมกัน หรือจัด 2 วิชาลงห้องเรียนเดียวกันในคาบเดียวกัน ระบบจะขึ้นเตือนกรอบสีแดงพร้อมชื่อวิชาที่ชนกันทันที เพื่อป้องกันความผิดพลาด 100%
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950">
+                        <strong class="block mb-1"><i class="fa-solid fa-user-clock text-indigo-600"></i> การจัดครูสอนแทน (Smart Free Teachers):</strong>
+                        เมื่อมีครูลาป่วยหรือไปราชการ:
+                        <ol class="list-decimal list-inside space-y-1 mt-2 text-sm md:text-base text-slate-700">
+                            <li>คลิกที่คาบวิชาที่คุณครูท่านนั้นติดภารกิจ</li>
+                            <li>กดปุ่ม <strong>"🔍 ค้นหาครูว่างคาบนี้"</strong></li>
+                            <li>ระบบจะแสดงรายชื่อครูทุกคนที่ <strong>"ไม่มีคาบสอนในเวลานั้น"</strong> ทันที</li>
+                            <li>เลือกคุณครูที่สะดวก แล้วกด <strong>"ออกใบขออนุมัติสอนแทน"</strong> เพื่อเสนอผู้บริหารลงนามได้ทันที</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8: เยี่ยมบ้าน -->
+            <section id="section-homevisit" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-2xl">
+                        8
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">ระบบดูแลช่วยเหลือนักเรียน & การเยี่ยมบ้าน</h2>
+                        <p class="text-sm text-slate-500">บันทึกข้อมูลพิกัด แผนที่ ภาพถ่าย และคัดกรอง 3 กลุ่ม</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3 text-slate-700">
+                    <p>ระบบช่วยอำนวยความสะดวกให้ครูประจำชั้นในการออกเยี่ยมบ้านนักเรียน:</p>
+                    <ul class="list-disc list-inside space-y-2 pl-2 text-slate-600">
+                        <li><strong>บันทึกพิกัด GPS อัตโนมัติ:</strong> เพียงกดปุ่มดึงพิกัดจากมือถือขณะอยู่ที่บ้านนักเรียน</li>
+                        <li><strong>คัดกรองกลุ่มนักเรียน:</strong> แบ่งเป็น 3 กลุ่มชัดเจน (กลุ่มปกติ / กลุ่มเสี่ยง / กลุ่มมีปัญหา) เพื่อวางแผนช่วยเหลือได้ตรงจุด</li>
+                        <li><strong>ถ่ายภาพและแนบไฟล์:</strong> บันทึกภาพถ่ายตัวบ้านและภาพร่วมกับผู้ปกครองลงในระบบทันที</li>
+                        <li><strong>พิมพ์แบบรายงานเยี่ยมบ้าน:</strong> สรุปผลพร้อมภาพถ่ายขนาด A4 พร้อมเสนอผู้บริหารลงนาม</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 9: การสำรองข้อมูล Google Drive & กู้คืน -->
+            <section id="section-backup" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-2xl">
+                        9
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">การสำรองข้อมูลขึ้น Google Drive & การกู้คืนข้อมูล</h2>
+                        <p class="text-sm text-slate-500">สำรองฐานข้อมูลโรงเรียนทั้งหมดขึ้นคลาวด์ ปลอดภัย ไร้กังวลเรื่องข้อมูลสูญหาย</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6 text-slate-700">
+                    <p>
+                        ระบบบริหารงานวิชาการ (School Academic MIS) มีศูนย์กลางการสำรองและกู้คืนฐานข้อมูลทั้งระบบ (System Backup & Restore Hub) อยู่ที่เมนู <strong>"8. ตั้งค่าระบบ & จัดการสิทธิ์"</strong> แบ่งออกเป็น 3 ฟังก์ชันหลัก:
+                    </p>
+
+                    <!-- 3 Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg mb-3 shadow">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h3 class="font-bold text-indigo-950 mb-1">1. สำรองขึ้น Google Drive</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                กดปุ่มเดียว ระบบจะรวบรวมข้อมูลทั้งหมด (นักเรียน, ครู, ผลการเรียน ปพ., แผนการสอน, นิเทศ, ตารางสอน, บัญชีผู้ใช้) ส่งตรงไปสร้างเป็นไฟล์ <code>.json</code> บน Google Drive ของโรงเรียนทันที
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center font-bold text-lg mb-3 shadow">
+                                <i class="fa-solid fa-download"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 mb-1">2. ดาวน์โหลดลงเครื่อง (JSON)</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                ดาวน์โหลดชุดข้อมูลทั้งระบบเป็นไฟล์ JSON เซฟเก็บไว้ในฮาร์ดดิสก์ แฟลชไดรฟ์ หรือส่งต่อให้เจ้าหน้าที่วิชาการสำหรับเก็บสำรองแบบออฟไลน์
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg mb-3 shadow">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <h3 class="font-bold text-emerald-950 mb-1">3. กู้คืนข้อมูล (Restore Data)</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                หากเปลี่ยนคอมพิวเตอร์ หรือต้องการย้อนข้อมูลเดิม เพียงคลิกเลือกไฟล์สำรอง JSON ระบบจะตรวจสอบและกู้คืนฐานข้อมูลทั้งระบบกลับมาทันที
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Drive Folder Details -->
+                    <div class="p-5 rounded-2xl bg-indigo-900 text-white shadow-md">
+                        <h4 class="font-bold text-amber-300 flex items-center gap-2 mb-2 text-base">
+                            <i class="fa-brands fa-google-drive"></i> โครงสร้างการจัดเก็บบน Google Drive ของโรงเรียน
+                        </h4>
+                        <p class="text-sm text-indigo-100 leading-relaxed">
+                            ไฟล์สำรองจะถูกจัดเก็บอย่างเป็นระเบียบในโฟลเดอร์หลัก <strong><code>MIS_Academic_Uploads</code></strong> &gt; 📁 <strong><code>สำรองข้อมูลระบบ (Backups)</code></strong> โดยตั้งชื่อไฟล์ตามวันและเวลาอัตโนมัติ เช่น <code>academic_mis_backup_20261018_143616.json</code>
+                        </p>
+                        <div class="mt-3 flex items-center gap-2 text-xs text-indigo-200">
+                            <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                            <span>สามารถคลิกปุ่ม <strong>"เปิดโฟลเดอร์สำรองข้อมูลบน Google Drive"</strong> ในหน้าตั้งค่าเพื่อดูไฟล์ทั้งหมดได้ตลอดเวลา</span>
+                        </div>
+                    </div>
+
+                    <!-- Steps to Backup -->
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+                        <strong class="block mb-2 text-base"><i class="fa-solid fa-list-check"></i> ขั้นตอนการสำรองข้อมูลขึ้น Google Drive:</strong>
+                        <ol class="list-decimal list-inside space-y-2 text-sm md:text-base">
+                            <li>เข้าสู่ระบบด้วยสิทธิ์ <strong>ผู้ดูแลระบบ (Admin)</strong></li>
+                            <li>ไปที่เมนูแถบซ้าย <strong>"8. ตั้งค่าระบบ & จัดการสิทธิ์"</strong></li>
+                            <li>เลื่อนลงมาที่กล่อง <strong>"ศูนย์สำรองและกู้คืนฐานข้อมูลทั้งระบบ"</strong></li>
+                            <li>คลิกปุ่มสีม่วง <strong>"☁️ สำรองขึ้น Google Drive"</strong></li>
+                            <li>รอระบบประมวลผลประมาณ 2-4 วินาที เมื่อสำเร็จจะมีข้อความแจ้งเตือนสีเขียว พร้อมลิงก์เปิดดูไฟล์ใน Google Drive ทันที</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 10: การตั้งค่าระบบ & จัดการสิทธิ์ผู้ใช้งาน -->
+            <section id="section-settings" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-2xl">
+                        10
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">การตั้งค่าระบบ & จัดการสิทธิ์ผู้ใช้งาน (RBAC)</h2>
+                        <p class="text-sm text-slate-500">บริหารจัดการบัญชีผู้ใช้ ความปลอดภัย และการเชื่อมต่อบริการภายนอก</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-slate-700">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-users-gear text-indigo-600"></i> 1. การจัดการผู้ใช้งานระบบ (User Accounts):
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-600 mb-3">
+                            ผู้ดูแลระบบสามารถเพิ่มรายชื่อคุณครู กำหนดบทบาท (แอดมิน, ครู, ผู้นิเทศ, นักเรียน) และกำหนดรหัสผ่านเข้าใช้งานได้อย่างยืดหยุ่น
+                        </p>
+                        <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-900 text-xs md:text-sm">
+                            <strong><i class="fa-solid fa-lock"></i> คำแนะนำด้านความปลอดภัย:</strong> 
+                            เพื่อความปลอดภัยสูงสุดของข้อมูลโรงเรียน กรุณาเปลี่ยนรหัสผ่านเริ่มต้นของบัญชีแอดมินให้เป็นรหัสผ่านเฉพาะที่มีความรัดกุม และหลีกเลี่ยงการใช้รหัสผ่านธรรมดาทั่วไป
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-key text-amber-600"></i> 2. การกำหนดสิทธิ์ 4 เสาหลัก (Role Permissions):
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-600">
+                            สามารถเปิด-ปิดสิทธิ์การเข้าถึงแยกตามรายโมดูลได้ เช่น อนุญาตให้คุณครูบันทึกผลการเรียนและส่งแผนการสอนได้ แต่อนุญาตเฉพาะผู้นิเทศและผู้บริหารในการตรวจประเมินนิเทศภายในและอนุมัติแผนการสอน
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-network-wired text-emerald-600"></i> 3. การเชื่อมต่อ Google Apps Script Web App:
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-600">
+                            ในกรณีที่โรงเรียนต้องการเชื่อมต่อกับ Google Sheets และ Google Drive ของตนเอง สามารถนำ <strong>Web App URL</strong> จากการ Deploy ของ Google Apps Script มาวางในช่องตั้งค่า ระบบจะเชื่อมต่อฐานข้อมูลบนคลาวด์ให้อัตโนมัติ
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 11: การสั่งพิมพ์ -->
+            <section id="section-print" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-2xl">
+                        11
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">การสั่งพิมพ์เอกสารทางการ (A4 แนวนอน / แนวตั้ง)</h2>
+                        <p class="text-sm text-slate-500">เทคนิคการสั่งพิมพ์ให้เอกสารสวยงาม ไม่ตกขอบ</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-slate-700">
+                    <p>ระบบถูกเขียนคำสั่ง Print CSS ไว้เป็นพิเศษ เพื่อให้ได้เอกสารราชการที่สวยงาม:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <strong class="text-indigo-900 block mb-1">📄 เอกสารแนวตั้ง (Portrait):</strong>
+                            <p class="text-sm text-slate-600">ใช้สำหรับ: ใบ ปพ.6, แผนการสอน, แบบรายงานนิเทศ, แบบบันทึกเยี่ยมบ้าน</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <strong class="text-indigo-900 block mb-1">📑 เอกสารแนวนอน (Landscape):</strong>
+                            <p class="text-sm text-slate-600">ใช้สำหรับ: ตารางเรียนตารางสอนรวม, ตารางสอนรายบุคคล</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+                        <strong class="block mb-1"><i class="fa-solid fa-gear"></i> การตั้งค่าในหน้าต่างเครื่องพิมพ์ (Print Settings):</strong>
+                        <ul class="list-disc list-inside space-y-1 text-sm md:text-base">
+                            <li><strong>Destination (เครื่องพิมพ์):</strong> เลือกเครื่องพิมพ์ หรือเลือก "Save as PDF" เพื่อเซฟเป็นไฟล์เก็บไว้</li>
+                            <li><strong>Margins (ระยะขอบ):</strong> แนะนำให้เลือก <strong>"Default" (ค่าเริ่มต้น)</strong> หรือ <strong>"None" (ไม่มีขอบ)</strong></li>
+                            <li><strong>Options:</strong> ให้ติ๊กถูกที่ช่อง <strong>"Background graphics" (กราฟิกพื้นหลัง)</strong> เสมอ เพื่อให้สีตารางคมชัดสวยงาม</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 12: FAQ -->
+            <section id="section-faq" class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 scroll-mt-20">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-800 text-white flex items-center justify-center font-bold text-2xl">
+                        12
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-900">คำถามที่พบบ่อย (FAQ) และการแก้ปัญหา</h2>
+                        <p class="text-sm text-slate-500">ตอบข้อสงสัยเบื้องต้นสำหรับการใช้งานประจำวัน</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-indigo-950 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-circle-question text-indigo-600"></i> ถาม: ข้อมูลที่กรอกไปแล้วจะหายไหมถ้าคอมดับหรือเน็ตหลุด?
+                        </h3>
+                        <p class="text-slate-600 text-sm md:text-base pl-6">
+                            <strong>ตอบ:</strong> ไม่หายครับ ระบบมีระบบบันทึกซ้ำซ้อน 2 ชั้น โดยจะบันทึกเก็บไว้ในตัวเว็บบราวเซอร์ทันที (Local Storage) และเมื่อต่อเน็ตได้ ข้อมูลจะวิ่งขึ้นไปเก็บสำรองบนคลาวด์ของ Google อัตโนมัติครับ
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <h3 class="font-bold text-indigo-950 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-circle-question text-indigo-600"></i> ถาม: หากต้องการกู้คืนข้อมูลจากไฟล์สำรองใน Google Drive ต้องทำอย่างไร?
+                        </h3>
+                        <p class="text-slate-700 text-sm md:text-base pl-6">
+                            <strong>ตอบ:</strong> สามารถคลิกปุ่ม <strong>"ดาวน์โหลด"</strong> ไฟล์สำรองที่ต้องการจากตารางประวัติบนหน้าเว็บ (หรือดาวน์โหลดจาก Google Drive) แล้วกดปุ่ม <strong>"📤 กู้คืนข้อมูล (Restore Data)"</strong> ในเมนูตั้งค่า เพื่อโหลดข้อมูลกลับเข้าสู่ระบบได้ทันทีครับ
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200">
+                        <h3 class="font-bold text-purple-950 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-circle-question text-purple-600"></i> ถาม: เมื่ออัปเดตโค้ด Code.gs ใน Apps Script ต้องทำอย่างไรให้คำสั่งใหม่ทำงาน?
+                        </h3>
+                        <p class="text-slate-700 text-sm md:text-base pl-6">
+                            <strong>ตอบ:</strong> หลังจากวางโค้ดใน <code>Code.gs</code> แล้ว ให้กดปุ่ม <strong>"ทำให้ใช้งานได้" (Deploy) &gt; "จัดการการทำให้ใช้งานได้" &gt; ไอคอนดินสอ (แก้ไข) &gt; เลือกเวอร์ชัน: "เวอร์ชันใหม่" (New version) &gt; กด "ทำให้ใช้งานได้"</strong> ระบบจึงจะนำโค้ดใหม่ไปรันบนคลาวด์ครับ
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-indigo-950 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-circle-question text-indigo-600"></i> ถาม: อยากเปิดใช้งานจากมือถือได้ไหม?
+                        </h3>
+                        <p class="text-slate-600 text-sm md:text-base pl-6">
+                            <strong>ตอบ:</strong> ได้อย่างสะดวกสบายครับ ระบบรองรับ Responsive ปรับขนาดตามหน้าจอมือถือ คุณครูสามารถเช็คตารางสอน หรือบันทึกคะแนนผ่านมือถือได้ทุกที่ ทุกเวลาครับ
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-indigo-950 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-circle-question text-indigo-600"></i> ถาม: ปัจจุบันเปิดระบบมาเป็นภาคเรียนที่เท่าไร?
+                        </h3>
+                        <p class="text-slate-600 text-sm md:text-base pl-6">
+                            <strong>ตอบ:</strong> ระบบตั้งค่าเริ่มต้นให้เป็น <strong>"ภาคเรียนที่ 2 ปีการศึกษา 2569"</strong> เป็นสถานะปัจจุบันเรียบร้อยแล้วครับ หากต้องการดูภาคเรียนที่ 1 สามารถกดที่ปุ่ม `[ ภาค 1 ]` ด้านบนได้ทันทีครับ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer Credit -->
+                <div class="mt-8 pt-6 border-t border-slate-200 text-center text-sm text-slate-500">
+                    <p class="font-semibold text-slate-700">ระบบบริหารงานวิชาการสถานศึกษา (School Academic MIS) — เวอร์ชัน FM</p>
+                    <p class="mt-1">พัฒนาและดูแลระบบโดย: นายอรรถพล ฉาไธสง (funmai studio / วชช.หนองบัวลำภู)</p>
+                    <p class="text-xs text-slate-400 mt-1">ลิขสิทธิ์เพื่อการศึกษา • รองรับมาตรฐาน สพฐ. กระทรวงศึกษาธิการ</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript for Font Scaling & Interactive Actions -->
+    <script>
+        function setFontSize(size) {
+            const body = document.getElementById('manualBody');
+            const btnNormal = document.getElementById('btnFontNormal');
+            const btnLarge = document.getElementById('btnFontLarge');
+            const btnXLarge = document.getElementById('btnFontXLarge');
+
+            // Reset classes
+            body.classList.remove('font-size-normal', 'font-size-large', 'font-size-xlarge');
+            btnNormal.className = 'px-2.5 py-1 text-xs rounded font-medium hover:bg-indigo-800 transition text-white';
+            btnLarge.className = 'px-2.5 py-1 text-xs rounded font-medium hover:bg-indigo-800 transition text-white';
+            btnXLarge.className = 'px-2.5 py-1 text-xs rounded font-medium hover:bg-indigo-800 transition text-white';
+
+            const activeClass = 'px-2.5 py-1 text-xs rounded bg-amber-400 text-indigo-950 font-bold transition shadow';
+
+            if (size === 'normal') {
+                body.classList.add('font-size-normal');
+                btnNormal.className = activeClass;
+            } else if (size === 'large') {
+                body.classList.add('font-size-large');
+                btnLarge.className = activeClass;
+            } else if (size === 'xlarge') {
+                body.classList.add('font-size-xlarge');
+                btnXLarge.className = activeClass;
+            }
+        }
+    </script>
+</body>
+</html>

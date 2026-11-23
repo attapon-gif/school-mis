@@ -1,29 +1,27 @@
 const fs = require('fs');
-const content = fs.readFileSync('index.html', 'utf8');
-const lines = content.split('\n');
+const html = fs.readFileSync('public/index.html', 'utf8');
 
-// Check lines 3370 to 3480
-console.log('--- Lines 3380-3395 ---');
-for (let i = 3380; i <= 3395; i++) {
-  console.log(`${i}: ${lines[i-1]}`);
-}
-
-// Check tag balance inside tab-print-center
-let printCenterLines = [];
-let inPrint = false;
-lines.forEach((l, idx) => {
-  if (l.includes('id="tab-print-center"')) inPrint = true;
-  if (inPrint) {
-    printCenterLines.push({ line: idx + 1, text: l });
-    if (l.includes('</section>')) inPrint = false;
+const scriptRegex = /<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi;
+let match, count = 0;
+while ((match = scriptRegex.exec(html)) !== null) {
+  count++;
+  if (count === 2) {
+    const lines = match[1].split('\n');
+    let balance = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const openMatches = (line.match(/\{/g) || []).length;
+      const closeMatches = (line.match(/\}/g) || []).length;
+      balance += (openMatches - closeMatches);
+      
+      // Look around our modified parts!
+      // Part 1 was calStartPos (around line 3500-4500)
+      // Part 2 was remStartPos (around line 10000-11000)
+      if (line.includes('function ') && balance === 0) {
+        // perfect, closed previous function
+      } else if (line.trim().startsWith('function ') && balance !== 1) {
+        console.log(`Line ${i+1}: Balance is ${balance} at ${line.trim().slice(0, 50)}`);
+      }
+    }
   }
-});
-
-console.log(`Print center lines count: ${printCenterLines.length}`);
-let divCount = 0;
-printCenterLines.forEach(item => {
-  const opens = (item.text.match(/<div(\s|>)/g) || []).length;
-  const closes = (item.text.match(/<\/div>/g) || []).length;
-  divCount += opens - closes;
-});
-console.log(`Div balance in tab-print-center: ${divCount}`);
+}

@@ -101,8 +101,8 @@ function printStudentReport() {
   printable.innerHTML = `
     <div style="font-family: 'Sarabun', sans-serif; color: #1e293b; max-width: 800px; margin: 0 auto; line-height: 1.5;">
       <div style="text-align: center; margin-bottom: 20px;">
-        <img src="${school.logoUrl || '/assets/logo.jpg'}" style="max-height: 75px; margin: 0 auto 8px auto; display: block;" alt="ตราโรงเรียนฝันใหม่">
-        <h2 style="font-size: 22px; font-weight: bold; margin: 0;">${school.name || 'โรงเรียนฝันใหม่'}</h2>
+        <img src="${school.logoUrl || '/assets/logo.jpg'}" style="max-height: 75px; margin: 0 auto 8px auto; display: block;" alt="ตราโรงเรียนดงสวรรค์วิทยา">
+        <h2 style="font-size: 22px; font-weight: bold; margin: 0;">${school.name || 'โรงเรียนดงสวรรค์วิทยา'}</h2>
         <p style="font-size: 14px; color: #64748b; margin: 4px 0;">${school.subTitle || 'สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน (สพฐ.)'}</p>
         <h3 style="font-size: 18px; font-weight: bold; margin-top: 10px; text-decoration: underline;">แบบรายงานผลการเรียนรายบุคคล (ปพ.6)</h3>
         <p style="font-size: 14px; margin: 4px 0;">ประจำภาคเรียนที่ ${school.term} ปีการศึกษา ${school.academicYear}</p>

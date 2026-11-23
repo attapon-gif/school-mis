@@ -372,7 +372,7 @@ function printSubstituteSlip(subId) {
   printable.innerHTML = `
     <div style="font-family: 'Sarabun', sans-serif; color: #1e293b; max-width: 800px; margin: 0 auto; line-height: 1.6;">
       <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px;">
-        <img src="${school.logoUrl || '/assets/logo.jpg'}" style="max-height: 70px; margin: 0 auto 6px auto; display: block;" alt="ตราโรงเรียนฝันใหม่">
+        <img src="${school.logoUrl || '/assets/logo.jpg'}" style="max-height: 70px; margin: 0 auto 6px auto; display: block;" alt="ตราโรงเรียนดงสวรรค์วิทยา">
         <h2 style="font-size: 20px; font-weight: bold; margin: 0;">${school.name}</h2>
         <h3 style="font-size: 16px; font-weight: bold; margin-top: 4px;">บันทึกข้อความ / ใบมอบหมายปฏิบัติหน้าที่สอนแทน</h3>
         <p style="font-size: 13px; color: #64748b; margin: 4px 0;">ฝ่ายบริหารงานวิชาการ สถานศึกษา</p>

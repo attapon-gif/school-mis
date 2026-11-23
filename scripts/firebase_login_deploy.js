@@ -8,7 +8,9 @@ const path = require('path');
 const { exec, spawn } = require('child_process');
 
 // 1. Hook the 'open' package used by firebase-tools so it ALWAYS launches the default browser in Windows
-const openModulePath = require.resolve('C:/Users/ASUS/AppData/Roaming/npm/node_modules/firebase-tools/node_modules/open');
+const appData = process.env.APPDATA || 'C:/Users/funma/AppData/Roaming';
+const firebaseToolsDir = path.join(appData, 'npm/node_modules/firebase-tools');
+const openModulePath = require.resolve(path.join(firebaseToolsDir, 'node_modules/open'));
 const actualOpen = require(openModulePath);
 
 let openedUrl = null;
@@ -23,8 +25,8 @@ require.cache[openModulePath].exports = function (target, options) {
   return actualOpen(target, options);
 };
 
-const auth = require('C:/Users/ASUS/AppData/Roaming/npm/node_modules/firebase-tools/lib/auth');
-const { configstore } = require('C:/Users/ASUS/AppData/Roaming/npm/node_modules/firebase-tools/lib/configstore');
+const auth = require(path.join(firebaseToolsDir, 'lib/auth'));
+const { configstore } = require(path.join(firebaseToolsDir, 'lib/configstore'));
 
 async function main() {
   console.log('======================================================');
@@ -83,7 +85,7 @@ async function main() {
   console.log('[ขั้นตอนที่ 2/2] กำลัง Deploy เว็บไซต์ขึ้น Firebase Hosting...');
   console.log('======================================================\n');
 
-  const firebaseCmd = 'C:/Users/ASUS/AppData/Roaming/npm/firebase.cmd';
+  const firebaseCmd = path.join(appData, 'npm/firebase.cmd');
   const deploy = spawn(firebaseCmd, ['deploy', '--only', 'hosting', '--project', 'academic-mis'], {
     shell: true,
     stdio: 'inherit'

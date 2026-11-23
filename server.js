@@ -390,13 +390,22 @@ app.put('/api/timetables/subject-groups', (req, res) => {
   res.json({ success: true, subjectGroups: db.subjectGroups });
 });
 
-// Validation endpoint: Check conflict before saving
+// Validation endpoint: Check conflict before saving (Multi-semester aware)
 app.post('/api/timetables/validate', (req, res) => {
-  const { day, period, teacherId, room, classroom, excludeId } = req.body;
+  const { day, period, teacherId, room, classroom, excludeId, academicYear, semester } = req.body;
   const db = readDb();
 
+  const targetYear = academicYear || db.schoolInfo?.academicYear || '2569';
+  const targetSem = semester || db.schoolInfo?.term || '1';
+
   const conflicts = [];
-  const list = db.timetables.filter(t => t.id !== excludeId && t.day === day && t.period === parseInt(period));
+  const list = db.timetables.filter(t => 
+    t.id !== excludeId && 
+    t.day === day && 
+    t.period === parseInt(period) &&
+    (t.academicYear || '2569') === targetYear &&
+    (t.semester || t.term || '1') === targetSem
+  );
 
   for (const t of list) {
     if (t.teacherId === teacherId) {
@@ -416,14 +425,19 @@ app.post('/api/timetables/validate', (req, res) => {
   });
 });
 
-// Add timetable slot (Server-side Conflict Prevention)
+// Add timetable slot (Server-side Conflict Prevention & Multi-semester Partitioning)
 app.post('/api/timetables', (req, res) => {
-  const { day, period, teacherId, teacherName, subject, classroom, room } = req.body;
+  const { day, period, teacherId, teacherName, subject, classroom, room, academicYear, semester } = req.body;
   const db = readDb();
 
+  const targetYear = academicYear || db.schoolInfo?.academicYear || '2569';
+  const targetSem = semester || db.schoolInfo?.term || '1';
   const pNum = parseInt(period);
-  // Check conflict
+
+  // Check conflict within the same semester
   const existing = db.timetables.find(t => 
+    (t.academicYear || '2569') === targetYear &&
+    (t.semester || t.term || '1') === targetSem &&
     t.day === day && t.period === pNum &&
     (t.teacherId === teacherId || t.room === room || t.classroom === classroom)
   );
@@ -439,6 +453,9 @@ app.post('/api/timetables', (req, res) => {
   const newId = `TT${String(db.timetables.length + 1).padStart(3, '0')}`;
   const slot = {
     id: newId,
+    academicYear: targetYear,
+    semester: targetSem,
+    term: targetSem,
     day,
     period: pNum,
     teacherId,
@@ -518,6 +535,53 @@ app.post('/api/substitutes', (req, res) => {
   db.substitutes.unshift(subRecord);
   writeDb(db);
   res.json({ success: true, substitute: subRecord });
+});
+// -------------------------------------------------------------
+// Personnel Management API (ข้อมูลข้าราชการครูและบุคลากร)
+// -------------------------------------------------------------
+app.get('/api/personnel', (req, res) => {
+  const db = readDb();
+  if (!db) return res.status(500).json({ error: 'Cannot read database' });
+  res.json(db.personnel || []);
+});
+
+app.post('/api/personnel', (req, res) => {
+  const db = readDb();
+  if (!db) return res.status(500).json({ error: 'Cannot read database' });
+  if (Array.isArray(req.body)) {
+    db.personnel = req.body;
+    writeDb(db);
+    return res.json({ success: true, count: db.personnel.length });
+  }
+  if (!db.personnel) db.personnel = [];
+  const newStaff = {
+    id: req.body.id || `P${String(db.personnel.length + 1).padStart(2, '0')}`,
+    order: req.body.order || (db.personnel.length + 1),
+    ...req.body
+  };
+  db.personnel.push(newStaff);
+  writeDb(db);
+  res.json({ success: true, personnel: newStaff });
+});
+
+app.put('/api/personnel/:id', (req, res) => {
+  const db = readDb();
+  if (!db) return res.status(500).json({ error: 'Cannot read database' });
+  if (!db.personnel) db.personnel = [];
+  const idx = db.personnel.findIndex(p => String(p.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ error: 'Personnel not found' });
+  db.personnel[idx] = { ...db.personnel[idx], ...req.body };
+  writeDb(db);
+  res.json({ success: true, personnel: db.personnel[idx] });
+});
+
+app.delete('/api/personnel/:id', (req, res) => {
+  const db = readDb();
+  if (!db) return res.status(500).json({ error: 'Cannot read database' });
+  if (!db.personnel) db.personnel = [];
+  db.personnel = db.personnel.filter(p => String(p.id) !== String(req.params.id));
+  writeDb(db);
+  res.json({ success: true });
 });
 
 // -------------------------------------------------------------
@@ -602,3 +666,65 @@ app.listen(PORT, () => {
   console.log(`  Server running on http://localhost:${PORT}`);
   console.log(`====================================================`);
 });
+
+
+// =========================================================================
+// AUTOMATED LINE CALENDAR NOTIFICATIONS (เด้งเตือนอัตโนมัติในพื้นหลัง)
+// =========================================================================
+function checkAndAutoPushCalendarLine() {
+  try {
+    const dbPath = path.join(__dirname, 'data', 'db.json');
+    if (!fs.existsSync(dbPath)) return;
+    const db = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
+    const events = db.academicCalendar || [];
+    
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+    const todayThai = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+    
+    let updated = false;
+    events.forEach(ev => {
+      if (!ev.date) return;
+      const startDate = ev.date;
+      const endDate = ev.endDate || ev.date;
+      const isToday = (todayStr >= startDate && todayStr <= endDate);
+      const wantsLine = ev.notifyLine !== false;
+      const notSentToday = !ev.lastNotifiedDate || ev.lastNotifiedDate !== todayStr;
+      
+      if (isToday && wantsLine && notSentToday) {
+        const msg = `📢 [แจ้งเตือนกิจกรรมวิชาการอัตโนมัติ]\nโรงเรียนดงสวรรค์วิทยา\n📌 กิจกรรม: ${ev.title}\n📅 วันที่: ${ev.date} เวลา: ${ev.time || 'ตามกำหนดการ'}\n📍 สถานที่: ${ev.location || 'โรงเรียนดงสวรรค์วิทยา'}\n👤 ผู้รับผิดชอบ: ${ev.owner || '-'}\n🔔 แจ้งเตือนอัตโนมัติประจำวันที่ ${todayThai}`;
+        
+        // Push via LINE Messaging API token
+        const lineToken = '9byuGbRAT8DnHw/T9+z9uZ3c9k/YLMAhpu8tQRkVgZ2EhIMir6qXDJCB94fHjC7Vj/05jRIaWafSLVhyYyKnoiBBOtu+BG2VSLRdidZ+bX09yY07xihqLpAU6MvBSivn8GTPxfxeFRSkwxHECt19MQdB04t89/1O/w1cDnyilFU=';
+        try {
+          fetch('https://api.line.me/v2/bot/message/broadcast', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + lineToken
+            },
+            body: JSON.stringify({
+              messages: [{ type: 'text', text: msg }]
+            })
+          }).then(r => r.json()).then(res => {
+            console.log('[Auto-Push Server] LINE broadcast sent for:', ev.title, res);
+          }).catch(err => console.warn('[Auto-Push Server] Line fetch err:', err.message));
+        } catch(e) {}
+        
+        ev.lastNotifiedDate = todayStr;
+        ev.notified = true;
+        updated = true;
+      }
+    });
+    
+    if (updated) {
+      fs.writeFileSync(dbPath, JSON.stringify(db, null, 2), 'utf8');
+    }
+  } catch(err) {
+    console.warn('[Auto-Push Server] check error:', err.message);
+  }
+}
+
+// Run check on startup and every 30 minutes
+setTimeout(checkAndAutoPushCalendarLine, 5000);
+const dailyCalendarAutoPushInterval = setInterval(checkAndAutoPushCalendarLine, 30 * 60 * 1000);

@@ -205,7 +205,7 @@ function getSectionsHtml() {
         <div class="p-4 bg-slate-900 text-white flex justify-between items-center text-xs">
           <div class="font-bold flex items-center gap-2">
             <i data-lucide="calendar" class="w-4 h-4 text-cyan-400"></i>
-            <span>ตารางการสอบวัดผลกลางภาคเรียนที่ 1/2569 (โรงเรียนฝันใหม่)</span>
+            <span>ตารางการสอบวัดผลกลางภาคเรียนที่ 1/2569 (โรงเรียนดงสวรรค์วิทยา)</span>
           </div>
           <span class="px-2.5 py-1 rounded bg-cyan-900/60 text-cyan-200 border border-cyan-500/30">
             ระบบตรวจสอบความขัดแย้ง: เปิดใช้งาน (Smart Conflict-Free)
@@ -331,7 +331,7 @@ function getSectionsHtml() {
           </div>
           <div>
             <div class="font-bold">สถานะการเชื่อมต่อ LINE Notify: <span class="text-emerald-700 font-extrabold">🟢 พร้อมใช้งาน</span></div>
-            <div class="text-[11px] text-emerald-700" id="lineTargetChannel">กลุ่มเป้าหมาย: กลุ่มวิชาการโรงเรียนฝันใหม่ (สพฐ.)</div>
+            <div class="text-[11px] text-emerald-700" id="lineTargetChannel">กลุ่มเป้าหมาย: กลุ่มวิชาการโรงเรียนดงสวรรค์วิทยา (สพฐ.)</div>
           </div>
         </div>
         <button type="button" onclick="testSendLineNotifyQuick()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1">
