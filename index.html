@@ -2620,7 +2620,7 @@
                 <th class="py-3 px-3 text-center">อันดับ</th>
                 <th class="py-3 px-4">วุฒิการศึกษา / วิชาเอก</th>
                 <th class="py-3 px-3 text-center">สถานะ</th>
-                <th class="py-3 px-3.5 text-center w-28">จัดการ</th>
+                <th class="py-3 px-3.5 text-center w-28 sticky right-0 bg-slate-100 z-10 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.06)]">จัดการ</th>
               </tr>
             </thead>
             <tbody id="personnelTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -4878,6 +4878,9 @@
             <button type="button" onclick="openModalImportDmcExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="file-spreadsheet" class="w-4 h-4 text-white"></i> นำเข้าไฟล์ DMC Excel
             </button>
+            <button type="button" onclick="restoreDongsawanReal296Students()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm py-2.5 px-3.5 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="ล้างข้อมูลนักเรียนที่นำเข้าซ้ำ/ผิดพลาด และคืนค่ารายชื่อนักเรียนตัวจริง 296 คน (ป.1 - ม.3)">
+              <i data-lucide="rotate-ccw" class="w-4 h-4 text-white"></i> คืนค่านักเรียนเดิม (296 คน)
+            </button>
             <button type="button" onclick="printDmcStudentDatabaseReport()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm py-2.5 px-3.5 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="printer" class="w-4 h-4 text-white"></i> พิมพ์ทะเบียนนักเรียน (A4)
             </button>
@@ -5011,7 +5014,7 @@
                 <th class="py-3 px-3.5 text-center">ชั้น/ห้อง</th>
                 <th class="py-3 px-3 text-center">เพศ</th>
                 <th class="py-3 px-3 text-center">สถานะ</th>
-                <th class="py-3 px-3.5 text-center w-28">จัดการ</th>
+                <th class="py-3 px-3.5 text-center w-28 sticky right-0 bg-slate-100 z-10 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.06)]">จัดการ</th>
               </tr>
             </thead>
             <tbody id="dmcStudentsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -12378,10 +12381,115 @@
     }
 
     
+    
+    // Helper to identify dummy/corrupted students
+    function isDummyDmcStudent(s) {
+      if (!s) return true;
+      if (s.firstName === 'นักเรียนใหม่' || s.lastName === 'นักเรียนใหม่') return true;
+      if (s.name && (s.name.includes('นักเรียนใหม่') || s.name.trim() === 'ด.ช.นักเรียนใหม่' || s.name.trim() === 'ด.ญ.นักเรียนใหม่')) return true;
+      const sid = String(s.studentId || s.id || '');
+      const did = String(s.dmcId || '');
+      if ((sid.startsWith('S') && sid.length >= 5) || (did.startsWith('S') && did.length >= 5)) return true;
+      if (s.citizenId === '1409900000000') return true;
+      return false;
+    }
+
+    // ฟังก์ชันคืนค่ารายชื่อนักเรียนตัวจริง 296 คน (ป.1 - ม.3) โรงเรียนดงสวรรค์วิทยา
+    function restoreDongsawanReal296Students(skipConfirm = false) {
+      if (typeof initExtendedState === 'function') initExtendedState();
+      if (!skipConfirm) {
+        const ok = confirm('🔄 ยืนยันการคืนค่ารายชื่อนักเรียนเดิม 296 คน (ป.1 - ม.3 โรงเรียนดงสวรรค์วิทยา) หรือไม่?\n\n' +
+          '• ข้อมูลนักเรียนที่นำเข้าซ้ำ/ผิดพลาดทั้งหมดจะถูกล้างออก\n' +
+          '• คืนค่ารายชื่อนักเรียนตัวจริง 296 คน ครบทั้ง 11 ห้องเรียน\n' +
+          '• ซิงค์ข้อมูลอัตโนมัติไปยังทุกระบบ (คะแนนความประพฤติ, ปพ.5, ปพ.6, และระบบคลาวด์)');
+        if (!ok) return;
+      }
+
+      // 1. Reconstruct clean 296 students from DONGSAWAN_296_FULL_STUDENTS or tuples
+      let cleanList = [];
+      if (typeof DONGSAWAN_296_FULL_STUDENTS !== 'undefined' && Array.isArray(DONGSAWAN_296_FULL_STUDENTS) && DONGSAWAN_296_FULL_STUDENTS.length === 296) {
+        cleanList = JSON.parse(JSON.stringify(DONGSAWAN_296_FULL_STUDENTS));
+      } else if (typeof DONGSAWAN_346_STUDENTS_TUPLES !== 'undefined') {
+        const primaryAndSecondaryTuples = DONGSAWAN_346_STUDENTS_TUPLES.filter(t => !t[6].startsWith('อ.'));
+        cleanList = primaryAndSecondaryTuples.map((t, i) => {
+          const [stuId, citId, title, fname, lname, gender, room, num] = t;
+          const shortTitle = title === 'เด็กชาย' ? 'ด.ช.' : (title === 'เด็กหญิง' ? 'ด.ญ.' : title);
+          return {
+            dmcId: stuId,
+            studentId: stuId,
+            id: stuId,
+            citizenId: citId,
+            title: shortTitle,
+            fullTitle: title,
+            firstName: fname,
+            lastName: lname,
+            name: `${shortTitle}${fname} ${lname}`,
+            gender: gender,
+            classroom: room,
+            number: num,
+            status: 'กำลังศึกษา'
+          };
+        });
+      }
+
+      state.ext.dmcStudents = cleanList;
+
+      // 2. Synchronize state.students & DEFAULT_MOCK_DATA.students
+      state.students = cleanList.map(s => ({
+        id: s.studentId || s.id,
+        studentId: s.studentId || s.id,
+        citizenId: s.citizenId || '',
+        name: s.name,
+        fullTitleName: s.name,
+        classroom: s.classroom,
+        number: s.number,
+        gender: s.gender,
+        status: s.status || 'กำลังศึกษา'
+      }));
+      if (typeof DEFAULT_MOCK_DATA !== 'undefined') {
+        DEFAULT_MOCK_DATA.students = state.students;
+      }
+
+      // 3. Purge dummy records in behaviorRecords if any
+      if (Array.isArray(state.ext.behaviorRecords)) {
+        state.ext.behaviorRecords = state.ext.behaviorRecords.filter(r => !String(r.studentId || '').startsWith('S'));
+      }
+
+      // 4. Save to localStorage
+      saveExtendedState();
+      try {
+        localStorage.setItem('fm_mis_extended_data', JSON.stringify(state.ext));
+        if (typeof DEFAULT_MOCK_DATA !== 'undefined') {
+          localStorage.setItem('fm_core_data', JSON.stringify(DEFAULT_MOCK_DATA));
+        }
+      } catch (e) {}
+
+      // 5. Trigger cloud sync to overwrite any dummy students stored in Firestore
+      if (typeof triggerCloudSync === 'function') {
+        triggerCloudSync('ext');
+        triggerCloudSync('core');
+      }
+
+      // 6. Refresh UI views
+      if (typeof renderDmcStudentsTable === 'function') renderDmcStudentsTable();
+      if (typeof renderDmcCards === 'function') renderDmcCards();
+      if (typeof renderBehaviorTable === 'function') renderBehaviorTable();
+      if (typeof applyGradeFilters === 'function') applyGradeFilters();
+
+      if (!skipConfirm) {
+        showToast(`✅ คืนค่ารายชื่อนักเรียนตัวจริงสำเร็จ (${cleanList.length} คน)`, 'success');
+      }
+    }
+
     // Master Student Directory Helpers (Single Source of Truth)
     function getAllStudentsMaster() {
       initExtendedState();
       if (state.ext && Array.isArray(state.ext.dmcStudents) && state.ext.dmcStudents.length > 0) {
+        const clean = state.ext.dmcStudents.filter(s => !isDummyDmcStudent(s));
+        if (clean.length !== state.ext.dmcStudents.length) {
+          state.ext.dmcStudents = clean;
+          saveExtendedState();
+        }
         return state.ext.dmcStudents;
       }
       if (typeof DONGSAWAN_296_FULL_STUDENTS !== 'undefined' && Array.isArray(DONGSAWAN_296_FULL_STUDENTS)) {
@@ -12426,6 +12534,33 @@
       } catch (e) {}
 
       if (!state.ext) return;
+      // Self-healing: purge any dummy/corrupted imported students from dmcStudents
+      if (Array.isArray(state.ext.dmcStudents)) {
+        const prevCount = state.ext.dmcStudents.length;
+        state.ext.dmcStudents = state.ext.dmcStudents.filter(s => !isDummyDmcStudent(s));
+        if (state.ext.dmcStudents.length < 296 && typeof DONGSAWAN_296_FULL_STUDENTS !== 'undefined' && Array.isArray(DONGSAWAN_296_FULL_STUDENTS)) {
+          const existingIds = new Set(state.ext.dmcStudents.map(s => String(s.studentId || s.dmcId || s.id)));
+          DONGSAWAN_296_FULL_STUDENTS.forEach(orig => {
+            if (!existingIds.has(String(orig.studentId || orig.dmcId || orig.id))) {
+              state.ext.dmcStudents.push(JSON.parse(JSON.stringify(orig)));
+            }
+          });
+        }
+        if (state.ext.dmcStudents.length !== prevCount) {
+          saveExtendedState();
+          if (typeof triggerCloudSync === 'function') triggerCloudSync('ext');
+        }
+      }
+      if (Array.isArray(state.students)) {
+        const prevCoreCount = state.students.length;
+        state.students = state.students.filter(s => !isDummyDmcStudent(s));
+        if (state.students.length !== prevCoreCount) {
+          if (typeof DEFAULT_MOCK_DATA !== 'undefined') DEFAULT_MOCK_DATA.students = state.students;
+          saveExtendedState();
+          if (typeof triggerCloudSync === 'function') triggerCloudSync('core');
+        }
+      }
+
       // 1. Populate real primary & secondary students (296 students, excluding kindergarten อ.2-อ.3 per school request)
       if (!state.ext.dmcStudents || !Array.isArray(state.ext.dmcStudents) || state.ext.dmcStudents.length === 0) {
         if (typeof DONGSAWAN_296_FULL_STUDENTS !== 'undefined' && Array.isArray(DONGSAWAN_296_FULL_STUDENTS)) {
@@ -17199,7 +17334,7 @@
               </td>
               <td class="py-3 px-3 text-center text-xs font-medium text-slate-600">${gender}</td>
               <td class="py-3 px-3 text-center">${statusBadge}</td>
-              <td class="py-3 px-3.5 text-center">
+              <td class="py-3 px-3.5 text-center sticky right-0 bg-white shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.06)] z-10">
                 <div class="flex items-center justify-center gap-1.5">
                   <button type="button" onclick="openModalEditDmcStudent('${stuId}')" class="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition cursor-pointer" title="แก้ไขข้อมูล / ปรับสถานะ">
                     <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
@@ -17459,20 +17594,32 @@
     }
 
     function deleteSingleDmcStudent(studentId) {
-      initExtendedState();
+      if (typeof initExtendedState === 'function') initExtendedState();
       const s = (state.ext.dmcStudents || []).find(x => String(x.studentId || x.dmcId || x.id) === String(studentId));
       if (!s) return;
 
-      if (!confirm(`⚠️ ยืนยันการลบนักเรียน "${s.name}" (รหัส ${s.studentId || s.dmcId}) ออกจากฐานข้อมูลสถานศึกษาหรือไม่?\n(เมื่อลบแล้วจะไม่ปรากฏในระบบ)`)) return;
+      const stuName = s.name || `${s.title || ''}${s.firstName || ''} ${s.lastName || ''}`.trim() || 'นักเรียน';
+      const stuCode = s.studentId || s.dmcId || s.id || '';
 
-      state.ext.dmcStudents = state.ext.dmcStudents.filter(x => String(x.studentId || x.dmcId || x.id) !== String(studentId));
+      if (!confirm(`⚠️ ยืนยันการลบนักเรียน "${stuName}" (รหัส ${stuCode}) ออกจากฐานข้อมูลสถานศึกษาหรือไม่?\n(เมื่อลบแล้วจะไม่ปรากฏในระบบ)`)) return;
+
+      state.ext.dmcStudents = (state.ext.dmcStudents || []).filter(x => String(x.studentId || x.dmcId || x.id) !== String(studentId));
       if (Array.isArray(state.students)) {
-        state.students = state.students.filter(x => String(x.id) !== String(studentId));
+        state.students = state.students.filter(x => String(x.id || x.studentId) !== String(studentId));
+      }
+      if (typeof DEFAULT_MOCK_DATA !== 'undefined' && Array.isArray(DEFAULT_MOCK_DATA.students)) {
+        DEFAULT_MOCK_DATA.students = DEFAULT_MOCK_DATA.students.filter(x => String(x.id || x.studentId) !== String(studentId));
       }
       saveExtendedState();
-      if (typeof triggerCloudSync === 'function') triggerCloudSync('ext');
+      if (typeof triggerCloudSync === 'function') {
+        triggerCloudSync('ext');
+        triggerCloudSync('core');
+      }
       renderDmcStudentsTable();
-      showToast(`🗑️ ลบข้อมูลนักเรียน ${s.name} เรียบร้อยแล้ว`, 'info');
+      if (typeof renderDmcCards === 'function') renderDmcCards();
+      if (typeof renderBehaviorTable === 'function') renderBehaviorTable();
+      if (typeof applyGradeFilters === 'function') applyGradeFilters();
+      showToast(`🗑️ ลบข้อมูลนักเรียน ${stuName} เรียบร้อยแล้ว`, 'info');
     }
 
     function processDmcExcelImport() {
@@ -17492,36 +17639,142 @@
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
           const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const json = XLSX.utils.sheet_to_json(firstSheet);
+          const json = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
 
-          if (json && json.length > 0) {
-            initExtendedState();
-            json.forEach((row, i) => {
-              const newStu = {
-                dmcId: String(row['รหัสประจำตัว'] || row['รหัส DMC'] || (1040520000 + i)),
-                studentId: 'S' + String(Date.now()).slice(-4) + i,
-                citizenId: String(row['เลขประจำตัวประชาชน'] || '1409900000000'),
-                title: row['คำนำหน้า'] || 'ด.ช.',
-                firstName: row['ชื่อ'] || 'นักเรียนใหม่',
-                lastName: row['นามสกุล'] || '',
-                gender: row['เพศ'] || 'ชาย',
-                classroom: row['ชั้น'] || row['ชั้นเรียน'] || 'ม.1/1',
-                number: parseInt(row['เลขที่']) || (i + 1),
-                birthDate: row['วันเกิด'] || '2556-01-01',
-                parentName: row['ชื่อผู้ปกครอง'] || '',
-                phone: row['เบอร์โทร'] || '',
-                lockerNo: 'L-' + (101 + i),
-                status: 'กำลังศึกษา'
-              };
-              state.ext.dmcStudents.push(newStu);
-            });
-            saveExtendedState();
-            closeModal('modalImportDmcExcel');
-            renderDmcStudentsTable();
-            showToast(`นำเข้าข้อมูลนักเรียนจาก DMC สำเร็จ ${json.length} รายการ`);
-          } else {
+          if (!json || json.length === 0) {
             alert('ไม่พบแถวข้อมูลในไฟล์ Excel ที่เลือก');
+            return;
           }
+
+          initExtendedState();
+          let importedCount = 0;
+          let updatedCount = 0;
+          let skippedCount = 0;
+
+          // Helper to match column by flexible aliases
+          const getVal = (row, ...keys) => {
+            for (const k of keys) {
+              const normKey = k.toLowerCase().replace(/[\s\-_]/g, '');
+              for (const [rk, val] of Object.entries(row)) {
+                const normRk = rk.toLowerCase().replace(/[\s\-_]/g, '');
+                if (normRk === normKey || normRk.includes(normKey)) {
+                  if (val !== undefined && val !== null && String(val).trim() !== '') {
+                    return String(val).trim();
+                  }
+                }
+              }
+            }
+            return '';
+          };
+
+          json.forEach((row, i) => {
+            const rawName = getVal(row, 'ชื่อ-นามสกุล', 'ชื่อ-สกุล', 'ชื่อสกุล', 'ชื่อและนามสกุล', 'ชื่อตัว-ชื่อสกุล', 'fullname', 'name');
+            let title = getVal(row, 'คำนำหน้า', 'คำนำหน้านาม', 'title', 'prefix') || '';
+            let firstName = getVal(row, 'ชื่อ', 'ชื่อตัว', 'firstname') || '';
+            let lastName = getVal(row, 'นามสกุล', 'lastname', 'surname') || '';
+
+            // If composite name is given, parse title, first, and last name
+            if (!firstName && rawName) {
+              let trimmed = rawName.trim();
+              const titles = ['เด็กชาย', 'เด็กหญิง', 'ด.ช.', 'ด.ญ.', 'นาย', 'นางสาว', 'น.ส.'];
+              for (const t of titles) {
+                if (trimmed.startsWith(t)) {
+                  if (!title) title = t;
+                  trimmed = trimmed.slice(t.length).trim();
+                  break;
+                }
+              }
+              const parts = trimmed.split(/\s+/);
+              firstName = parts[0] || '';
+              lastName = parts.slice(1).join(' ') || '';
+            }
+
+            // Standardize short title
+            if (title === 'เด็กชาย') title = 'ด.ช.';
+            if (title === 'เด็กหญิง') title = 'ด.ญ.';
+            if (title === 'นางสาว') title = 'น.ส.';
+
+            const stuId = getVal(row, 'รหัสประจำตัว', 'รหัสประจำตัวนักเรียน', 'เลขประจำตัว', 'เลขประจำตัวนักเรียน', 'รหัสนักเรียน', 'รหัส dmc', 'studentid', 'id');
+            const citizenId = getVal(row, 'เลขประจำตัวประชาชน', 'เลขประชาชน', 'เลขบัตรประชาชน', 'เลขปปช', 'citizenid');
+            const classroom = getVal(row, 'ชั้น', 'ชั้นเรียน', 'ระดับชั้น', 'ห้อง', 'ชั้น/ห้อง', 'classroom', 'class') || 'ป.1/1';
+            const numVal = parseInt(getVal(row, 'เลขที่', 'ลำดับ', 'number', 'no')) || 0;
+            const birthDate = getVal(row, 'วันเกิด', 'วันเดือนปีเกิด', 'birthdate', 'dob') || '';
+            const gender = getVal(row, 'เพศ', 'gender') || (title === 'ด.ญ.' || title === 'น.ส.' ? 'หญิง' : 'ชาย');
+            const parentName = getVal(row, 'ชื่อผู้ปกครอง', 'ผู้ปกครอง', 'parentname') || '';
+            const phone = getVal(row, 'เบอร์โทร', 'เบอร์โทรศัพท์', 'phone', 'tel') || '';
+
+            // STRICT VALIDATION: If neither a valid name nor a valid 4+ digit student ID is provided, skip this row!
+            // Never fabricate dummy "นักเรียนใหม่" or "1409900000000" rows!
+            if ((!firstName && !rawName) || firstName === 'นักเรียนใหม่' || rawName.includes('นักเรียนใหม่')) {
+              skippedCount++;
+              return;
+            }
+
+            const fullName = `${title}${firstName} ${lastName}`.trim();
+            const finalStuId = stuId || (citizenId ? citizenId.slice(-4) : ('DMC' + (importedCount + 1)));
+
+            // Check if student already exists by stuId or citizenId
+            const existingIdx = (state.ext.dmcStudents || []).findIndex(x => 
+              (finalStuId && String(x.studentId || x.dmcId || x.id) === String(finalStuId)) ||
+              (citizenId && citizenId.length === 13 && String(x.citizenId) === String(citizenId))
+            );
+
+            const stuObj = {
+              dmcId: finalStuId,
+              studentId: finalStuId,
+              id: finalStuId,
+              citizenId: citizenId || '',
+              title: title || (gender === 'หญิง' ? 'ด.ญ.' : 'ด.ช.'),
+              firstName: firstName,
+              lastName: lastName,
+              name: fullName,
+              gender: gender,
+              classroom: classroom,
+              number: numVal || (importedCount + 1),
+              birthDate: birthDate,
+              parentName: parentName,
+              phone: phone,
+              lockerNo: 'L-' + (101 + importedCount),
+              status: 'กำลังศึกษา'
+            };
+
+            if (existingIdx >= 0) {
+              state.ext.dmcStudents[existingIdx] = { ...state.ext.dmcStudents[existingIdx], ...stuObj };
+              updatedCount++;
+            } else {
+              state.ext.dmcStudents.push(stuObj);
+              importedCount++;
+            }
+          });
+
+          // Synchronize core state.students
+          state.students = (state.ext.dmcStudents || []).map(s => ({
+            id: s.studentId || s.id,
+            studentId: s.studentId || s.id,
+            citizenId: s.citizenId || '',
+            name: s.name || (`${s.title || ''}${s.firstName || ''} ${s.lastName || ''}`).trim(),
+            fullTitleName: s.name || '',
+            classroom: s.classroom,
+            number: s.number,
+            gender: s.gender,
+            status: s.status || 'กำลังศึกษา'
+          }));
+          if (typeof DEFAULT_MOCK_DATA !== 'undefined') {
+            DEFAULT_MOCK_DATA.students = state.students;
+          }
+
+          saveExtendedState();
+          if (typeof triggerCloudSync === 'function') {
+            triggerCloudSync('ext');
+            triggerCloudSync('core');
+          }
+
+          closeModal('modalImportDmcExcel');
+          renderDmcStudentsTable();
+          if (typeof renderDmcCards === 'function') renderDmcCards();
+          if (typeof renderBehaviorTable === 'function') renderBehaviorTable();
+
+          showToast(`✅ นำเข้าข้อมูลนักเรียนเรียบร้อย: เพิ่มใหม่ ${importedCount} คน, อัปเดต ${updatedCount} คน${skippedCount > 0 ? ` (ข้ามแถวว่าง/ไม่สมบูรณ์ ${skippedCount} แถว)` : ''}`);
         } catch (err) {
           alert('เกิดข้อผิดพลาดในการอ่านไฟล์: ' + err.message);
         }
@@ -27390,7 +27643,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
               state.ext = {
                 ...(state.ext || {}),
                 ...parsed,
-                dmcStudents: (parsed.dmcStudents && parsed.dmcStudents.length > 0) ? parsed.dmcStudents : (state.ext?.dmcStudents || []),
+                dmcStudents: (parsed.dmcStudents && parsed.dmcStudents.length > 0) ? parsed.dmcStudents.filter(s => !isDummyDmcStudent(s)) : (state.ext?.dmcStudents || []),
                 homeVisits: state.ext?.homeVisits || [] // home visits managed via dedicated collection
               };
               if (typeof DEFAULT_EXT_STATE !== 'undefined') {
@@ -27737,6 +27990,9 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
             if (typeof initExtendedState === 'function') initExtendedState();
             // Clone and sanitize homeVisits in ext_data so payload stays lightweight (< 200KB)
             const sanitizedExt = { ...(state.ext || {}) };
+            if (Array.isArray(sanitizedExt.dmcStudents)) {
+              sanitizedExt.dmcStudents = sanitizedExt.dmcStudents.filter(s => !isDummyDmcStudent(s));
+            }
             if (Array.isArray(sanitizedExt.homeVisits)) {
               sanitizedExt.homeVisits = sanitizedExt.homeVisits.map(h => ({
                 id: h.id, studentId: h.studentId, name: h.name, class: h.class, visitDate: h.visitDate
@@ -27913,7 +28169,7 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
             state.ext = {
               ...(state.ext || {}),
               ...parsed,
-              dmcStudents: (parsed.dmcStudents && parsed.dmcStudents.length > 0) ? parsed.dmcStudents : (state.ext?.dmcStudents || []),
+              dmcStudents: (parsed.dmcStudents && parsed.dmcStudents.length > 0) ? parsed.dmcStudents.filter(s => !isDummyDmcStudent(s)) : (state.ext?.dmcStudents || []),
               homeVisits: parsed.homeVisits || (state.ext?.homeVisits || [])
             };
             if (typeof DEFAULT_EXT_STATE !== 'undefined') {
