@@ -33136,6 +33136,85 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
       }
     }
 
+    
+    // Robust Multi-layer Plan Ownership Checker
+    function checkIsPlanOwner(plan, user, explicitRole) {
+      if (!plan) return false;
+      const role = explicitRole || user?.role || state.currentRole || 'teacher';
+      // 1. Management, Directors, Academic, Supervisors, and Admins have full access
+      if (['admin', 'superadmin', 'director', 'academic', 'supervisor'].includes(role)) {
+        return true;
+      }
+      if (!user) return false;
+
+      const pTeacherId = String(plan.teacherId || '').trim().toLowerCase();
+      const uTeacherId = String(user.teacherId || '').trim().toLowerCase();
+      const uId = String(user.id || '').trim().toLowerCase();
+      const uUsername = String(user.username || '').trim().toLowerCase();
+
+      // 2. Direct ID / TeacherID / Username Match (Primary Check)
+      if (pTeacherId) {
+        if (uTeacherId && (pTeacherId === uTeacherId)) return true;
+        if (uId && (pTeacherId === uId)) return true;
+        if (uUsername && (pTeacherId === uUsername)) return true;
+      }
+
+      // Also match against state.teachers
+      if (pTeacherId && state.teachers && Array.isArray(state.teachers)) {
+        const tObj = state.teachers.find(t => t && String(t.id).toLowerCase() === pTeacherId);
+        if (tObj) {
+          const tName = String(tObj.name || '').trim();
+          if (tName && user.name && (tName.includes(user.name) || user.name.includes(tName))) {
+            return true;
+          }
+        }
+      }
+
+      // 3. Name Normalization Helper (strip prefixes & whitespace)
+      const cleanName = (str) => {
+        if (!str) return '';
+        return String(str)
+          .replace(/^(นาย|นางสาว|นาง|ครู|อาจารย์|อ.|ดร.|ว่าที่ร้อยตรี|ด.ช.|ด.ญ.)s*/g, '')
+          .replace(/[\s\u200B\u00A0\uFEFF]/g, '')
+          .trim();
+      };
+
+      const pClean = cleanName(plan.teacherName);
+      const uClean = cleanName(user.name);
+
+      if (pClean && uClean) {
+        if (pClean === uClean) return true;
+        if (pClean.includes(uClean) || uClean.includes(pClean)) return true;
+      }
+
+      // 4. Smart Surname Matching (e.g. "บุญประเสริฐ")
+      const extractSurname = (str) => {
+        if (!str) return '';
+        const parts = String(str).trim().split(/\s+/);
+        return parts.length > 1 ? parts[parts.length - 1] : '';
+      };
+      const pSurname = extractSurname(plan.teacherName);
+      const uSurname = extractSurname(user.name);
+      if (pSurname && uSurname && pSurname.length >= 4 && pSurname === uSurname) {
+        return true;
+      }
+
+      // 5. Known School Staff Aliases (e.g., T16: นายประณพ บุญประเสริฐ / นายประภาพ บุญประเสริฐ)
+      const isPranopOrPraphap = (name) => /ประ[ณภ]พ?า?พ?\s*บุญประเสริฐ/i.test(name || '');
+      if (isPranopOrPraphap(plan.teacherName) && (isPranopOrPraphap(user.name) || uTeacherId === 't16' || uUsername === 'pranop')) {
+        return true;
+      }
+
+      // 6. Direct fallback substring inclusion
+      const pRaw = String(plan.teacherName || '').trim();
+      const uRaw = String(user.name || '').trim();
+      if (pRaw && uRaw && (pRaw.includes(uRaw) || uRaw.includes(pRaw))) {
+        return true;
+      }
+
+      return false;
+    }
+
     function renderLessonPlans(customPlans = null) {
       if (customPlans && Array.isArray(customPlans)) {
         lessonPlansData = customPlans;
@@ -33366,10 +33445,8 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
         const planTerm = p.term || p.semester || '1';
         const planYear = p.academicYear || '2569';
         
-        // Ownership Check: Check if current logged-in user is the teacher of this plan
-        const curUserName = (state.currentUser?.name || '').trim();
-        const isTeacherRole = (role === 'teacher');
-        const isPlanOwner = !isTeacherRole || (curUserName && p.teacherName && (p.teacherName.includes(curUserName) || curUserName.includes(p.teacherName)));
+        // Ownership Check: Multi-layer check if current logged-in user is the teacher or admin/manager of this plan
+        const isPlanOwner = checkIsPlanOwner(p, state.currentUser, role);
 
         return `
           <div class="card-3d rounded-2xl p-5 space-y-4 flex flex-col justify-between bg-white border border-slate-200 shadow-sm hover:border-blue-300 transition group">
@@ -33712,13 +33789,9 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
     function openModalEditPlan(id) {
       const plan = (lessonPlansData || []).find(p => p.id === id);
       const curRole = state.currentRole || state.currentUser?.role || 'teacher';
-      const curUserName = (state.currentUser?.name || '').trim();
-      const isTeacherRole = (curRole === 'teacher');
-      // Allow admin, director, academic, supervisor, or plan author to edit
-      const isAdminOrDirector = ['admin', 'director', 'academic', 'supervisor'].includes(curRole);
-      const isPlanOwner = isAdminOrDirector || !curUserName || !plan || !plan.teacherName || plan.teacherName.includes(curUserName) || curUserName.includes(plan.teacherName);
+      const isPlanOwner = checkIsPlanOwner(plan, state.currentUser, curRole);
 
-      if (isTeacherRole && !isPlanOwner) {
+      if (!isPlanOwner) {
         alert('⛔ ขออภัย คุณครูสามารถแก้ไขได้เฉพาะแผนการสอนของตนเองเท่านั้น');
         return;
       }
@@ -33961,6 +34034,12 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
     async function deleteLessonPlan(id) {
       if (!id) return;
       const p = lessonPlansData.find(item => String(item.id) === String(id));
+      const curRole = state.currentRole || state.currentUser?.role || 'teacher';
+      const isPlanOwner = checkIsPlanOwner(p, state.currentUser, curRole);
+      if (!isPlanOwner) {
+        alert('⛔ ขออภัย คุณครูสามารถลบได้เฉพาะแผนการสอนของตนเองเท่านั้น');
+        return;
+      }
       const planTitle = p ? `"${p.unitTitle}" (${p.subject})` : `รหัส ${id}`;
       const teacherInfo = p?.teacherName ? `\nครูผู้สอน: ${p.teacherName}` : '';
       const confirmMsg = `⚠️ ยืนยันการลบแผนการจัดการเรียนรู้:\n${planTitle}${teacherInfo}\n\nรหัส: ${id} ใช่หรือไม่?\n(เมื่อยืนยัน ระบบจะลบแผนนี้ออกจากระบบและคลาวด์ถาวร)`;
@@ -34322,19 +34401,17 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
 
       // Check ownership
       const curRole = state.currentRole || state.currentUser?.role || 'teacher';
-      const curUserName = (state.currentUser?.name || '').trim();
-      const isTeacherRole = (curRole === 'teacher');
-      const isPlanOwner = !isTeacherRole || (curUserName && p.teacherName && (p.teacherName.includes(curUserName) || curUserName.includes(p.teacherName)));
+      const isPlanOwner = checkIsPlanOwner(p, state.currentUser, curRole);
 
       const saveBtn = document.querySelector('button[onclick="savePostLesson()"]');
       const resInput = document.getElementById('postLessonResult');
       const probInput = document.getElementById('postLessonProblem');
       const solInput = document.getElementById('postLessonSolution');
 
-      if (saveBtn) saveBtn.style.display = (isPlanOwner || curRole === 'admin') ? '' : 'none';
-      if (resInput) resInput.disabled = (!isPlanOwner && curRole !== 'admin');
-      if (probInput) probInput.disabled = (!isPlanOwner && curRole !== 'admin');
-      if (solInput) solInput.disabled = (!isPlanOwner && curRole !== 'admin');
+      if (saveBtn) saveBtn.style.display = isPlanOwner ? '' : 'none';
+      if (resInput) resInput.disabled = !isPlanOwner;
+      if (probInput) probInput.disabled = !isPlanOwner;
+      if (solInput) solInput.disabled = !isPlanOwner;
 
       openModal('modalPostLesson');
     }
