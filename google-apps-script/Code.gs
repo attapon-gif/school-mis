@@ -168,6 +168,8 @@ function apiRouter(action, payload) {
         return saveClassroom(payload);
       case 'saveRoom':
         return saveRoom(payload);
+      case 'syncCalendarEvents':
+        return syncCalendarEvents(payload);
       case 'setupDailyLineTrigger':
         return setupDailyLineNotificationTrigger();
       case 'sendLineNotify':
@@ -1633,8 +1635,63 @@ function listPlanDriveFiles() {
 
 
 /**
- * ⭐ DAILY AUTOMATED TRIGGER (ระบบเด้งแจ้งเตือนอัตโนมัติประจำวัน)
- * ตรวจจับกิจกรรมวิชาการประจำวันแล้วส่งแจ้งเตือนเข้าแอป LINE โดยอัตโนมัติเวลา 07:00 - 08:00 น.
+ * ซิงค์รายการกิจกรรมปฏิทินวิชาการจาก Client มาจัดเก็บที่ Google Cloud & Sheets
+ */
+function syncCalendarEvents(payload) {
+  try {
+    var events = payload && (payload.events || payload);
+    if (!Array.isArray(events) || events.length === 0) {
+      return { success: false, message: 'No events provided' };
+    }
+    var scriptProps = PropertiesService.getScriptProperties();
+    scriptProps.setProperty('calendar_events_json', JSON.stringify(events));
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (ss) {
+      var sheet = ss.getSheetByName('academicCalendar');
+      if (!sheet) {
+        sheet = ss.insertSheet('academicCalendar');
+        sheet.appendRow(['id', 'title', 'date', 'endDate', 'category', 'time', 'location', 'owner', 'priority', 'term', 'academicYear', 'reminderTiming', 'notifyLine', 'lastNotifiedDate']);
+      }
+      var existingData = sheet.getDataRange().getValues();
+      var idMap = {};
+      for (var i = 1; i < existingData.length; i++) {
+        idMap[String(existingData[i][0])] = i + 1;
+      }
+      events.forEach(function(ev) {
+        var rowData = [
+          ev.id || '',
+          ev.title || '',
+          ev.date || '',
+          ev.endDate || ev.date || '',
+          ev.category || '',
+          ev.time || '',
+          ev.location || '',
+          ev.owner || '',
+          ev.priority || '',
+          ev.term || '2',
+          ev.academicYear || '2569',
+          ev.reminderTiming || 'same_day',
+          ev.notifyLine !== false,
+          ev.lastNotifiedDate || ''
+        ];
+        if (idMap[String(ev.id)]) {
+          sheet.getRange(idMap[String(ev.id)], 1, 1, rowData.length).setValues([rowData]);
+        } else {
+          sheet.appendRow(rowData);
+          idMap[String(ev.id)] = sheet.getLastRow();
+        }
+      });
+    }
+    return { success: true, count: events.length };
+  } catch (err) {
+    Logger.log('syncCalendarEvents error: ' + err);
+    return { success: false, error: err.toString() };
+  }
+}
+
+/**
+ * ทริกเกอร์ตรวจสอบกิจกรรมวิชาการประจำวันแล้วส่งแจ้งเตือนเข้าแอป LINE โดยอัตโนมัติเวลา 07:00 - 08:00 น.
  */
 function dailyCalendarAutoNotificationTrigger() {
   try {
@@ -1642,16 +1699,16 @@ function dailyCalendarAutoNotificationTrigger() {
     const todayStr = Utilities.formatDate(today, 'Asia/Bangkok', 'yyyy-MM-dd');
     const todayThai = Utilities.formatDate(today, 'Asia/Bangkok', 'dd/MM/yyyy');
 
-    // 🛡️ ป้องกันการแจ้งเตือนซ้ำในวันเดียวกันบน Google Cloud (ส่งได้สูงสุด 1 ครั้งต่อวัน)
     const scriptProps = PropertiesService.getScriptProperties();
-    const lockKey = 'daily_line_notified_date';
-    const lastRunDate = scriptProps.getProperty(lockKey);
-    if (lastRunDate === todayStr) {
-      Logger.log('วันนี้ (' + todayStr + ') ได้ทำการส่งแจ้งเตือน LINE เรียบร้อยแล้ว ข้ามการทำงานเพื่อป้องกันข้อความซ้ำซ้อน');
-      return;
+    const sentKey = 'sent_line_events_' + todayStr;
+    var sentMap = {};
+    try {
+      sentMap = JSON.parse(scriptProps.getProperty(sentKey) || '{}');
+    } catch(e) {
+      sentMap = {};
     }
-    
-    // ดึงข้อมูลกิจกรรมจาก Google Sheets หรือ Default Events
+
+    // 1. ดึงข้อมูลกิจกรรมจาก Google Sheets
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     let events = [];
     let sheet = ss ? ss.getSheetByName('academicCalendar') : null;
@@ -1659,6 +1716,7 @@ function dailyCalendarAutoNotificationTrigger() {
       const rows = sheet.getDataRange().getValues();
       if (rows.length > 1) {
         const headers = rows[0];
+        const idIdx = headers.indexOf('id');
         const dateIdx = headers.indexOf('date');
         const endDateIdx = headers.indexOf('endDate');
         const titleIdx = headers.indexOf('title');
@@ -1675,8 +1733,10 @@ function dailyCalendarAutoNotificationTrigger() {
           else evDate = String(evDate).trim();
 
           const endDate = (endDateIdx !== -1 && row[endDateIdx]) ? String(row[endDateIdx]).trim() : evDate;
+          const evId = idIdx !== -1 && row[idIdx] ? String(row[idIdx]) : ('ROW_' + i);
+
           events.push({
-            id: 'ROW_' + i,
+            id: evId,
             title: row[titleIdx],
             date: evDate,
             endDate: endDate,
@@ -1692,7 +1752,22 @@ function dailyCalendarAutoNotificationTrigger() {
       }
     }
 
-    // Fallback: If sheet empty or no events, include School Sports Day 11-13 Nov 2569
+    // 2. ถ้าใน Sheet ไม่มีข้อมูล ดึงจาก ScriptProperties ที่ client ซิงค์ไว้
+    if (events.length === 0) {
+      try {
+        const cachedStr = scriptProps.getProperty('calendar_events_json');
+        if (cachedStr) {
+          const cached = JSON.parse(cachedStr);
+          if (Array.isArray(cached) && cached.length > 0) {
+            events = cached;
+          }
+        }
+      } catch(e) {
+        Logger.log('Error reading cached events: ' + e);
+      }
+    }
+
+    // 3. Fallback: รายการกิจกรรมหลักประจำภาคเรียนที่ 2/2569 ครบทั้ง พ.ย. และ ธ.ค. 2569
     if (events.length === 0) {
       events = [
         {
@@ -1705,87 +1780,117 @@ function dailyCalendarAutoNotificationTrigger() {
           owner: 'กลุ่มสาระฯ สุขศึกษาและพลศึกษา และฝ่ายวิชาการ',
           notifyLine: true,
           lastNotified: ''
+        },
+        {
+          id: 'CAL-6910',
+          title: 'สอบธรรมะศึกษา',
+          date: '2026-12-01',
+          endDate: '2026-12-01',
+          time: '08:00 - 16:00 น.',
+          location: 'โรงเรียนดงสวรรค์วิทยา',
+          owner: 'ครูและบุคลากรทางการศึกษา',
+          notifyLine: true,
+          lastNotified: ''
+        },
+        {
+          id: 'CAL-6911',
+          title: 'งานตรวจเยี่ยม นิเทศการศึกษาการเปิดภาคเรียนที่ 2 ปีการศึกษา 2569',
+          date: '2026-12-01',
+          endDate: '2026-12-01',
+          time: '13:00 น.',
+          location: 'หอประชุมโรงเรียนดงสวรรค์วิทยา',
+          owner: 'ครูและบุคลากรทางการศึกษา',
+          notifyLine: true,
+          lastNotified: ''
+        },
+        {
+          id: 'CAL-6912',
+          title: 'วันคล้ายวันพระบรมราชสมภพ ร.9 (วันพ่อแห่งชาติ)',
+          date: '2026-12-05',
+          endDate: '2026-12-05',
+          time: 'ตลอดวัน',
+          location: 'วันหยุดราชการ',
+          owner: 'งานบริหารทั่วไป',
+          notifyLine: false,
+          lastNotified: ''
+        },
+        {
+          id: 'CAL-6913',
+          title: 'วันรัฐธรรมนูญ (วันหยุดราชการ)',
+          date: '2026-12-10',
+          endDate: '2026-12-10',
+          time: 'ตลอดวัน',
+          location: 'วันหยุดราชการ',
+          owner: 'งานบริหารทั่วไป',
+          notifyLine: false,
+          lastNotified: ''
+        },
+        {
+          id: 'CAL-6914',
+          title: 'วันสิ้นปี (วันหยุดราชการ)',
+          date: '2026-12-31',
+          endDate: '2026-12-31',
+          time: 'ตลอดวัน',
+          location: 'วันหยุดราชการ',
+          owner: 'งานบริหารทั่วไป',
+          notifyLine: false,
+          lastNotified: ''
         }
       ];
     }
 
-    events.forEach(ev => {
-      const isOngoingToday = (todayStr >= ev.date && todayStr <= ev.endDate);
-      if (isOngoingToday && ev.notifyLine && ev.lastNotified !== todayStr) {
-        const msg = '📢 [แจ้งเตือนกิจกรรมวิชาการอัตโนมัติ]\n' +
-                    'โรงเรียนดงสวรรค์วิทยา\n' +
-                    '📌 กิจกรรม: ' + ev.title + '\n' +
-                    '📅 วันที่: ' + ev.date + (ev.endDate && ev.endDate !== ev.date ? ' ถึง ' + ev.endDate : '') + ' (วันนี้)\n' +
-                    '⏰ เวลา: ' + (ev.time || 'ตามกำหนดการ') + '\n' +
-                    '📍 สถานที่: ' + (ev.location || 'โรงเรียนดงสวรรค์วิทยา') + '\n' +
-                    '👤 ผู้รับผิดชอบ: ' + (ev.owner || 'กลุ่มบริหารวิชาการ') + '\n' +
+    let sentCount = 0;
+    for (let i = 0; i < events.length; i++) {
+      const ev = events[i];
+      const evId = String(ev.id || ('EV_' + i));
+      const evEndDate = ev.endDate || ev.date;
+      const isOngoingToday = (todayStr >= ev.date && todayStr <= evEndDate);
+
+      if (isOngoingToday && ev.notifyLine !== false) {
+        if (sentMap[evId] || ev.lastNotified === todayStr) {
+          Logger.log('กิจกรรม ' + ev.title + ' ได้ส่งแจ้งเตือนวันนี้แล้ว ข้าม...');
+          continue;
+        }
+
+        const msg = '📢 [แจ้งเตือนกิจกรรมวิชาการอัตโนมัติ]
+' +
+                    'โรงเรียนดงสวรรค์วิทยา
+' +
+                    '📌 กิจกรรม: ' + ev.title + '
+' +
+                    '📅 วันที่: ' + ev.date + (evEndDate && evEndDate !== ev.date ? ' ถึง ' + evEndDate : '') + ' (วันนี้)
+' +
+                    '⏰ เวลา: ' + (ev.time || 'ตามกำหนดการ') + '
+' +
+                    '📍 สถานที่: ' + (ev.location || 'โรงเรียนดงสวรรค์วิทยา') + '
+' +
+                    '👤 ผู้รับผิดชอบ: ' + (ev.owner || 'กลุ่มบริหารวิชาการ') + '
+' +
                     '🔔 แจ้งเตือนอัตโนมัติประจำวันที่ ' + todayThai;
 
-        sendLineNotifyMessage({ message: msg });
-        scriptProps.setProperty(lockKey, todayStr);
+        const res = sendLineNotifyMessage({ message: msg });
+        if (res && res.success) {
+          sentMap[evId] = true;
+          sentCount++;
 
-        if (sheet && ev.lastNotifiedCol > 0 && ev.rowIndex > 0) {
-          try { sheet.getRange(ev.rowIndex, ev.lastNotifiedCol).setValue(todayStr); } catch(e) {}
+          if (sheet && ev.lastNotifiedCol > 0 && ev.rowIndex > 0) {
+            try { sheet.getRange(ev.rowIndex, ev.lastNotifiedCol).setValue(todayStr); } catch(e) {}
+          }
+
+          Utilities.sleep(1000);
         }
       }
-    });
-    return;
-    
-    const rows = sheet.getDataRange().getValues();
-    if (rows.length <= 1) return;
-    
-    const headers = rows[0];
-    const dateIdx = headers.indexOf('date');
-    const titleIdx = headers.indexOf('title');
-    const timeIdx = headers.indexOf('time');
-    const locIdx = headers.indexOf('location');
-    const ownerIdx = headers.indexOf('owner');
-    const notifyLineIdx = headers.indexOf('notifyLine');
-    const lastNotifiedIdx = headers.indexOf('lastNotifiedDate');
-    
-    for (let i = 1; i < rows.length; i++) {
-      const row = rows[i];
-      let evDate = row[dateIdx];
-      if (evDate instanceof Date) {
-        evDate = Utilities.formatDate(evDate, 'Asia/Bangkok', 'yyyy-MM-dd');
-      } else {
-        evDate = String(evDate).trim();
-      }
-      
-      const title = row[titleIdx];
-      const time = row[timeIdx] || 'ตามกำหนดการ';
-      const loc = row[locIdx] || 'โรงเรียนดงสวรรค์วิทยา';
-      const owner = row[ownerIdx] || 'กลุ่มบริหารวิชาการ';
-      const notifyLine = row[notifyLineIdx] !== false && String(row[notifyLineIdx]).toLowerCase() !== 'false';
-      const lastNotified = String(row[lastNotifiedIdx] || '');
-      
-      const endDateIdx = headers.indexOf('endDate');
-      const endDate = (endDateIdx !== -1 && row[endDateIdx]) ? String(row[endDateIdx]).trim() : evDate;
-      const isOngoingToday = (todayStr >= evDate && todayStr <= endDate);
-      if (isOngoingToday && notifyLine && lastNotified !== todayStr) {
-        const msg = '📢 [แจ้งเตือนกิจกรรมวิชาการอัตโนมัติ]\n' +
-                    'โรงเรียนดงสวรรค์วิทยา\n' +
-                    '📌 กิจกรรม: ' + title + '\n' +
-                    '📅 วันที่: ' + todayThai + ' เวลา: ' + time + '\n' +
-                    '📍 สถานที่: ' + loc + '\n' +
-                    '👤 ผู้รับผิดชอบ: ' + owner + '\n' +
-                    '🔔 แจ้งเตือนอัตโนมัติประจำวัน';
-                    
-        sendLineNotifyMessage({ message: msg });
-        
-        if (lastNotifiedIdx !== -1) {
-          sheet.getRange(i + 1, lastNotifiedIdx + 1).setValue(todayStr);
-        }
-      }
+    }
+
+    if (sentCount > 0) {
+      scriptProps.setProperty(sentKey, JSON.stringify(sentMap));
+      Logger.log('ส่งแจ้งเตือน LINE อัตโนมัติสำเร็จ ' + sentCount + ' รายการ ประจำวันที่ ' + todayStr);
     }
   } catch (err) {
     Logger.log('dailyCalendarAutoNotificationTrigger error: ' + err);
   }
 }
 
-/**
- * ติดตั้งทริกเกอร์อัตโนมัติ 07:00 น. บน Google Cloud (กดครั้งเดียว ทำงานตลอดไป)
- */
 function setupDailyLineNotificationTrigger() {
   const triggers = ScriptApp.getProjectTriggers();
   for (let i = 0; i < triggers.length; i++) {

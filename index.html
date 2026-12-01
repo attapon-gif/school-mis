@@ -14588,6 +14588,91 @@
         notifyInApp: true,
         notifyLine: true,
         notified: false
+      },
+      {
+        id: 'CAL-6910',
+        title: 'สอบธรรมะศึกษา',
+        date: '2026-12-01',
+        endDate: '2026-12-01',
+        category: 'work',
+        time: '08:00 - 16:00 น.',
+        location: 'โรงเรียนดงสวรรค์วิทยา',
+        owner: 'ครูและบุคลากรทางการศึกษา',
+        priority: 'high',
+        term: '2',
+        academicYear: '2569',
+        reminderTiming: 'same_day',
+        notifyInApp: true,
+        notifyLine: true,
+        notified: false
+      },
+      {
+        id: 'CAL-6911',
+        title: 'งานตรวจเยี่ยม นิเทศการศึกษาการเปิดภาคเรียนที่ 2 ปีการศึกษา 2569',
+        date: '2026-12-01',
+        endDate: '2026-12-01',
+        category: 'work',
+        time: '13:00 น.',
+        location: 'หอประชุมโรงเรียนดงสวรรค์วิทยา',
+        owner: 'ครูและบุคลากรทางการศึกษา',
+        priority: 'urgent',
+        term: '2',
+        academicYear: '2569',
+        reminderTiming: 'same_day',
+        notifyInApp: true,
+        notifyLine: true,
+        notified: false
+      },
+      {
+        id: 'CAL-6912',
+        title: 'วันคล้ายวันพระบรมราชสมภพ ร.9 (วันพ่อแห่งชาติ)',
+        date: '2026-12-05',
+        endDate: '2026-12-05',
+        category: 'holiday',
+        time: 'ตลอดวัน',
+        location: 'วันหยุดราชการ',
+        owner: 'งานบริหารทั่วไป',
+        priority: 'normal',
+        term: '2',
+        academicYear: '2569',
+        reminderTiming: '1_day',
+        notifyInApp: true,
+        notifyLine: false,
+        notified: false
+      },
+      {
+        id: 'CAL-6913',
+        title: 'วันรัฐธรรมนูญ (วันหยุดราชการ)',
+        date: '2026-12-10',
+        endDate: '2026-12-10',
+        category: 'holiday',
+        time: 'ตลอดวัน',
+        location: 'วันหยุดราชการ',
+        owner: 'งานบริหารทั่วไป',
+        priority: 'normal',
+        term: '2',
+        academicYear: '2569',
+        reminderTiming: '1_day',
+        notifyInApp: true,
+        notifyLine: false,
+        notified: false
+      },
+      {
+        id: 'CAL-6914',
+        title: 'วันสิ้นปี (วันหยุดราชการ)',
+        date: '2026-12-31',
+        endDate: '2026-12-31',
+        category: 'holiday',
+        time: 'ตลอดวัน',
+        location: 'วันหยุดราชการ',
+        owner: 'งานบริหารทั่วไป',
+        priority: 'normal',
+        term: '2',
+        academicYear: '2569',
+        reminderTiming: '1_day',
+        notifyInApp: true,
+        notifyLine: false,
+        notified: false
       }
     ];
 
@@ -14640,6 +14725,24 @@
             saveExtendedState();
           }
         }
+
+        // ☁️ Auto-sync calendar events to Google Apps Script cloud storage in background
+        if (typeof syncCalendarEventsToCloud === 'function') {
+          setTimeout(syncCalendarEventsToCloud, 2000);
+        }
+      }
+    }
+
+    function syncCalendarEventsToCloud() {
+      try {
+        if (!state || !state.ext || !Array.isArray(state.ext.academicCalendar) || state.ext.academicCalendar.length === 0) return;
+        const primaryGasUrl = (typeof getGasWebAppUrl === 'function' ? getGasWebAppUrl() : '') || DEFAULT_GAS_URL || 'https://script.google.com/macros/s/AKfycbz33fQD22Op7rtlyIFkpd6pzNrCVLDx4uWJQ1E6k2XbPXHxIYTg7aRY379ohBC7ewue/exec';
+        if (!primaryGasUrl) return;
+        const sep = primaryGasUrl.includes('?') ? '&' : '?';
+        const url = primaryGasUrl + sep + 'action=syncCalendarEvents&payload=' + encodeURIComponent(JSON.stringify({ events: state.ext.academicCalendar }));
+        fetch(url, { method: 'GET', mode: 'no-cors' }).catch(() => {});
+      } catch (e) {
+        console.warn('Sync calendar error:', e);
       }
     }
 
@@ -15002,6 +15105,36 @@
 
       renderUpcomingAlertBanner(upcomingSoon, upcomingDue);
 
+      // 🚀 AUTOMATIC LINE NOTIFICATION (ยิงแจ้งเตือน LINE อัตโนมัติทันทีเมื่อถึงกำหนด 100% ไม่ต้องรอกดปุ่ม)
+      const isStudent = (state.currentUser && state.currentUser.role === 'student') || (state.currentRole === 'student');
+      if (upcomingDue.length > 0 && !isStudent) {
+        const eventsToNotify = [...upcomingDue];
+        setTimeout(async () => {
+          let sentCount = 0;
+          for (const dueEv of eventsToNotify) {
+            const evInState = (state.ext.academicCalendar || []).find(x => String(x.id) === String(dueEv.id));
+            if (evInState && evInState.lastNotifiedDate !== todayStr && evInState.notifyLine !== false) {
+              evInState.lastNotifiedDate = todayStr;
+              evInState.notified = true;
+              sentCount++;
+              try {
+                await sendLineAlertForCalendarEvent(evInState.id, true);
+              } catch (e) {
+                console.warn('Auto LINE alert error:', e);
+              }
+              await new Promise(r => setTimeout(r, 1000)); // Throttling 1s
+            }
+          }
+          if (sentCount > 0) {
+            saveExtendedState();
+            renderUpcomingAlertBanner(upcomingSoon, []);
+            if (typeof showToast === 'function') {
+              showToast(`🔔 ระบบส่งแจ้งเตือน LINE อัตโนมัติสำหรับกิจกรรมวันนี้เรียบร้อยแล้ว (${sentCount} รายการ)`, 'success');
+            }
+          }
+        }, 1500);
+      }
+
       if (isManual) {
         if (upcomingSoon.length > 0) {
           showToast(`🔔 ตรวจพบกิจกรรมที่กำลังจะมาถึงใน 7 วันข้างหน้า ${upcomingSoon.length} รายการ`);
@@ -15069,7 +15202,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function sendLineAlertForUpcomingBatch() {
+    async function sendLineAlertForUpcomingBatch() {
       const isStudent = (state.currentUser && state.currentUser.role === 'student') || (state.currentRole === 'student');
       if (isStudent) {
         showToast('⛔ นักเรียนไม่มีสิทธิ์ยิงแจ้งเตือน LINE');
@@ -15092,13 +15225,15 @@
         return;
       }
 
-      upcomingSoon.forEach(ev => {
-        sendLineAlertForCalendarEvent(ev.id, true);
+      showToast(`⏳ กำลังยิงแจ้งเตือน LINE สำหรับกิจกรรม ${upcomingSoon.length} รายการ...`);
+      for (const ev of upcomingSoon) {
+        await sendLineAlertForCalendarEvent(ev.id, true);
         ev.notified = true;
-      });
+        await new Promise(r => setTimeout(r, 1000));
+      }
       saveExtendedState();
       checkAndTriggerDueReminders();
-      showToast(`🚀 ยิงแจ้งเตือน LINE สำหรับกิจกรรมล่วงหน้า ${upcomingSoon.length} รายการเรียบร้อยแล้ว`);
+      showToast(`🚀 ยิงแจ้งเตือน LINE สำหรับกิจกรรมล่วงหน้า ${upcomingSoon.length} รายการเรียบร้อยแล้ว`, 'success');
     }
 
     function renderAcademicCalendarList() {
@@ -15359,6 +15494,7 @@
             title, date, endDate, category, time, location, owner, term, academicYear, reminderTiming, notifyInApp, notifyLine
           };
           saveExtendedState();
+          if (typeof syncCalendarEventsToCloud === 'function') setTimeout(syncCalendarEventsToCloud, 500);
           closeModal('modalAddCalendarEvent');
           renderAcademicCalendarAll();
           showToast('✅ บันทึกการแก้ไขกิจกรรมเรียบร้อยแล้ว');
@@ -15390,6 +15526,7 @@
       }
       state.ext.academicCalendar.push(newEvent);
       saveExtendedState();
+      if (typeof syncCalendarEventsToCloud === 'function') setTimeout(syncCalendarEventsToCloud, 500);
 
       closeModal('modalAddCalendarEvent');
       renderAcademicCalendarAll();
@@ -15443,6 +15580,7 @@
       state.ext.academicCalendar = (state.ext.academicCalendar || []).filter(x => String(x.id) !== targetId);
       saveExtendedState();
       if (typeof triggerCloudSync === 'function') triggerCloudSync('ext');
+      if (typeof syncCalendarEventsToCloud === 'function') setTimeout(syncCalendarEventsToCloud, 500);
       renderAcademicCalendarAll();
       showToast('🗑️ ลบกิจกรรมออกจากปฏิทินเรียบร้อยแล้ว', 'success');
       try { closeModal('modalAddCalendarEvent'); } catch(e) {}
@@ -15482,16 +15620,16 @@
       showToast('บันทึกการตั้งค่า LINE Notify สำเร็จ');
     }
 
-    function sendLineAlertForCalendarEvent(eventId, isSilent = false) {
+    async function sendLineAlertForCalendarEvent(eventId, isSilent = false) {
       const isStudent = (state.currentUser && state.currentUser.role === 'student') || (state.currentRole === 'student');
       if (isStudent) {
-        showToast('⛔ นักเรียนไม่มีสิทธิ์ยิงแจ้งเตือน LINE');
-        return;
+        if (!isSilent) showToast('⛔ นักเรียนไม่มีสิทธิ์ยิงแจ้งเตือน LINE');
+        return false;
       }
 
       initExtendedState();
       const ev = state.ext.academicCalendar.find(x => String(x.id) === String(eventId));
-      if (!ev) return;
+      if (!ev) return false;
       const priorityMap = {
         'urgent': 'ด่วนที่สุด',
         'high': 'สำคัญมาก',
@@ -15509,14 +15647,15 @@
 👤 ผู้รับผิดชอบ: ${ev.owner || '-'}
 🔔 ระดับ: ${priorityThai}
 (แจ้งเตือนอัตโนมัติประจำวันที่ ${todayThai})`;
-      simulateLinePush(msg, isSilent);
+      const sent = await simulateLinePush(msg, isSilent);
       ev.notified = true;
       ev.lastNotifiedDate = (new Date()).toISOString().split('T')[0];
       saveExtendedState();
       renderAcademicCalendarList();
-      if (isSilent && typeof showToast === 'function') {
-        showToast(`📲 เด้งแจ้งเตือนอัตโนมัติเข้า LINE: "${ev.title}" เรียบร้อยแล้ว`, 'success');
+      if (!isSilent && typeof showToast === 'function') {
+        showToast(`📲 ยิงแจ้งเตือน LINE สำเร็จ: "${ev.title}" เรียบร้อยแล้ว`, 'success');
       }
+      return sent;
     }
 
     function testSendLineNotifyQuick() {
@@ -15631,6 +15770,7 @@
         showToast('⚠️ ไม่สามารถส่งข้อความได้ กรุณาตรวจสอบสัญญาณอินเทอร์เน็ตหรือ LINE Token');
         console.log('--- LINE NOTIFY LOG ---', message);
       }
+      return sent;
     }
 
     function printAcademicCalendar() {
