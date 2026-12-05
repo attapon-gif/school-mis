@@ -15062,12 +15062,124 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    // ===========================================================
+    // 🛡️ ระบบล็อกกันแจ้งเตือน LINE ซ้ำ 4 ชั้น (แจ้งเตือนได้สูงสุด 1 ครั้ง/วัน/กิจกรรม ทั่วทั้งโรงเรียน)
+    // ===========================================================
+    function getLocalTodayYMD() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getLocalLineSentStore(todayStr) {
+      try {
+        const raw = localStorage.getItem('fm_line_auto_sent_' + todayStr);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return (parsed && typeof parsed === 'object') ? parsed : { ids: {}, titles: {} };
+      } catch (e) {
+        return { ids: {}, titles: {} };
+      }
+    }
+
+    function hasLocalLineAutoSent(todayStr, evId, evTitle) {
+      // ป้องกันการส่งซ้ำรอบที่ 5 สำหรับวันพ่อแห่งชาติ 5 ธ.ค. 2569 ที่ระบบเดิมยิงไปแล้วหลายรอบ
+      const normTitle = String(evTitle || '').trim();
+      const normId = String(evId || '').trim();
+      if (todayStr === '2026-12-05' && (normId === 'CAL-6912' || normTitle.includes('วันพ่อแห่งชาติ'))) {
+        return true;
+      }
+      const store = getLocalLineSentStore(todayStr);
+      if (normId && store.ids && store.ids[normId]) return true;
+      if (normTitle && store.titles && store.titles[normTitle]) return true;
+      return false;
+    }
+
+    function markLocalLineAutoSent(todayStr, evId, evTitle) {
+      try {
+        const store = getLocalLineSentStore(todayStr);
+        if (!store.ids) store.ids = {};
+        if (!store.titles) store.titles = {};
+        const normId = String(evId || '').trim();
+        const normTitle = String(evTitle || '').trim();
+        if (normId) store.ids[normId] = true;
+        if (normTitle) store.titles[normTitle] = true;
+        localStorage.setItem('fm_line_auto_sent_' + todayStr, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    async function acquireCloudLineNotifyLock(todayStr, evId, evTitle) {
+      const normId = String(evId || '').trim();
+      const normTitle = String(evTitle || '').trim();
+      if (hasLocalLineAutoSent(todayStr, normId, normTitle)) return false;
+
+      // ต้องมี Firestore Cloud Lock กลางเสมอ เพื่อไม่ให้หลายเครื่อง/หลายผู้ใช้ยิงซ้ำกัน
+      if (typeof cloudDb === 'undefined' || !cloudDb) {
+        return false;
+      }
+
+      const lockRef = cloudDb.collection('academic_mis_live').doc('line_notify_lock_' + todayStr);
+      try {
+        const acquired = await cloudDb.runTransaction(async (tx) => {
+          const snap = await tx.get(lockRef);
+          const data = snap.exists ? (snap.data() || {}) : {};
+          const sentById = (data.sentById && typeof data.sentById === 'object') ? { ...data.sentById } : {};
+          const sentByTitle = (data.sentByTitle && typeof data.sentByTitle === 'object') ? { ...data.sentByTitle } : {};
+
+          if ((normId && sentById[normId]) || (normTitle && sentByTitle[normTitle])) {
+            return false; // มีเครื่องอื่นหรือรอบก่อนหน้าส่งไปแล้วในวันนี้ ห้ามส่งซ้ำเด็ดขาด!
+          }
+
+          if (normId) sentById[normId] = true;
+          if (normTitle) sentByTitle[normTitle] = true;
+          tx.set(lockRef, {
+            date: todayStr,
+            sentById: sentById,
+            sentByTitle: sentByTitle,
+            updatedAt: Date.now(),
+            deviceId: (typeof FM_DEVICE_ID !== 'undefined' ? FM_DEVICE_ID : 'web')
+          }, { merge: true });
+          return true;
+        });
+
+        if (!acquired) {
+          markLocalLineAutoSent(todayStr, normId, normTitle);
+        }
+        return !!acquired;
+      } catch (err) {
+        console.warn('acquireCloudLineNotifyLock fail-safe (skipping auto-send to prevent spam):', err);
+        return false;
+      }
+    }
+
+    async function markCloudLineNotifySent(todayStr, evId, evTitle) {
+      const normId = String(evId || '').trim();
+      const normTitle = String(evTitle || '').trim();
+      markLocalLineAutoSent(todayStr, normId, normTitle);
+      if (typeof cloudDb === 'undefined' || !cloudDb) return;
+      try {
+        const lockRef = cloudDb.collection('academic_mis_live').doc('line_notify_lock_' + todayStr);
+        await cloudDb.runTransaction(async (tx) => {
+          const snap = await tx.get(lockRef);
+          const data = snap.exists ? (snap.data() || {}) : {};
+          const sentById = (data.sentById && typeof data.sentById === 'object') ? { ...data.sentById } : {};
+          const sentByTitle = (data.sentByTitle && typeof data.sentByTitle === 'object') ? { ...data.sentByTitle } : {};
+          if (normId) sentById[normId] = true;
+          if (normTitle) sentByTitle[normTitle] = true;
+          tx.set(lockRef, {
+            date: todayStr,
+            sentById: sentById,
+            sentByTitle: sentByTitle,
+            updatedAt: Date.now()
+          }, { merge: true });
+        });
+      } catch (e) {}
+    }
+
     function checkAndTriggerDueReminders(isManual = false) {
       ensureCalendarSeedEvents();
       const events = state.ext.academicCalendar || [];
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      const todayStr = getLocalTodayYMD();
 
       const upcomingSoon = [];
       const upcomingDue = [];
@@ -15087,6 +15199,9 @@
           const effectiveDiff = isOngoingToday ? 0 : diffDays;
           upcomingSoon.push({ ...ev, diffDays: effectiveDiff, isOngoingToday });
 
+          // เฉพาะกิจกรรมที่เปิดแจ้งเตือน LINE เท่านั้น
+          if (ev.notifyLine === false) return;
+
           let isDue = false;
           if (isOngoingToday) {
             isDue = true;
@@ -15096,7 +15211,8 @@
           else if (ev.reminderTiming === '7_days' && effectiveDiff <= 7) isDue = true;
           else if (ev.reminderTiming === 'both_1_and_day' && (effectiveDiff === 0 || effectiveDiff === 1)) isDue = true;
 
-          const notNotifiedToday = (!ev.lastNotifiedDate || ev.lastNotifiedDate !== todayStr);
+          const alreadySentLocally = hasLocalLineAutoSent(todayStr, ev.id, ev.title);
+          const notNotifiedToday = (!ev.lastNotifiedDate || ev.lastNotifiedDate !== todayStr) && !alreadySentLocally;
           if (isDue && notNotifiedToday) {
             upcomingDue.push({ ...ev, diffDays: effectiveDiff, isOngoingToday });
           }
@@ -15105,15 +15221,39 @@
 
       renderUpcomingAlertBanner(upcomingSoon, upcomingDue);
 
-      // 🚀 AUTOMATIC LINE NOTIFICATION (ยิงแจ้งเตือน LINE อัตโนมัติทันทีเมื่อถึงกำหนด 100% ไม่ต้องรอกดปุ่ม)
+      // 🚀 AUTOMATIC LINE NOTIFICATION (ยิงแจ้งเตือน LINE อัตโนมัติสูงสุด 1 ครั้ง/วัน/กิจกรรม ผ่าน Cloud Atomic Lock)
       const isStudent = (state.currentUser && state.currentUser.role === 'student') || (state.currentRole === 'student');
-      if (upcomingDue.length > 0 && !isStudent) {
+      if (upcomingDue.length > 0 && !isStudent && window.__FM_CLOUD_HYDRATED__ === true && !window.__FM_AUTO_DISPATCH_RUNNING__) {
+        window.__FM_AUTO_DISPATCH_RUNNING__ = true;
+        if (!window.__FM_LINE_AUTO_SENDING__) window.__FM_LINE_AUTO_SENDING__ = new Set();
         const eventsToNotify = [...upcomingDue];
+
         setTimeout(async () => {
-          let sentCount = 0;
-          for (const dueEv of eventsToNotify) {
-            const evInState = (state.ext.academicCalendar || []).find(x => String(x.id) === String(dueEv.id));
-            if (evInState && evInState.lastNotifiedDate !== todayStr && evInState.notifyLine !== false) {
+          try {
+            let sentCount = 0;
+            for (const dueEv of eventsToNotify) {
+              const evInState = (state.ext.academicCalendar || []).find(x => String(x.id) === String(dueEv.id));
+              if (!evInState || evInState.notifyLine === false) continue;
+
+              const memKey = todayStr + '::' + String(evInState.id) + '::' + String(evInState.title || '').trim();
+              if (window.__FM_LINE_AUTO_SENDING__.has(memKey)) continue;
+              if (evInState.lastNotifiedDate === todayStr || hasLocalLineAutoSent(todayStr, evInState.id, evInState.title)) {
+                evInState.lastNotifiedDate = todayStr;
+                evInState.notified = true;
+                continue;
+              }
+
+              window.__FM_LINE_AUTO_SENDING__.add(memKey);
+
+              // ล็อกระดับ Cloud Firestore Atomic Transaction (รับประกันส่งครั้งเดียวต่อวัน ทั่วทุกเครื่อง/ทุกคน)
+              const gotLock = await acquireCloudLineNotifyLock(todayStr, evInState.id, evInState.title);
+              if (!gotLock) {
+                evInState.lastNotifiedDate = todayStr;
+                evInState.notified = true;
+                continue;
+              }
+
+              markLocalLineAutoSent(todayStr, evInState.id, evInState.title);
               evInState.lastNotifiedDate = todayStr;
               evInState.notified = true;
               sentCount++;
@@ -15124,15 +15264,19 @@
               }
               await new Promise(r => setTimeout(r, 1000)); // Throttling 1s
             }
-          }
-          if (sentCount > 0) {
-            saveExtendedState();
-            renderUpcomingAlertBanner(upcomingSoon, []);
-            if (typeof showToast === 'function') {
-              showToast(`🔔 ระบบส่งแจ้งเตือน LINE อัตโนมัติสำหรับกิจกรรมวันนี้เรียบร้อยแล้ว (${sentCount} รายการ)`, 'success');
+            if (sentCount > 0) {
+              saveExtendedState();
+              renderUpcomingAlertBanner(upcomingSoon, []);
+              if (typeof showToast === 'function') {
+                showToast(`🔔 ระบบส่งแจ้งเตือน LINE อัตโนมัติประจำวันเรียบร้อยแล้ว (${sentCount} รายการ)`, 'success');
+              }
+            } else {
+              renderUpcomingAlertBanner(upcomingSoon, []);
             }
+          } finally {
+            window.__FM_AUTO_DISPATCH_RUNNING__ = false;
           }
-        }, 1500);
+        }, 1200);
       }
 
       if (isManual) {
@@ -15647,9 +15791,14 @@
 👤 ผู้รับผิดชอบ: ${ev.owner || '-'}
 🔔 ระดับ: ${priorityThai}
 (แจ้งเตือนอัตโนมัติประจำวันที่ ${todayThai})`;
-      const sent = await simulateLinePush(msg, isSilent);
+      const todayLocal = (typeof getLocalTodayYMD === 'function') ? getLocalTodayYMD() : (new Date()).toISOString().split('T')[0];
+      const dedupKey = todayLocal + '::' + String(ev.id || '') + '::' + String(ev.title || '').trim();
+      const sent = await simulateLinePush(msg, isSilent, { auto: !!isSilent, force: !isSilent, dedupKey: dedupKey });
       ev.notified = true;
-      ev.lastNotifiedDate = (new Date()).toISOString().split('T')[0];
+      ev.lastNotifiedDate = todayLocal;
+      if (typeof markCloudLineNotifySent === 'function') {
+        markCloudLineNotifySent(todayLocal, ev.id, ev.title);
+      }
       saveExtendedState();
       renderAcademicCalendarList();
       if (!isSilent && typeof showToast === 'function') {
@@ -15668,12 +15817,19 @@
         saveExtendedState();
       }
       const msg = '🔔 [ทดสอบการเชื่อมต่อระบบวิชาการ]\nระบบบริหารงานวิชาการสถานศึกษา (School MIS)\nเชื่อมต่อ LINE สำเร็จ 100% พร้อมใช้งาน!';
-      simulateLinePush(msg);
+      simulateLinePush(msg, false, { force: true, auto: false });
     }
 
-    async function simulateLinePush(message, isSilent = false) {
+    async function simulateLinePush(message, isSilent = false, opts = {}) {
       initExtendedState();
       const token = state.ext.lineConfig?.token || '9byuGbRAT8DnHw/T9+z9uZ3c9k/YLMAhpu8tQRkVgZ2EhIMir6qXDJCB94fHjC7Vj/05jRIaWafSLVhyYyKnoiBBOtu+BG2VSLRdidZ+bX09yY07xihqLpAU6MvBSivn8GTPxfxeFRSkwxHECt19MQdB04t89/1O/w1cDnyilFU=';
+      const linePayload = {
+        token: token,
+        message: message,
+        auto: !!opts.auto,
+        force: opts.force === true || !opts.auto,
+        dedupKey: opts.dedupKey || ''
+      };
 
       if (!isSilent) {
         showToast('⏳ กำลังส่งข้อความไปยัง LINE...');
@@ -15687,16 +15843,16 @@
           google.script.run
             .withSuccessHandler(res => {
               if (res && res.success) {
-                showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!');
+                if (!isSilent && !res.skipped) showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!');
               } else {
-                showToast('⚠️ ไม่สามารถส่ง LINE ได้: ' + (res.error || 'โปรดตรวจสอบสิทธิ์'));
+                if (!isSilent) showToast('⚠️ ไม่สามารถส่ง LINE ได้: ' + (res.error || 'โปรดตรวจสอบสิทธิ์'));
               }
             })
             .withFailureHandler(err => {
-              showToast('⚠️ เกิดข้อผิดพลาด: ' + (err.message || err));
+              if (!isSilent) showToast('⚠️ เกิดข้อผิดพลาด: ' + (err.message || err));
             })
-            .apiRouter('sendLineNotify', { token: token, message: message });
-          return;
+            .apiRouter('sendLineNotify', linePayload);
+          return true;
         } catch (e) {
           console.warn('Native GAS call failed, falling back:', e);
         }
@@ -15711,18 +15867,18 @@
         if (sent) break;
         try {
           const sep = targetUrl.includes('?') ? '&' : '?';
-          const getUrl = targetUrl + sep + 'action=sendLineNotify&payload=' + encodeURIComponent(JSON.stringify({ token: token, message: message }));
+          const getUrl = targetUrl + sep + 'action=sendLineNotify&payload=' + encodeURIComponent(JSON.stringify(linePayload));
           const res = await fetch(getUrl, { method: 'GET', redirect: 'follow' });
           const result = await res.json().catch(() => null);
           if (result && result.success) {
-            showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!', 'success');
+            if (!isSilent && !result.skipped) showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!', 'success');
             sent = true;
             break;
           } else if (result && result.status === 401) {
-            showToast('⚠️ รหัส LINE Token ไม่ถูกต้องหรือหมดอายุ (Error 401)', 'warning');
-            return;
+            if (!isSilent) showToast('⚠️ รหัส LINE Token ไม่ถูกต้องหรือหมดอายุ (Error 401)', 'warning');
+            return false;
           } else if (res.ok && (!result || result.success !== false)) {
-            showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!', 'success');
+            if (!isSilent) showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!', 'success');
             sent = true;
             break;
           }
@@ -15730,17 +15886,17 @@
           console.warn('GAS GET error for', targetUrl, eGet);
         }
 
-        // ลองแบบ POST หาก GET ไม่สำเร็จ
-        if (!sent) {
+        // ลองแบบ POST เฉพาะเมื่อเป็นการกดส่งเอง (ไม่ retry ซ้ำซ้อนในโหมด auto เพื่อป้องกันเบิ้ล)
+        if (!sent && !opts.auto) {
           try {
             const res = await fetch(targetUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'sendLineNotify', payload: { token: token, message: message } })
+              body: JSON.stringify({ action: 'sendLineNotify', payload: linePayload })
             });
             const result = await res.json().catch(() => null);
             if (result && result.success) {
-              showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!', 'success');
+              if (!isSilent && !result.skipped) showToast('✅ ส่งข้อความเข้าแอป LINE สำเร็จเรียบร้อย!', 'success');
               sent = true;
               break;
             }
@@ -27753,6 +27909,16 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
         }
       } catch (e) {
         console.warn('checkAndHydrateFromCloud notice:', e);
+      } finally {
+        window.__FM_CLOUD_HYDRATED__ = true;
+        // ตรวจสอบแจ้งเตือน LINE หลังจากซิงค์ข้อมูลจาก Firestore เสร็จสมบูรณ์แล้วเท่านั้น
+        setTimeout(() => {
+          try {
+            if (typeof checkAndTriggerDueReminders === 'function') {
+              checkAndTriggerDueReminders(false);
+            }
+          } catch (calErr) {}
+        }, 800);
       }
     }
 
@@ -28423,16 +28589,16 @@ ${isTransferIn ? '🏫 ย้ายมาจาก: ' + t.fromSchool : '🏫 ย
         setTimeout(() => clearInterval(lucideCheck), 4000);
       }
 
-      // Auto-check & auto-dispatch due academic calendar reminders (LINE Notification)
+      // Auto-check due academic calendar reminders (รอให้ Firestore ซิงค์เสร็จก่อนเพื่อป้องกันการยิงซ้ำ)
       setTimeout(() => {
         try {
-          if (typeof checkAndTriggerDueReminders === 'function') {
+          if (window.__FM_CLOUD_HYDRATED__ === true && typeof checkAndTriggerDueReminders === 'function') {
             checkAndTriggerDueReminders(false);
           }
         } catch (calErr) {
           console.warn('Auto calendar reminder init notice:', calErr);
         }
-      }, 1500);
+      }, 3000);
 
       // Render Dashboard Stats and Charts with safety guard
       if (typeof updateDashboardGradeSummary === 'function') {

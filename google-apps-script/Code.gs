@@ -191,6 +191,33 @@ function sendLineNotifyMessage(payload) {
     : '9byuGbRAT8DnHw/T9+z9uZ3c9k/YLMAhpu8tQRkVgZ2EhIMir6qXDJCB94fHjC7Vj/05jRIaWafSLVhyYyKnoiBBOtu+BG2VSLRdidZ+bX09yY07xihqLpAU6MvBSivn8GTPxfxeFRSkwxHECt19MQdB04t89/1O/w1cDnyilFU=';
   var message = (payload && payload.message) ? payload.message : '🔔 ทดสอบการส่งแจ้งเตือนจากระบบวิชาการโรงเรียน';
   var targetId = payload ? payload.targetId : '';
+  var isAuto = !!(payload && payload.auto && !payload.force);
+
+  // 🛡️ Server-side Deduplication สำหรับการแจ้งเตือนอัตโนมัติ (ส่งได้สูงสุด 1 ครั้ง/วัน/ข้อความ เท่านั้น)
+  var dedupKey = '';
+  var dedupPropKey = '';
+  var dedupMap = null;
+  var scriptProps = null;
+  if (isAuto) {
+    try {
+      var todayStr = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+      dedupPropKey = 'auto_line_dedup_' + todayStr;
+      dedupKey = (payload && payload.dedupKey)
+        ? String(payload.dedupKey).trim()
+        : Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, todayStr + '::' + message));
+      scriptProps = PropertiesService.getScriptProperties();
+      dedupMap = JSON.parse(scriptProps.getProperty(dedupPropKey) || '{}');
+      if (dedupMap[dedupKey]) {
+        Logger.log('Skipped duplicate auto LINE notification for key: ' + dedupKey);
+        return { success: true, skipped: true, reason: 'already_sent_today' };
+      }
+      // จองสิทธิ์ก่อนส่งทันทีเพื่อกันการยิงชนกันพร้อมๆ กันจากหลายเครื่อง
+      dedupMap[dedupKey] = true;
+      scriptProps.setProperty(dedupPropKey, JSON.stringify(dedupMap));
+    } catch (dedupErr) {
+      Logger.log('Dedup check warning: ' + dedupErr);
+    }
+  }
 
   // 1. ลองส่งแบบ LINE Messaging API (LINE Official Account - Broadcast / Push)
   try {
