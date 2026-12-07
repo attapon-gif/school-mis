@@ -8555,7 +8555,7 @@
     <div class="card-3d max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl rounded-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200">
         <div>
-          <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+          <h3 id="modalSubmitResearchTitle" class="text-base font-black text-slate-900 flex items-center gap-2">
             <i data-lucide="book-open-check" class="w-5 h-5 text-indigo-600"></i> ส่งงานวิจัยในชั้นเรียนหน้าเดียว (One-Page CAR)
           </h3>
           <p class="text-[11px] text-slate-500 mt-0.5">แนบไฟล์อัปโหลดขึ้น Google Drive หรือระบุลิงก์เอกสาร</p>
@@ -8563,24 +8563,51 @@
         <button type="button" onclick="closeModal('modalSubmitResearch')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="formSubmitResearch" onsubmit="handleSaveResearch(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="resEditId" value="">
         <div>
           <label class="block font-bold text-slate-700 mb-1">ชื่องานวิจัยในชั้นเรียน *</label>
           <input type="text" id="resTitle" required placeholder="เช่น การพัฒนาผลสัมฤทธิ์ทางการเรียนวิชา..." class="w-full px-3 py-2 border rounded-xl font-bold">
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
             <label class="block font-bold text-slate-700 mb-1">ครูผู้วิจัย *</label>
             <input type="text" id="resTeacher" required placeholder="ชื่อ-นามสกุลครู" list="resTeacherDatalist" class="w-full px-3 py-2 border rounded-xl font-bold">
             <datalist id="resTeacherDatalist"></datalist>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">รายวิชา / ชั้น *</label>
-            <input type="text" id="resSubjectClass" required placeholder="เช่น ภาษาไทย 1 (ม.1/1)" class="w-full px-3 py-2 border rounded-xl font-bold">
+            <label class="block font-bold text-slate-700 mb-1">รายวิชา *</label>
+            <input type="text" id="resSubjectClass" required placeholder="เช่น คณิตศาสตร์, ภาษาไทย" class="w-full px-3 py-2 border rounded-xl font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">ระดับชั้น / ห้อง <span class="font-normal text-slate-400">(ไม่บังคับ)</span></label>
+            <input type="text" id="resClassroom" placeholder="เช่น ม.3, ป.6, ม.1/1" list="resClassroomDatalist" class="w-full px-3 py-2 border rounded-xl font-bold">
+            <datalist id="resClassroomDatalist">
+              <option value="อ.2"></option>
+              <option value="อ.3"></option>
+              <option value="ป.1"></option>
+              <option value="ป.2"></option>
+              <option value="ป.3"></option>
+              <option value="ป.4"></option>
+              <option value="ป.5"></option>
+              <option value="ป.6"></option>
+              <option value="ม.1"></option>
+              <option value="ม.2"></option>
+              <option value="ม.3"></option>
+              <option value="ป.1/1"></option>
+              <option value="ป.2/1"></option>
+              <option value="ป.3/1"></option>
+              <option value="ป.4/1"></option>
+              <option value="ป.5/1"></option>
+              <option value="ป.6/1"></option>
+              <option value="ม.1/1"></option>
+              <option value="ม.2/1"></option>
+              <option value="ม.3/1"></option>
+            </datalist>
           </div>
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">กลุ่มเป้าหมาย (นักเรียน)</label>
-          <input type="text" id="resTargetGroup" placeholder="เช่น นักเรียนชั้น ม.1/1 จำนวน 35 คน" class="w-full px-3 py-2 border rounded-xl font-bold">
+          <input type="text" id="resTargetGroup" placeholder="เช่น นักเรียนชั้น ม.3 จำนวน 25 คน" class="w-full px-3 py-2 border rounded-xl font-bold">
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">ปัญหาที่พบในการจัดการเรียนรู้</label>
@@ -8649,7 +8676,7 @@
         </div>
 
         <div class="pt-2 flex gap-2">
-          <button type="submit" class="flex-1 btn-ega-primary py-2.5 font-bold">ส่งงานวิจัยหน้าเดียว</button>
+          <button type="submit" id="btnSubmitResearchSave" class="flex-1 btn-ega-primary py-2.5 font-bold">ส่งงานวิจัยหน้าเดียว</button>
           <button type="button" onclick="closeModal('modalSubmitResearch')" class="px-4 py-2.5 border rounded-xl text-slate-600 font-bold">ยกเลิก</button>
         </div>
       </form>
@@ -20721,7 +20748,7 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
           </tr>
           <tr>
             <td style="font-weight:bold; background-color:#f1f5f9;">กลุ่มสาระฯ / รายวิชา</td>
-            <td>${r.subject || '-'} (${r.classroom || 'ม.1/1'})</td>
+            <td>${formatResearchSubjectDisplay(r)}</td>
           </tr>
           <tr>
             <td style="font-weight:bold; background-color:#f1f5f9;">กลุ่มเป้าหมาย</td>
@@ -20801,6 +20828,28 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
       printSingleResearchReport(resId);
     }
 
+    function getCleanResearchClassroom(r) {
+      if (!r) return '';
+      const rawClass = String(r.classroom || '').trim();
+      if (!rawClass) return '';
+      // แก้บั๊กข้อมูลเก่าที่ระบบเคยแอบใส่ 'ม.1/1' อัตโนมัติทั้งที่ครูไม่ได้เลือก ม.1
+      if (rawClass === 'ม.1/1' && !r.classroomExplicit) {
+        const combined = `${r.title || ''} ${r.subject || ''} ${r.targetGroup || ''}`;
+        const mentionsM1 = /ม\.\s*1|มัธยมศึกษาปีที่\s*1(?!\d)/.test(combined);
+        if (!mentionsM1) return '';
+      }
+      return rawClass;
+    }
+
+    function formatResearchSubjectDisplay(r) {
+      if (!r) return '-';
+      const subj = String(r.subject || '-').trim();
+      const cls = getCleanResearchClassroom(r);
+      if (!cls) return subj;
+      if (subj.includes(cls)) return subj;
+      return `${subj} (${cls})`;
+    }
+
     function renderResearchCards() {
       initExtendedState();
       const container = document.getElementById('researchCardsContainer');
@@ -20844,7 +20893,10 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
             <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
               <span>วันที่ส่ง: ${r.submitDate}</span>
               ${canDelete ? `
-                <button type="button" onclick="deleteResearchItem('${r.id}')" title="ลบงานวิจัยนี้" class="p-1 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-lg transition ml-1">
+                <button type="button" onclick="openModalEditResearch('${r.id}')" title="แก้ไขข้อมูลงานวิจัยนี้" class="p-1 hover:bg-blue-50 text-slate-400 hover:text-blue-600 rounded-lg transition ml-1">
+                  <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="deleteResearchItem('${r.id}')" title="ลบงานวิจัยนี้" class="p-1 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-lg transition">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               ` : ''}
@@ -20852,7 +20904,7 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
           </div>
           <h4 class="font-black text-slate-900 text-sm leading-snug">${r.title}</h4>
           <div class="text-xs text-slate-600 space-y-1 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-            <div><strong>ครูผู้วิจัย:</strong> ${r.teacherName} | <strong>วิชา:</strong> ${r.subject} (${r.classroom || ''})</div>
+            <div><strong>ครูผู้วิจัย:</strong> ${r.teacherName} | <strong>วิชา:</strong> ${formatResearchSubjectDisplay(r)}</div>
             <div><strong>กลุ่มเป้าหมาย:</strong> ${r.targetGroup}</div>
             <div><strong>นวัตกรรม:</strong> ${r.innovation}</div>
             <div class="text-indigo-900 font-semibold"><strong>ผลการวิจัย:</strong> ${r.results}</div>
@@ -20942,6 +20994,12 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
     function openModalSubmitResearch() {
       const form = document.getElementById('formSubmitResearch');
       if (form) form.reset();
+      const editIdEl = document.getElementById('resEditId');
+      if (editIdEl) editIdEl.value = '';
+      const titleEl = document.getElementById('modalSubmitResearchTitle');
+      if (titleEl) titleEl.innerHTML = '<i data-lucide="book-open-check" class="w-5 h-5 text-indigo-600"></i> ส่งงานวิจัยในชั้นเรียนหน้าเดียว (One-Page CAR)';
+      const btnSave = document.getElementById('btnSubmitResearchSave');
+      if (btnSave) btnSave.textContent = 'ส่งงานวิจัยหน้าเดียว';
       toggleResUploadMode('file');
       const prev = document.getElementById('resFileSelectedPreview');
       if (prev) prev.classList.add('hidden');
@@ -20952,6 +21010,34 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
         dl.innerHTML = state.teachers.map(t => `<option value="${t.name}">${t.department || ''}</option>`).join('');
       }
       openModal('modalSubmitResearch');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openModalEditResearch(resId) {
+      initExtendedState();
+      const r = (state.ext.researchItems || []).find(x => String(x.id) === String(resId));
+      if (!r) return;
+      openModalSubmitResearch();
+
+      const editIdEl = document.getElementById('resEditId');
+      if (editIdEl) editIdEl.value = r.id;
+      const titleEl = document.getElementById('modalSubmitResearchTitle');
+      if (titleEl) titleEl.innerHTML = '<i data-lucide="edit-2" class="w-5 h-5 text-indigo-600"></i> แก้ไขข้อมูลงานวิจัยในชั้นเรียน (One-Page CAR)';
+      const btnSave = document.getElementById('btnSubmitResearchSave');
+      if (btnSave) btnSave.textContent = 'บันทึกการแก้ไขงานวิจัย';
+
+      if (document.getElementById('resTitle')) document.getElementById('resTitle').value = r.title || '';
+      if (document.getElementById('resTeacher')) document.getElementById('resTeacher').value = r.teacherName || '';
+      if (document.getElementById('resSubjectClass')) document.getElementById('resSubjectClass').value = r.subject || '';
+      if (document.getElementById('resClassroom')) document.getElementById('resClassroom').value = getCleanResearchClassroom(r);
+      if (document.getElementById('resTargetGroup')) document.getElementById('resTargetGroup').value = r.targetGroup || '';
+      if (document.getElementById('resProblem')) document.getElementById('resProblem').value = r.problem || '';
+      if (document.getElementById('resInnovation')) document.getElementById('resInnovation').value = r.innovation || '';
+      if (document.getElementById('resResults')) document.getElementById('resResults').value = r.results || '';
+      if (r.driveUrl && document.getElementById('resDriveUrlInput')) {
+        document.getElementById('resDriveUrlInput').value = r.driveUrl;
+      }
+      if (window.lucide) lucide.createIcons();
     }
 
     function openModalAttachDrive(resId) {
@@ -21028,16 +21114,19 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
       const fileInput = document.getElementById('resFileInput');
       const driveUrlInput = document.getElementById('resDriveUrlInput');
 
-      let driveUrl = '';
-      let fileName = '';
-      let fileSize = '';
-      let fileData = '';
-      const newResId = 'RES' + String(Date.now()).slice(-4);
+      const editId = (document.getElementById('resEditId')?.value || '').trim();
+      const existingRes = editId ? (state.ext.researchItems || []).find(x => String(x.id) === editId) : null;
+
+      let driveUrl = existingRes ? (existingRes.driveUrl || '') : '';
+      let fileName = existingRes ? (existingRes.fileName || '') : '';
+      let fileSize = existingRes ? (existingRes.fileSize || '') : '';
+      let fileData = existingRes ? (existingRes.fileData || '') : '';
+      const newResId = existingRes ? existingRes.id : ('RES' + String(Date.now()).slice(-4));
 
       if (currentResUploadMode === 'link' && driveUrlInput && driveUrlInput.value.trim()) {
         driveUrl = driveUrlInput.value.trim();
-        fileName = 'เอกสารงานวิจัย Google Drive';
-        fileSize = 'Cloud Link';
+        fileName = fileName || 'เอกสารงานวิจัย Google Drive';
+        fileSize = fileSize || 'Cloud Link';
       } else if (fileInput && fileInput.files.length > 0) {
         const file = fileInput.files[0];
         fileName = file.name;
@@ -21059,25 +21148,38 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
         }
       }
 
-      const newRes = {
+      const classroomVal = (document.getElementById('resClassroom')?.value || '').trim();
+      const resPayload = {
         id: newResId,
         title: document.getElementById('resTitle').value.trim(),
         teacherName: document.getElementById('resTeacher').value.trim() || 'ครูผู้สอน',
         subject: document.getElementById('resSubjectClass').value.trim(),
-        classroom: 'ม.1/1',
+        classroom: classroomVal,
+        classroomExplicit: true,
         targetGroup: document.getElementById('resTargetGroup').value.trim(),
         problem: document.getElementById('resProblem').value.trim(),
         innovation: document.getElementById('resInnovation').value.trim(),
         results: document.getElementById('resResults').value.trim(),
-        submitDate: new Date().toISOString().split('T')[0],
-        status: (state.currentRole === 'director' || state.currentRole === 'admin') ? 'approved' : 'pending',
-        approvedBy: (state.currentRole === 'director' || state.currentRole === 'admin') ? (state.schoolInfo?.directorName || 'นางรัษฎาภรณ์ ศิริมาตย์') : '-',
+        submitDate: existingRes ? existingRes.submitDate : (typeof getLocalTodayYMD === 'function' ? getLocalTodayYMD() : new Date().toISOString().split('T')[0]),
+        status: existingRes ? existingRes.status : ((state.currentRole === 'director' || state.currentRole === 'admin') ? 'approved' : 'pending'),
+        approvedBy: existingRes ? existingRes.approvedBy : ((state.currentRole === 'director' || state.currentRole === 'admin') ? (state.schoolInfo?.directorName || 'นางรัษฎาภรณ์ ศิริมาตย์') : '-'),
         driveUrl: driveUrl,
         fileData: fileData,
         fileName: fileName,
         fileSize: fileSize
       };
-      state.ext.researchItems.unshift(newRes);
+
+      if (existingRes) {
+        const idx = state.ext.researchItems.findIndex(x => String(x.id) === editId);
+        if (idx !== -1) state.ext.researchItems[idx] = { ...existingRes, ...resPayload };
+        saveExtendedState();
+        closeModal('modalSubmitResearch');
+        renderResearchCards();
+        showToast('✅ บันทึกการแก้ไขงานวิจัยในชั้นเรียนเรียบร้อยแล้ว', 'success');
+        return;
+      }
+
+      state.ext.researchItems.unshift(resPayload);
       saveExtendedState();
       closeModal('modalSubmitResearch');
       renderResearchCards();
@@ -21098,7 +21200,7 @@ function compressImageFileToDataUrl(file, maxDim = 1200, quality = 0.78) {
           </div>
           <div style="font-size:11pt;">
             <p style="margin:6px 0;"><strong>ชื่องานวิจัย:</strong> ${r.title}</p>
-            <p style="margin:6px 0;"><strong>ผู้วิจัย:</strong> ${r.teacherName} | <strong>กลุ่มสาระฯ/วิชา:</strong> ${r.subject}</p>
+            <p style="margin:6px 0;"><strong>ผู้วิจัย:</strong> ${r.teacherName} | <strong>กลุ่มสาระฯ/วิชา:</strong> ${formatResearchSubjectDisplay(r)}</p>
             <p style="margin:6px 0;"><strong>กลุ่มเป้าหมาย:</strong> ${r.targetGroup}</p>
             <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:8px; margin:10px 0;">
               <p style="margin:0 0 6px;"><strong>1. ความสำคัญและความเป็นมาของปัญหา:</strong> ${r.problem}</p>
